@@ -1,0 +1,564 @@
+#!/usr/bin/env python3
+"""
+Publication-Grade Multi-Panel Figure Suite (Figures 1-5) for:
+"Equivariant Probabilistic Neural Circuits: Bridging Algebraic Group Representations
+and Stochastic Bayesian Dynamics in Cortical and Hippocampal Networks"
+
+Outputs vector PDFs + 300-DPI PNGs in ../figures/ and artifact preview directory.
+"""
+
+import csv
+import json
+import os
+import shutil
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import matplotlib.patches as mpatches
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(BASE_DIR, "data")
+FIG_DIR = os.path.join(BASE_DIR, "figures")
+os.makedirs(FIG_DIR, exist_ok=True)
+
+# Global Nature/PNAS publication styling
+plt.rcParams.update({
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
+    "mathtext.fontset": "stixsans",
+    "font.size": 9.5,
+    "axes.titlesize": 10.5,
+    "axes.titleweight": "bold",
+    "axes.labelsize": 9.5,
+    "xtick.labelsize": 8.5,
+    "ytick.labelsize": 8.5,
+    "legend.fontsize": 8.2,
+    "axes.linewidth": 0.9,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "savefig.dpi": 300,
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
+})
+
+C_NAVY = "#1B365D"
+C_BLUE = "#0072B2"
+C_TEAL = "#009E73"
+C_VERM = "#D55E00"
+C_AMBER = "#E69F00"
+C_PURP = "#9448BC"
+C_GRAY = "#5A6577"
+
+def save_fig(fig, stem):
+    pdf_path = os.path.join(FIG_DIR, f"{stem}.pdf")
+    png_path = os.path.join(FIG_DIR, f"{stem}.png")
+    fig.savefig(pdf_path, bbox_inches="tight", pad_inches=0.08)
+    fig.savefig(png_path, dpi=300, bbox_inches="tight", pad_inches=0.08)
+    plt.close(fig)
+    print(f"  Saved {stem}.pdf & .png")
+
+def read_csv_cols(filename):
+    path = os.path.join(DATA_DIR, filename)
+    with open(path, "r") as f:
+        r = list(csv.DictReader(f))
+    cols = {}
+    for k in r[0].keys():
+        vals = []
+        for row in r:
+            v = row[k]
+            try:
+                vals.append(float(v))
+            except ValueError:
+                vals.append(v)
+        cols[k] = vals
+    return cols
+
+# ==============================================================================
+# FIGURE 1: Architectural & Mathematical Unification Schematic
+# ==============================================================================
+print("Rendering Figure 1 (Unification Architecture Schematic)...")
+fig = plt.figure(figsize=(11.2, 5.6))
+ax = fig.add_axes([0, 0, 1, 1])
+ax.set_xlim(0, 100)
+ax.set_ylim(0, 52)
+ax.axis("off")
+
+def draw_box(x, y, w, h, title, lines, edge_c, fill_c, title_c=None):
+    if title_c is None:
+        title_c = edge_c
+    box = FancyBboxPatch(
+        (x, y), w, h,
+        boxstyle="round,pad=0.5,rounding_size=1.4",
+        linewidth=1.5, edgecolor=edge_c, facecolor=fill_c, zorder=2
+    )
+    ax.add_patch(box)
+    ax.text(x + w/2, y + h - 2.0, title, ha="center", va="top",
+            fontsize=10.0, fontweight="bold", color=title_c, zorder=3)
+    body = "\n".join(lines)
+    ax.text(x + w/2, y + (h - 3.6)/2 + 0.4, body, ha="center", va="center",
+            fontsize=8.6, color="#1F2937", linespacing=1.38, zorder=3)
+
+def draw_arrow(x1, y1, x2, y2, color=C_GRAY, rad=0.0, lw=1.5, style="-|>"):
+    arr = FancyArrowPatch(
+        (x1, y1), (x2, y2),
+        connectionstyle=f"arc3,rad={rad}",
+        arrowstyle=f"{style},head_length=6,head_width=3.8",
+        linewidth=lw, color=color, zorder=4
+    )
+    ax.add_patch(arr)
+
+# Top Banner
+ax.text(50, 50.2, "Proposed Connections Between Symmetry and Sampling in Neural Circuits",
+        ha="center", va="top", fontsize=13.0, fontweight="bold", color=C_NAVY)
+ax.text(50, 47.4, r"Two parallel research tracks united as $G$-equivariant stochastic dynamics & Peter–Weyl harmonic analysis on groups",
+        ha="center", va="top", fontsize=9.5, color=C_GRAY)
+
+# Left Column: Track B (Algebraic & Geometric)
+ax.text(16.5, 44.2, "TRACK B: Algebraic & Geometric Representations",
+        ha="center", va="center", fontsize=10.0, fontweight="bold", color=C_BLUE)
+
+draw_box(2.0, 31.5, 29.0, 10.6,
+         r"Continuous Lie Groups ($U(1), \mathbb{T}^2, SO(3), SE(2)$)",
+         [r"• Conformal embedding $v: G \to \mathbb{S}^{d-1}_+$",
+          r"• $\|v(x+\Delta x)-v(x)\|^2 = s(x)^2\|\Delta x\|^2$",
+          r"• Path integration $\dot{v} = \sum_a \omega_a B_a v$"],
+         C_BLUE, "#EFF6FF")
+
+draw_box(2.0, 17.8, 29.0, 11.2,
+         r"Multi-Scale Heat Diffusion ($P_\tau = e^{\tau\Delta}$)",
+         [r"• Place cells $\langle h(x,\tau), h(y,\tau)\rangle = q(y\mid x,\tau)$",
+          r"• Exact half-time form: $h_y = p_{\tau/2}(y\mid x)/\sqrt{p_\tau(x\mid x)}$",
+          r"• Dorsoventral scale hierarchy $\tau_k = 2^k$"],
+         C_BLUE, "#EFF6FF")
+
+draw_box(2.0, 3.8, 29.0, 11.5,
+         r"Finite Groups & Monoids ($S_n$, Cayley $C(S_n, G)$)",
+         [r"• WM sequence swaps generated by $G \subset S_n$",
+          r"• Biconnected hubs ($r=(n-1)!$) & Schreier–Sims $O(n^2)$",
+          r"• HVC syllable reset monoid ($R^2 = R$)"],
+         C_BLUE, "#EFF6FF")
+
+# Center Column: The 4 Bridge Theorems
+ax.text(50.0, 44.2, "THE MATHEMATICAL BRIDGE (Theorems 1–4)",
+        ha="center", va="center", fontsize=10.0, fontweight="bold", color=C_NAVY)
+
+draw_box(35.0, 33.2, 30.0, 9.0,
+         "Theorem 1: Pullback = Fisher–Rao Metric",
+         [r"$I(x) = 4 R_0 \Delta t\, J_v(x)^\top J_v(x)$   |   $I_\tau(x) = \frac{2 R_0 \Delta t}{\alpha\tau} g_x$",
+          r"Conformal $s(x)$ implants Jeffreys prior ($s$ in 1D Strat, $s^2$ in 2D Itô)"],
+         C_NAVY, "#F8FAFC")
+
+draw_box(35.0, 22.8, 30.0, 8.6,
+         "Theorem 2: Peter–Weyl Subspace Split",
+         [r"$L^2(G) \cong \mathbf{1}_{\mathrm{triv}} \oplus \bigoplus_{\lambda\neq\mathbf{1}} (V_\lambda \otimes V_\lambda^*)$",
+          r"Trivial irrep $\hat{\tilde{p}}(\mathbf{1}) = Z$ (Evidence) $\perp$ Irreps $\lambda\neq\mathbf{1}$ (Posterior)"],
+         C_NAVY, "#F8FAFC")
+
+draw_box(35.0, 12.4, 30.0, 8.6,
+         r"Theorem 3: Cayley–Glauber & $\mathbb{T}^n \rtimes S_n$ MCMC",
+         [r"Local swap rate $\lambda_e = a_e\,\mathrm{logistic}(\Delta_e)$  |  $\lambda_2(\mathcal{L}_{\mathrm{IP}}) \equiv \lambda_2(\mathcal{L}_{H_G})$",
+          r"Birkhoff marginal $\dot{M}=-\mathcal{L}_{H_G}M$  |  Bayes $\mathrm{logistic}(d)$ vs Sinkhorn $d/2$"],
+         C_NAVY, "#F8FAFC")
+
+draw_box(35.0, 2.0, 30.0, 8.6,
+         r"Theorem 4: Lie-Group Kinetic Langevin ($T^*G$)",
+         [r"Spatial score $(d^R\log p)_a = \langle B_a v(g), r_F\rangle$ (1 linear projection)",
+          r"Master empirical test: $G_0^{1/2}\mathrm{Cov}(\delta z \mid x,u)G_0^{1/2} = \frac{2Dh}{u} I_d$"],
+         C_TEAL, "#ECFDF5", title_c="#065F46")
+
+# Right Column: Track A (Bayesian & Stochastic CAN Dynamics)
+ax.text(83.5, 44.2, "TRACK A: Stochastic Bayesian CAN Dynamics",
+        ha="center", va="center", fontsize=10.0, fontweight="bold", color=C_VERM)
+
+draw_box(69.0, 31.5, 29.0, 10.6,
+         "Natural Gradient & Resting-to-Evoked Annealing",
+         [r"• Local Fisher metric adapts sampling step size",
+          r"• Jarzynski path work $W = -\int \dot{\beta}\log L(z_t)\,dt$",
+          r"• $\log p(r_F) = -\mathbb{E}_F[W] + D_{\mathrm{KL}}(\mathbb{P}_F \| \Theta_*\mathbb{P}_R)$"],
+         C_VERM, "#FFF7ED")
+
+draw_box(69.0, 17.8, 29.0, 11.2,
+         "Model Evidence & Scale-Mixture Harmonic Clock",
+         [r"• CIR height $U_E \sim \mathrm{Gamma}(\alpha,\beta)$ ($\alpha>1$ finite clock)",
+          r"• All-timescale law: $p_{\mathrm{wall}}(z)\,\mathbb{E}[1/U_E \mid z] \propto \pi(z)$",
+          r"• Heavy-tailed Student-$t_{2\alpha}$ valley crossing"],
+         C_VERM, "#FFF7ED")
+
+draw_box(69.0, 3.8, 29.0, 11.5,
+         "E–PV–SOM–VIP Static & Dynamic Sampling",
+         [r"• $(p=2, q=1+\epsilon)$ contrast-invariant persistence",
+          r"• Exact Lyapunov law: $C_{ES} = C_{SS} = \frac{b}{a+b} C_{EE}$",
+          r"• VIP tunes critical damping $\Delta=0 \leftrightarrow$ theta $\Delta<0$"],
+         C_VERM, "#FFF7ED")
+
+# Arrows connecting Tracks -> Bridge
+draw_arrow(31.2, 37.5, 34.8, 37.5, C_BLUE)
+draw_arrow(68.8, 37.5, 65.2, 37.5, C_VERM)
+
+draw_arrow(31.2, 24.5, 34.8, 35.2, C_BLUE, rad=-0.12)
+draw_arrow(31.2, 22.5, 34.8, 26.8, C_BLUE, rad=0.05)
+draw_arrow(68.8, 24.5, 65.2, 26.8, C_VERM, rad=-0.05)
+draw_arrow(68.8, 21.5, 65.2, 7.2, C_TEAL, rad=0.18)
+
+draw_arrow(31.2, 10.5, 34.8, 16.5, C_BLUE, rad=-0.08)
+draw_arrow(31.2, 33.0, 34.8, 6.8, C_TEAL, rad=0.18)
+draw_arrow(68.8, 10.5, 65.2, 16.2, C_VERM, rad=0.08)
+draw_arrow(68.8, 6.5, 65.2, 6.5, C_TEAL)
+
+save_fig(fig, "fig1_unification_architecture")
+
+# ==============================================================================
+# FIGURE 2: Contrast Scaling, Persistence Phase Diagram, & E-SOM Lyapunov Law
+# ==============================================================================
+print("Rendering Figure 2 (CAN Contrast Scaling & E-SOM Lyapunov)...")
+c_data = read_csv_cols("can_contrast_scaling.csv")
+e_data = read_csv_cols("esom_lyapunov_sweep.csv")
+
+fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.8))
+fig.subplots_adjust(wspace=0.33)
+
+# Panel A: Contrast invariance of R_E / R_F across 1000x sweep
+ax = axes[0]
+rf = np.array(c_data["R_F"])
+r2 = np.array(c_data["R_q2_over_RF"])
+r1 = np.array(c_data["R_q1_over_RF"])
+rwm = np.array(c_data["R_ceil_over_RF"])
+
+ax.loglog(rf, r2 / r2[8], color=C_VERM, lw=2.2, ls="--", label=r"Quadratic PV ($p=2, q=2$)")
+ax.loglog(rf, r1 / r1[8], color=C_BLUE, lw=2.3, label=r"Linear PV ($p=2, q=1$, $C=0$)")
+ax.loglog(rf, rwm / rwm[8], color=C_TEAL, lw=2.1, ls="-.", label=r"Linear + ceiling ($q=1 + \epsilon u^2$)")
+ax.axhline(1.0, color="#9CA3AF", lw=0.9, ls=":")
+ax.set_xlabel(r"Feedforward Stimulus Contrast $R_F$")
+ax.set_ylabel(r"Normalized Gain Ratio $(R_E / R_F) / \mathrm{ref}$")
+ax.set_title("A. Global Contrast Invariance (Eq. 21)", loc="left")
+ax.set_ylim(1.5e-3, 4.0)
+ax.grid(True, which="both", alpha=0.18)
+ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.6)
+ax.annotate("739x drop in $R_E/R_F$\n(breaks Eq. 21)",
+            xy=(rf[-3], r2[-3]/r2[8]), xytext=(20, 2.5e-2),
+            arrowprops=dict(arrowstyle="->", color=C_VERM, lw=1.2),
+            fontsize=7.9, color=C_VERM, fontweight="bold")
+
+# Panel B: Bifurcation / Persistence Phase Diagram in (sqrt(C)/B, J/B)
+ax = axes[1]
+sC = np.linspace(0.0, 0.45, 200)
+j_bound = 1.0 + 2.0 * sC
+ax.fill_between(sC, 0.0, 1.0, color="#EFF6FF", alpha=0.9, label="Sensory-driven linear ($J < B$)")
+ax.fill_between(sC, j_bound, 2.3, color="#ECFDF5", alpha=0.9, label=r"Persistent WM bump ($J > B+2\sqrt{C}$)")
+ax.fill_between(sC, 1.0, j_bound, color="#FEF3C7", alpha=0.85, label="Sub-threshold / monostable decay")
+ax.plot(sC, j_bound, color=C_TEAL, lw=2.2)
+ax.axhline(1.0, color=C_BLUE, lw=1.4, ls="--")
+ax.scatter([0.0], [0.68], color=C_BLUE, s=46, zorder=5)
+ax.scatter([0.05], [1.22], color=C_TEAL, s=46, marker="s", zorder=5)
+ax.text(0.02, 0.58, "Pure $q=1$\nsensory point", fontsize=7.8, color=C_BLUE, fontweight="bold")
+ax.text(0.075, 1.25, r"Persistent + linear" + "\n" + r"window ($1/B \ll U \ll B/C$)", fontsize=7.8, color="#065F46", fontweight="bold")
+ax.set_xlim(0.0, 0.45)
+ax.set_ylim(0.0, 2.2)
+ax.set_xlabel(r"Quadratic Floor Ratio $\sqrt{C} / B$")
+ax.set_ylabel(r"Normalized Recurrence $J / B$")
+ax.set_title("B. Persistence vs. Linearity Phase Map", loc="left")
+ax.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.6)
+
+# Panel C: Exact 2D E-SOM Lyapunov Covariance & Critical Damping
+ax = axes[2]
+h_arr = np.array(e_data["h"])
+re_lam = np.array(e_data["re_lambda_minus"])
+im_lam = np.array(e_data["im_lambda"])
+cee_th = np.array(e_data["C_EE_theory"])
+css_th = np.array(e_data["C_SS_theory"])
+
+h_crit = (np.sqrt(2.2) - np.sqrt(1.1))**2
+ax2 = ax.twinx()
+ax2.spines["top"].set_visible(False)
+
+l1, = ax.plot(h_arr, cee_th, color=C_NAVY, lw=2.2, label=r"$C_{EE}$ (theory)")
+l2, = ax.plot(h_arr, css_th, color=C_BLUE, lw=2.0, ls="--", label=r"$C_{ES} = C_{SS} = \frac{b}{a+b}C_{EE}$")
+
+# Monte Carlo points
+mc_h = [e_data["h"][i] for i in range(len(h_arr)) if isinstance(e_data["C_EE_mc"][i], float)]
+mc_ee = [e_data["C_EE_mc"][i] for i in range(len(h_arr)) if isinstance(e_data["C_EE_mc"][i], float)]
+mc_es = [e_data["C_ES_mc"][i] for i in range(len(h_arr)) if isinstance(e_data["C_EE_mc"][i], float)]
+mc_ss = [e_data["C_SS_mc"][i] for i in range(len(h_arr)) if isinstance(e_data["C_EE_mc"][i], float)]
+
+p1 = ax.scatter(mc_h, mc_ee, color=C_NAVY, s=26, zorder=5, label=r"$C_{EE}$ (SDE MC)")
+p2 = ax.scatter(mc_h, mc_es, color=C_BLUE, marker="^", s=28, zorder=5, label=r"$C_{ES}, C_{SS}$ (SDE MC)")
+ax.scatter(mc_h, mc_ss, facecolors="none", edgecolors=C_BLUE, s=46, lw=1.2, zorder=5)
+
+l3, = ax2.plot(h_arr, re_lam, color=C_VERM, lw=2.0, ls="-.", label=r"Mixing rate $\mathrm{Re}(\lambda_-)$")
+ax.axvline(h_crit, color=C_AMBER, lw=1.4, ls=":")
+ax.annotate("Critical damping\n" + r"$\Delta = 0$ (theta $\rightarrow$)",
+            xy=(h_crit, 1.50), xytext=(0.62, 1.48),
+            arrowprops=dict(arrowstyle="->", color="#B45309", lw=1.1),
+            fontsize=7.6, color="#B45309", fontweight="bold")
+
+ax.set_xlabel(r"SOM Inhibitory Coupling $h = -g_{ES}/\tau_E$")
+ax.set_ylabel(r"Bump Position Covariance ($\mathrm{rad}^2$)", color=C_NAVY)
+ax2.set_ylabel(r"Slow Decay Rate $\mathrm{Re}(\lambda_-)$", color=C_VERM)
+ax.set_title("C. Exact E–SOM Lyapunov Law & Damping", loc="left")
+ax.grid(True, alpha=0.18)
+lines_all = [l1, l2, p1, l3]
+labels_all = [x.get_label() for x in lines_all]
+ax.legend(lines_all, labels_all, loc="center left", bbox_to_anchor=(0.02, 0.56),
+          frameon=True, facecolor="white", framealpha=0.93, fontsize=7.3)
+
+save_fig(fig, "fig2_can_contrast_and_esom_lyapunov")
+
+# ==============================================================================
+# FIGURE 3: All-Timescale Harmonic Clock & Dimension-Specific Jeffreys Priors
+# ==============================================================================
+print("Rendering Figure 3 (Harmonic Clock & Conformal Jeffreys Priors)...")
+hc_data = read_csv_cols("harmonic_clock_bimodal.csv")
+traj_npz = np.load(os.path.join(DATA_DIR, "harmonic_clock_traj.npz"))
+cf_data = read_csv_cols("conformal_2d_priors.csv")
+
+fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.85))
+fig.subplots_adjust(wspace=0.31)
+
+# Panel A: Coupled (z_E, U_E) trajectory & conditional harmonic bump height
+ax = axes[0]
+tz = traj_npz["z"]
+tu = traj_npz["u"]
+ax.plot(tz, tu, color=C_GRAY, alpha=0.32, lw=0.75, label="Coupled CIR–Langevin path")
+sc = ax.scatter(tz[::5], tu[::5], c=tu[::5], cmap="viridis", s=9, alpha=0.72, zorder=3)
+zc = np.array(hc_data["z_center"])
+uh = np.array(hc_data["cond_harmonic_U"])
+ax.plot(zc, uh, color=C_VERM, lw=2.4, label=r"Harmonic clock $\mathbb{E}[1/U \mid z]^{-1}$", zorder=4)
+ax.set_xlabel(r"Feature Subspace Sample $z_E$")
+ax.set_ylabel(r"Total Activity / Bump Height $U_E(t)$")
+ax.set_title(r"A. Coupled $(z_E, U_E)$ Dynamics ($\tau_U \sim \tau_z$)", loc="left")
+ax.set_xlim(-2.05, 2.05)
+ax.set_ylim(0.35, 4.45)
+ax.grid(True, alpha=0.18)
+ax.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.93, fontsize=7.5)
+ax.annotate("Low-$U_E$ valley:\nhigher local clock rate", xy=(0.0, 1.55), xytext=(-0.58, 0.55),
+            arrowprops=dict(arrowstyle="->", color=C_VERM, lw=1.2),
+            fontsize=7.8, color=C_VERM, fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=C_VERM, alpha=0.9))
+
+# Panel B: Wall-clock bias vs exact 1/U intrinsic-clock debiasing
+ax = axes[1]
+pi_tr = np.array(hc_data["pi_true"])
+pw_pr = np.array(hc_data["pred_wall_harmonic"])
+ew = np.array(hc_data["emp_wall"])
+erew = np.array(hc_data["emp_invU_reweighted"])
+
+ax.plot(zc, pi_tr, color=C_NAVY, lw=2.4, label=r"True target posterior $\pi(z)$")
+ax.plot(zc, pw_pr, color=C_VERM, lw=1.9, ls="--", label=r"Predicted $\pi(z)/\mathbb{E}[1/U\mid z]$")
+ax.scatter(zc[::2], ew[::2], color=C_VERM, marker="x", s=24, lw=1.2, zorder=4, label="Unweighted wall-clock MC")
+ax.scatter(zc[::2], erew[::2], facecolors="none", edgecolors=C_TEAL, s=34, lw=1.5, zorder=5,
+           label=r"$1/U_E$-weighted readout (MC)")
+ax.set_xlabel(r"Feature Subspace Sample $z_E$")
+ax.set_ylabel("Probability Density")
+ax.set_title("B. Exact All-Timescale Harmonic Debiasing", loc="left")
+ax.set_xlim(-2.05, 2.05)
+ax.grid(True, alpha=0.18)
+ax.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.5)
+
+# Panel C: 2D Conformal Grid Manifold Ito (s^2 = 2D Jeffreys) vs Stratonovich (s^1)
+ax = axes[2]
+rc = np.array(cf_data["r_center"])
+th_s2 = np.array(cf_data["theory_r_L_s2_Jeffreys2D"])
+th_s1 = np.array(cf_data["theory_r_L_s1_Strat2D"])
+th_s0 = np.array(cf_data["theory_r_L_flat"])
+emp_ito = np.array(cf_data["emp_ito_2d"])
+emp_str = np.array(cf_data["emp_strat_2d"])
+
+ax.plot(rc, th_s2, color=C_BLUE, lw=2.3, label=r"2D Jeffreys $r L(r) s(r)^2$ (Itô)")
+ax.scatter(rc[::2], emp_ito[::2], color=C_BLUE, s=22, zorder=4, label="2D Itô ensemble MC")
+ax.plot(rc, th_s1, color=C_PURP, lw=2.1, ls="--", label=r"Stratonovich $r L(r) s(r)^1$")
+ax.scatter(rc[::2], emp_str[::2], color=C_PURP, marker="^", s=24, zorder=4, label="2D Stratonovich MC")
+ax.plot(rc, th_s0, color=C_GRAY, lw=1.4, ls=":", label=r"Unwarped $r L(r)$ ($s \equiv 1$)")
+ax.set_xlabel(r"Radial Distance from Reward Zone $\|x\|$")
+ax.set_ylabel(r"Radial Density $p(\|x\|)$")
+ax.set_title("C. Warped 2D Grid Metric & Jeffreys Priors", loc="left")
+ax.grid(True, alpha=0.18)
+ax.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.4)
+
+save_fig(fig, "fig3_harmonic_clock_and_jeffreys_geometry")
+
+# ==============================================================================
+# FIGURE 4: Algebraic-Bayesian Mental Programming on C(S_n, G)
+# ==============================================================================
+print("Rendering Figure 4 (Cayley Combinatorics, Biconnectivity, CLR & Sinkhorn)...")
+cy_rows = []
+with open(os.path.join(DATA_DIR, "cayley_architectures_s3_s8.csv")) as f:
+    for row in csv.DictReader(f):
+        cy_rows.append(row)
+
+with open(os.path.join(DATA_DIR, "s5_glauber_tv_decay.json")) as f:
+    tv_data = json.load(f)
+sk_data = read_csv_cols("sinkhorn_vs_cayley.csv")
+
+def get_arch_series(arch_name, col):
+    xs, ys = [], []
+    for r in cy_rows:
+        if r["architecture"] == arch_name:
+            xs.append(int(r["n"]))
+            ys.append(float(r[col]))
+    return np.array(xs), np.array(ys)
+
+fig, axes = plt.subplots(2, 2, figsize=(11.4, 8.2))
+fig.subplots_adjust(wspace=0.27, hspace=0.34)
+
+arch_styles = {
+    "Adj_A": ("Adjacent Chain $A$", C_GRAY, ":", "v"),
+    "Comm_CS": ("Community Tree CS (Bien et al.)", C_VERM, "--", "s"),
+    "Cycle_Cn": ("Simple Cycle $C_n$ (+1 edge)", C_AMBER, "-.", "^"),
+    "Star_C": ("Centralized Star $C$", C_PURP, "--", "d"),
+    "DoubleHub_DH": ("2-Hub Double-Star DH", C_BLUE, "-", "o"),
+    "Full_F": ("All-to-All Complete $F$", C_NAVY, "-", "*"),
+}
+
+# Panel A: Closed-Form Mean Swap Lengths vs Exact BFS (n = 3..8)
+ax = axes[0, 0]
+n_cont = np.linspace(3, 8, 100)
+# Plot series
+for k_arch in ["Adj_A", "Comm_CS", "Cycle_Cn", "Star_C", "DoubleHub_DH", "Full_F"]:
+    lbl, col, ls, mk = arch_styles[k_arch]
+    ns, ds = get_arch_series(k_arch, "mean_serial_swaps")
+    ax.plot(ns, ds, color=col, ls=ls, lw=2.0, marker=mk, ms=5.5, label=lbl)
+
+ax.set_xlabel(r"Working Memory Sequence Length $n$ ($S_n$)")
+ax.set_ylabel(r"Mean Serial Swaps $\bar{d}(G, n)$")
+ax.set_title("A. Closed-Form & Exact Cayley Distances ($S_3$–$S_8$)", loc="left")
+ax.set_xticks(range(3, 9))
+ax.grid(True, alpha=0.18)
+ax.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.6)
+
+# Panel B: Biconnectivity Robustness Jump r(G, n) (Log scale) + Parallel Depth annotations at n=6
+ax = axes[0, 1]
+for k_arch in ["Star_C", "Comm_CS", "Adj_A", "DoubleHub_DH"]:
+    lbl, col, ls, mk = arch_styles[k_arch]
+    if k_arch == "DoubleHub_DH":
+        lbl = "Biconnected ($C_n$, DH, $F$): max $(n-1)!$"
+    ns, rs = get_arch_series(k_arch, "robustness_r")
+    ax.semilogy(ns, rs, color=col, ls=ls, lw=2.2, marker=mk, ms=5.8, label=lbl)
+
+ax.annotate(r"$210\times$ survival vs. plotted CS at $n=8$" + "\n(worst parallel depth at $n=6$:\nCS=7, $C_6$=5, DH=4, $K_6$=2)",
+            xy=(8, 5040), xytext=(4.35, 700),
+            arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=1.3),
+            fontsize=7.9, color=C_NAVY, fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.3", fc="#EFF6FF", ec=C_BLUE, lw=0.9))
+ax.set_xlabel(r"Working Memory Sequence Length $n$")
+ax.set_ylabel(r"Worst-Case Single-Motif Survival $r(G, n)$")
+ax.set_title("B. Biconnectivity Robustness Ceiling $(n-1)!$", loc="left")
+ax.set_xticks(range(3, 9))
+ax.grid(True, which="both", alpha=0.18)
+ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.6)
+
+# Panel C: Bayesian Posterior Mixing on C(S_5, G) via Local 2-Slot Glauber Jumps
+ax = axes[1, 0]
+t_tv = np.array(tv_data["t"])
+tv_plot_spec = [
+    ("Comm_CS", "Community Tree CS (gap 0.021)", C_VERM, "--"),
+    ("Adj_A", "Adjacent Chain $A$", C_GRAY, ":"),
+    ("Star_C", "Centralized Star $C$", C_PURP, "-."),
+    ("DoubleHub_DH", "2-Hub Double-Star DH ($2.9\\times$ gap)", C_BLUE, "-"),
+    ("Cycle_C5", "Cycle $C_5$ (+1 edge, $8.4\\times$ gap)", C_TEAL, "-"),
+]
+for key_tv, lbl_tv, col_tv, ls_tv in tv_plot_spec:
+    ax.semilogy(t_tv, tv_data[key_tv], color=col_tv, ls=ls_tv, lw=2.2, label=lbl_tv)
+
+ax.set_xlabel("Equal-Budget Attempt Time $t$")
+ax.set_ylabel(r"Worst-Case TV $\max_{\sigma_0}\|P^t(\sigma_0,\cdot) - \pi\|_{\mathrm{TV}}$")
+ax.set_title(r"C. Local Cayley–Glauber Bayesian Mixing on $S_5$", loc="left")
+ax.set_ylim(3e-3, 1.15)
+ax.grid(True, which="both", alpha=0.18)
+ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.5)
+
+# Panel D: Exact Factor-of-2 Slope Test: Bayesian Cayley Sampling vs Sinkhorn Normalization
+ax = axes[1, 1]
+d_lo = np.array(sk_data["d_log_odds"])
+m_bay = np.array(sk_data["M11_bayes"])
+m_snk = np.array(sk_data["M11_sinkhorn"])
+
+ax.plot(d_lo, m_bay, color=C_NAVY, lw=2.5, label=r"Bayesian Cayley–Glauber: $\mathrm{logistic}(d)$")
+ax.plot(d_lo, m_snk, color=C_VERM, lw=2.3, ls="--", label=r"Deterministic Sinkhorn($e^L$): $\mathrm{logistic}(d/2)$")
+ax.axhline(0.5, color="#9CA3AF", lw=0.8, ls=":")
+ax.axvline(0.0, color="#9CA3AF", lw=0.8, ls=":")
+ax.annotate("Exact $2\\times$ slope ratio\nat $d = 0$ (cross-ratio law)",
+            xy=(1.2, 1/(1+np.exp(-1.2))), xytext=(1.35, 0.34),
+            arrowprops=dict(arrowstyle="->", color=C_NAVY, lw=1.2),
+            fontsize=8.0, color=C_NAVY, fontweight="bold")
+ax.set_xlabel(r"2-Slot Binding Log-Odds $d = L_{11}+L_{22}-L_{12}-L_{21}$")
+ax.set_ylabel(r"Marginal Assignment Occupancy $M_{11} = \Pr[\sigma(1)=1]$")
+ax.set_title("D. Bayesian Sampling vs. Sinkhorn Slope Test", loc="left")
+ax.grid(True, alpha=0.18)
+ax.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.92, fontsize=8.0)
+
+save_fig(fig, "fig4_cayley_bayesian_mental_programming")
+
+# ==============================================================================
+# FIGURE 5: Half-Time Place Embeddings, Fisher Precision Ladder, & 3-Way Split Test
+# ==============================================================================
+print("Rendering Figure 5 (Half-Time Place Cells & Master Unification Test)...")
+pl_npz = np.load(os.path.join(DATA_DIR, "place_halftime_obstacle.npz"))
+fl_data = read_csv_cols("place_fisher_ladder.csv")
+sp_data = read_csv_cols("master_equation_3way_split.csv")
+
+fig, axes = plt.subplots(1, 3, figsize=(12.6, 3.85))
+fig.subplots_adjust(wspace=0.38)
+
+# Panel A: Closed-Form Non-Negative Half-Time Place Field Diffusing Around Barrier Wall
+ax = axes[0]
+img = pl_npz["map_tau64"]
+cmap_pl = plt.cm.magma.copy()
+cmap_pl.set_bad(color="#CBD5E1")  # obstacle wall in slate gray
+im = ax.imshow(img, origin="lower", cmap=cmap_pl, interpolation="bilinear")
+ax.scatter([7], [11], color="#38BDF8", edgecolors="white", s=70, lw=1.5, zorder=5, label=r"Center $y_0=(7,11)$")
+cb = fig.colorbar(im, ax=ax, fraction=0.044, pad=0.025)
+cb.ax.set_xlabel(r"$h_{y_0}\!\geq\!0$", fontsize=8.0, labelpad=4)
+ax.set_xlabel("Lattice $x$ (Slate bar = reflecting wall)")
+ax.set_ylabel("Lattice $y$")
+ax.set_title(r"A. Exact Half-Time Place Field ($\tau = 64$)", loc="left", fontsize=9.8)
+err64_val = float(pl_npz["err_tau64"][0])
+ax.text(12.8, 1.5, r"$\|HH^\top\!-Q\|_\infty$" + "\n" + f"$= {err64_val:.1e}$",
+        color="white", fontsize=7.4, ha="left", va="bottom",
+        bbox=dict(boxstyle="round,pad=0.25", fc="#0F172A", ec="#475569", alpha=0.85))
+ax.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.9, fontsize=7.5)
+
+# Panel B: Dorsoventral Dyadic Fisher Precision Scaling I_tau = 2 R_0 dt / (alpha * tau)
+ax = axes[1]
+taus_f = np.array(fl_data["tau"])
+i_emp = np.array(fl_data["I_empirical"])
+i_th = np.array(fl_data["I_theory_2R0dt_over_alphatau"])
+i_wrong = 0.5 * i_th  # factor-of-2 check
+
+ax.loglog(taus_f, i_th, color=C_NAVY, lw=2.3, label=r"Exact Theorem 1: $\frac{2 R_0 \Delta t}{\alpha\tau}$")
+ax.loglog(taus_f, i_emp, color=C_TEAL, marker="o", ms=6.5, lw=0, zorder=5, label=r"Half-time lattice code $4 R_0 \Delta t \|J_h\|^2$")
+ax.loglog(taus_f, i_wrong, color=C_GRAY, lw=1.4, ls=":", label=r"Unnormalized $\frac{1}{\alpha\tau}$ (off by $2\times$)")
+ax.set_xlabel(r"Dorsoventral Diffusion Scale $\tau = 2^k$")
+ax.set_ylabel(r"Spatial Fisher Information $I_\tau(x)$")
+ax.set_title("B. Dyadic Dorsoventral Precision Ladder", loc="left")
+ax.grid(True, which="both", alpha=0.18)
+ax.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.6)
+
+# Panel C: 3-Way Split-Population Test of Master Unification Equation
+ax = axes[2]
+ug = np.array(sp_data["u_gain"])
+th_u = np.array(sp_data["theory_2Dh_over_u"])
+sv_samp = np.array(sp_data["sampling_single_var_B"])
+cc_samp = np.array(sp_data["sampling_cross_cov_BC"])
+sv_stat = np.array(sp_data["static_single_var_B"])
+cc_stat = np.array(sp_data["static_cross_cov_BC"])
+
+ax.plot(ug, th_u, color=C_NAVY, lw=2.4, label=r"Master Eq. prediction $\frac{2Dh}{u}$")
+ax.scatter(ug, cc_samp, color=C_TEAL, s=46, marker="o", zorder=5,
+           label=r"Sampling: cross-cov $\mathrm{Cov}(\delta z_B, \delta z_C)$")
+ax.plot(ug, sv_samp, color=C_BLUE, lw=1.6, ls="--", marker="^", ms=4.5,
+        label=r"Sampling: single-decoder $\mathrm{Var}(\delta z_B)$")
+ax.plot(ug, sv_stat, color=C_VERM, lw=1.6, ls=":", marker="v", ms=4.5,
+        label=r"Static Poisson control: single $\mathrm{Var}(\delta z_B)$")
+ax.plot(ug, cc_stat, color=C_VERM, lw=1.8, marker="x", ms=6,
+        label="Static Poisson control: cross-cov ($=0$)")
+ax.axhline(0.0, color="#9CA3AF", lw=0.9)
+ax.set_xlabel(r"Normalized Radial Population Gain $u = U_E / \bar{U}_E$")
+ax.set_ylabel(r"Whitened Increment Variance / Covariance")
+ax.set_title("C. 3-Way Split Test of Master Equation", loc="left")
+ax.grid(True, alpha=0.18)
+ax.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.93, fontsize=7.2)
+
+save_fig(fig, "fig5_place_halftime_and_master_unification")
+print("All 5 figures successfully generated!")

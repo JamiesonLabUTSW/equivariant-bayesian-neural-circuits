@@ -1,0 +1,195 @@
+{
+  "elapsed_s": 17.0,
+  "oracle_audit": {
+    "oracle_slope_cayley_T1": 1.0,
+    "oracle_slope_sinkhorn_T1": 0.5,
+    "oracle_slope_sinkhorn_T05": 0.99833,
+    "max_abs_err_sinkhorn_T1_vs_half": 3.1854674619156975e-05,
+    "max_abs_err_sinkhorn_T05_vs_bayes": 0.005010184325302614
+  },
+  "frozen_calibration_params": {
+    "emp_r2_selected": 0.024026955338254302,
+    "emp_r2_unchosen": 0.013087556011765705,
+    "emp_shared_noise_frac": 0.28786514798480706,
+    "emp_report_kappa": 1.4649498376379668,
+    "emp_guess_rate": 4.5397868702434395e-05,
+    "emp_base_swap_rate": 0.11922200746289154
+  },
+  "real_pooled": {
+    "n_trials": 1467,
+    "slope_sel_soft": 0.21117195683687245,
+    "se_sel_soft": 0.041500108222475546,
+    "z_sel_soft": 5.088467618079761,
+    "slope_joint_soft": 0.04545174335661004,
+    "se_joint_soft": 0.05474508489089453,
+    "z_joint_soft": 0.8302433624350777,
+    "slope_sel_angle_mix": 0.9356367271483859,
+    "delta_ll_sel_angle_mix": 43.6068012822152,
+    "slope_joint_angle_mix": 0.4040161376919459,
+    "delta_ll_joint_angle_mix": 2.449732937320732
+  },
+  "real_per_session": [
+    {
+      "session_id": 0,
+      "n_units": 173,
+      "n_valid_trials": 242,
+      "slope_sel_soft": 0.18850269669915495,
+      "se_sel_soft": 0.0915429660739737,
+      "z_sel_soft": 2.059171826995756,
+      "slope_joint_soft": 0.00496108779398138,
+      "se_joint_soft": 0.11987652000807646,
+      "z_joint_soft": 0.041384983428340565,
+      "slope_sel_angle_mix": 0.5467694472879548,
+      "delta_ll_sel_angle_mix": 5.36103199853369,
+      "slope_joint_angle_mix": 0.13021674799449806,
+      "delta_ll_joint_angle_mix": 0.17232153659847427
+    },
+    {
+      "session_id": 1,
+      "n_units": 107,
+      "n_valid_trials": 280,
+      "slope_sel_soft": 0.29470718959968334,
+      "se_sel_soft": 0.1672468179939915,
+      "z_sel_soft": 1.7621093969648558,
+      "slope_joint_soft": 0.01061093397069552,
+      "se_joint_soft": 0.18722136206217144,
+      "z_joint_soft": 0.056675872100385105,
+      "slope_sel_angle_mix": 1.07822544760259,
+      "delta_ll_sel_angle_mix": 3.6269843135547717,
+      "slope_joint_angle_mix": -0.011588097067811016,
+      "delta_ll_joint_angle_mix": -7.257701781782089e-07
+    },
+    {
+      "session_id": 2,
+      "n_units": 168,
+      "n_valid_trials": 303,
+      "slope_sel_soft": 0.33376063309423065,
+      "se_sel_soft": 0.1038141780117452,
+      "z_sel_soft": 3.2149812240142195,
+      "slope_joint_soft": 0.19011358979652362,
+      "se_joint_soft": 0.11284227557624965,
+      "z_joint_soft": 1.6847727398767343,
+      "slope_sel_angle_mix": 1.4125896049937503,
+      "delta_ll_sel_angle_mix": 15.206053959682038,
+      "slope_joint_angle_mix": 2.822441565891259,
+      "delta_ll_joint_angle_mix": 9.934719261269947
+    },
+    {
+      "session_id": 3,
+      "n_units": 153,
+      "n_valid_trials": 327,
+      "slope_sel_soft": 0.18718578668922192,
+      "se_sel_soft": 0.059904912932737975,
+      "z_sel_soft": 3.124715111419936,
+      "slope_joint_soft": -0.05242019462819451,
+      "se_joint_soft": 0.12156728332148235,
+      "z_joint_soft": -0.4312031427861253,
+      "slope_sel_angle_mix": 0.8227075651923951,
+      "delta_ll_sel_angle_mix": 15.372904171019854,
+      "slope_joint_angle_mix": -0.08925291774376855,
+      "delta_ll_joint_angle_mix": 0.09260163296858082
+    },
+    {
+      "session_id": 4,
+      "n_units": 173,
+      "n_valid_trials": 315,
+      "slope_sel_soft": 0.18449719508043527,
+      "se_sel_soft": 0.11996234046105037,
+      "z_sel_soft": 1.5379592826495263,
+      "slope_joint_soft": 0.05906349930335547,
+      "se_joint_soft": 0.13070508393863806,
+      "z_joint_soft": 0.4518837180892209,
+      "slope_sel_angle_mix": 0.6448253853400453,
+      "delta_ll_sel_angle_mix": 3.312885317943312,
+      "slope_joint_angle_mix": 0.7977442183886183,
+      "delta_ll_joint_angle_mix": 1.3441712464265834
+    }
+  ],
+  "real_loso": [
+    {
+      "dropped_session": 0,
+      "slope_sel_soft": 0.21034897900133834,
+      "se_sel_soft": 0.04684449960854489,
+      "z_sel_soft": 4.490366654764493,
+      "slope_angle_mix": 1.0251137691495027,
+      "delta_ll_angle_mix": 37.299759476380814
+    },
+    {
+      "dropped_session": 1,
+      "slope_sel_soft": 0.20253224047043616,
+      "se_sel_soft": 0.0427212860128102,
+      "z_sel_soft": 4.740780518866071,
+      "slope_angle_mix": 0.8535205821809004,
+      "delta_ll_angle_mix": 37.0655733204394
+    },
+    {
+      "dropped_session": 2,
+      "slope_sel_soft": 0.18837936919483114,
+      "se_sel_soft": 0.04530341150910619,
+      "z_sel_soft": 4.1581718223795585,
+      "slope_angle_mix": 0.8384963752275402,
+      "delta_ll_angle_mix": 29.488587540695107
+    },
+    {
+      "dropped_session": 3,
+      "slope_sel_soft": 0.2597088877276978,
+      "se_sel_soft": 0.055547002285671304,
+      "z_sel_soft": 4.675479810630416,
+      "slope_angle_mix": 0.9268743093264117,
+      "delta_ll_angle_mix": 29.952294364884892
+    },
+    {
+      "dropped_session": 4,
+      "slope_sel_soft": 0.21349275775659698,
+      "se_sel_soft": 0.04398132629694507,
+      "z_sel_soft": 4.854168251206788,
+      "slope_angle_mix": 1.0168491782028024,
+      "delta_ll_angle_mix": 40.394252509063335
+    }
+  ],
+  "synthetic_real_sized_summary": {
+    "cayley_T1_slope_mean_sd": [
+      0.1339689156409847,
+      0.018417518683355352
+    ],
+    "sinkhorn_T1_slope_mean_sd": [
+      0.14588412481538268,
+      0.017626543338615384
+    ],
+    "sinkhorn_T05_slope_mean_sd": [
+      0.1355520546327099,
+      0.01764961835762838
+    ],
+    "cue_error_slope_mean_sd": [
+      0.20710564316675947,
+      0.018649510876245674
+    ],
+    "cayley_T1_dLL_mean_sd": [
+      41.084459609410224,
+      10.459918624949362
+    ],
+    "sinkhorn_T1_dLL_mean_sd": [
+      47.918251377379306,
+      8.838675708482088
+    ],
+    "cayley_T1_pre_ev_mean_sd": [
+      0.10678311810689312,
+      0.016871245001284296
+    ],
+    "sinkhorn_T1_pre_ev_mean_sd": [
+      0.08198469482278498,
+      0.014169956059696046
+    ],
+    "sinkhorn_T05_pre_ev_mean_sd": [
+      0.10890636456051124,
+      0.01857356846057394
+    ],
+    "cue_error_pre_ev_mean_sd": [
+      0.008308264345605991,
+      0.018451168256588994
+    ],
+    "blind_acc_cayley_vs_sinkhorn_T1_slope": 0.41666666666666663,
+    "blind_acc_cayley_vs_sinkhorn_T1_pre_ev": 0.7916666666666666,
+    "blind_acc_cayley_vs_sinkhorn_T1_dLL": 0.3333333333333333
+  }
+}

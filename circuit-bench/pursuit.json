@@ -1,0 +1,6 @@
+{
+  "prediction": "Enabling the motor will reduce mean absolute target bearing relative to a stationary observer.",
+  "baseline": {"world":"pursuit","count":2,"wiring":"chain","prior":false,"split":0.95,"angle":100,"recurrent":0.95,"drive":0,"link":1.1,"motor":0},
+  "change": {"motor":0.65},
+  "seeds": [428,429,430,431,432,433,434,435]
+}

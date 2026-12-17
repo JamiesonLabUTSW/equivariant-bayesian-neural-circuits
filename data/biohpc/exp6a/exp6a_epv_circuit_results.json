@@ -1,0 +1,1558 @@
+{
+  "seed": 3162026,
+  "numpy_version": "2.4.4",
+  "N": 128,
+  "contrasts": [
+    0.1,
+    0.193069772888325,
+    0.372759372031494,
+    0.7196856730011519,
+    1.3894954943731375,
+    2.6826957952797246,
+    5.17947467923121,
+    10.0
+  ],
+  "trials_per_test_cell": 400,
+  "independent_id_validation_per_contrast": 400,
+  "exposure": 4.0,
+  "dark_counts_per_cell": 0.001,
+  "effective_pv_cells": 128,
+  "parameters": {
+    "J": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "w_PE": 1,
+    "w_PF": [
+      0,
+      1
+    ],
+    "divisive_k": 1,
+    "baseline": 1,
+    "SSN_W": [
+      [
+        1.0,
+        -1.4
+      ],
+      [
+        1.4,
+        -1.2
+      ]
+    ],
+    "SSN_kernel": [
+      1.0,
+      0.7,
+      0.7
+    ],
+    "ssn_pv_input_gain": 0.65,
+    "tau_e": 1,
+    "tau_p": 0.5
+  },
+  "threshold_rule": "One pooled ID 95th percentile per model/detector; break threshold ties with independent uniform marks.",
+  "readouts": "epv/raw_e use mean spikes. harmonic_epv/raw_harmonic_e use twice the first Fourier magnitude.",
+  "joint_opposite": "two-lobed k=2 surrogate; mean and rms panels use literal DC",
+  "checks": {
+    "max_alpha_fd_error": 1.4795847880222368e-10,
+    "max_full_ode_current_error": 1.76454051370456e-09,
+    "reduced_can": {
+      "1": [
+        {
+          "c": 0.1,
+          "ratio": 0.14354486290143198,
+          "alpha": 0.9537093583478002
+        },
+        {
+          "c": 0.193069772888325,
+          "ratio": 0.2649457147259081,
+          "alpha": 0.9027720091514144
+        },
+        {
+          "c": 0.372759372031494,
+          "ratio": 0.4644671994582923,
+          "alpha": 0.7889086513402601
+        },
+        {
+          "c": 0.7196856730011519,
+          "ratio": 0.7298600990397093,
+          "alpha": 0.5665093493284541
+        },
+        {
+          "c": 1.3894954943731375,
+          "ratio": 0.9694535243298471,
+          "alpha": 0.3050410765864712
+        },
+        {
+          "c": 2.6826957952797246,
+          "ratio": 1.1160098561016363,
+          "alpha": 0.14198952391927808
+        },
+        {
+          "c": 5.17947467923121,
+          "ratio": 1.1913159046825386,
+          "alpha": 0.06655387761145323
+        },
+        {
+          "c": 10.0,
+          "ratio": 1.2289687930403086,
+          "alpha": 0.03238058791578055
+        }
+      ],
+      "2": [
+        {
+          "c": 0.1,
+          "ratio": 0.9829378515250408,
+          "alpha": -0.036814119493880075
+        },
+        {
+          "c": 0.193069772888325,
+          "ratio": 0.9299246536361103,
+          "alpha": -0.16258141180534869
+        },
+        {
+          "c": 0.372759372031494,
+          "ratio": 0.7353569781437642,
+          "alpha": -0.6204598249242028
+        },
+        {
+          "c": 0.7196856730011519,
+          "ratio": 0.40935958447401977,
+          "alpha": -1.1088657384427087
+        },
+        {
+          "c": 1.3894954943731375,
+          "ratio": 0.1782237059688534,
+          "alpha": -1.407551814453337
+        },
+        {
+          "c": 2.6826957952797246,
+          "ratio": 0.06497902519282774,
+          "alpha": -1.648941409061369
+        },
+        {
+          "c": 5.17947467923121,
+          "ratio": 0.02071340498454155,
+          "alpha": -1.8129374019662696
+        },
+        {
+          "c": 10.0,
+          "ratio": 0.006077717161696886,
+          "alpha": -1.904839423370404
+        }
+      ]
+    },
+    "asymptotic_probes": {
+      "linear": [
+        {
+          "c": 0.0001,
+          "alpha": 0.9998833255565096
+        },
+        {
+          "c": 1000.0,
+          "alpha": 0.0001759744955804124
+        }
+      ],
+      "linear_recurrent_only": [
+        {
+          "c": 0.0001,
+          "alpha": 2.083752915496007e-08
+        },
+        {
+          "c": 1000.0,
+          "alpha": -8.673617379884035e-16
+        }
+      ],
+      "quadratic": [
+        {
+          "c": 0.0001,
+          "alpha": -0.00016669528540878674
+        },
+        {
+          "c": 1000.0,
+          "alpha": -1.9953548591448242
+        }
+      ],
+      "ssn": [
+        {
+          "c": 0.0001,
+          "alpha": -0.0002380965711152385
+        },
+        {
+          "c": 1000.0,
+          "alpha": -0.026383420703102393
+        }
+      ]
+    },
+    "persistent_quadratic": {
+      "unforced_mass": 5.303475703141476,
+      "neutral_eigenvalue": 1.6448215737639646e-16,
+      "next_eigenvalue": -0.41919184827739014,
+      "driven_from_bump": {
+        "valid": [
+          {
+            "c": 0.1,
+            "rate_ratio": 0.18474115372700847,
+            "harmonic_ratio": 0.23897454925107842
+          },
+          {
+            "c": 0.193069772888325,
+            "rate_ratio": 0.18117864729920707,
+            "harmonic_ratio": 0.23454199478220658
+          },
+          {
+            "c": 0.372759372031494,
+            "rate_ratio": 0.17427512921758886,
+            "harmonic_ratio": 0.22592368536221763
+          },
+          {
+            "c": 0.7196856730011519,
+            "rate_ratio": 0.16091237057663427,
+            "harmonic_ratio": 0.20914109413371054
+          },
+          {
+            "c": 1.3894954943731375,
+            "rate_ratio": 0.13551060018609742,
+            "harmonic_ratio": 0.17691584421195974
+          },
+          {
+            "c": 2.6826957952797246,
+            "rate_ratio": 0.09211899088443128,
+            "harmonic_ratio": 0.121068824731902
+          },
+          {
+            "c": 5.17947467923121,
+            "rate_ratio": 0.04234949369155828,
+            "harmonic_ratio": 0.05603769177253519
+          },
+          {
+            "c": 10.0,
+            "rate_ratio": 0.01379529701358501,
+            "harmonic_ratio": 0.018329015722094513
+          }
+        ],
+        "dc": [
+          {
+            "c": 0.1,
+            "rate_ratio": 0.18709368697019554,
+            "harmonic_ratio": 0.23932868816349376
+          },
+          {
+            "c": 0.193069772888325,
+            "rate_ratio": 0.18567202112440231,
+            "harmonic_ratio": 0.23497716129436066
+          },
+          {
+            "c": 0.372759372031494,
+            "rate_ratio": 0.18274054190020236,
+            "harmonic_ratio": 0.22569454206888145
+          },
+          {
+            "c": 0.7196856730011519,
+            "rate_ratio": 0.1762212883454946,
+            "harmonic_ratio": 0.2032882360654101
+          },
+          {
+            "c": 1.3894954943731375,
+            "rate_ratio": 0.15821585788351375,
+            "harmonic_ratio": 0.11821487085340024
+          },
+          {
+            "c": 2.6826957952797246,
+            "rate_ratio": 0.09060283901822781,
+            "harmonic_ratio": 1.289318930119192e-10
+          },
+          {
+            "c": 5.17947467923121,
+            "rate_ratio": 0.033032379288518744,
+            "harmonic_ratio": 2.7286311062485597e-18
+          },
+          {
+            "c": 10.0,
+            "rate_ratio": 0.009688133903558249,
+            "harmonic_ratio": 2.356400376012849e-18
+          }
+        ]
+      }
+    },
+    "zero_baseline_linear_ratio": {
+      "valid": 0.6290845055253769,
+      "plaid": 0.6290845055253768,
+      "opposite": 0.5857864376286933,
+      "harmonic3": 0.5857864376286933,
+      "noise": 0.5876062953980558
+    },
+    "projected_resonator": {
+      "valid": {
+        "min": 0.666666666666667,
+        "mean": 0.666666666666667,
+        "max": 0.666666666666667
+      },
+      "plaid": {
+        "min": 0.6666666666666665,
+        "mean": 0.6666666666666665,
+        "max": 0.6666666666666665
+      },
+      "opposite": {
+        "min": 1.489963101335089e-31,
+        "mean": 1.489963101335089e-31,
+        "max": 1.489963101335089e-31
+      },
+      "harmonic3": {
+        "min": 5.969067408060784e-32,
+        "mean": 5.969067408060784e-32,
+        "max": 5.969067408060784e-32
+      },
+      "noise": {
+        "min": 1.3050523286969949e-05,
+        "mean": 0.011121470818886037,
+        "max": 0.06324386712484338
+      },
+      "dc": {
+        "min": 1.629264557598461e-32,
+        "mean": 1.629264557598461e-32,
+        "max": 1.629264557598461e-32
+      },
+      "signed_plaid": {
+        "min": 2.0,
+        "mean": 2.0,
+        "max": 2.0
+      },
+      "signed_grating": {
+        "min": 1.9999999999999996,
+        "mean": 1.9999999999999996,
+        "max": 1.9999999999999996
+      }
+    },
+    "projected_resonator_spikes": {
+      "valid": {
+        "positive_fraction": 0.05,
+        "auroc": 0.5
+      },
+      "plaid": {
+        "positive_fraction": 0.051875,
+        "auroc": 0.49609785156249997
+      },
+      "opposite": {
+        "positive_fraction": 1.0,
+        "auroc": 0.9998216796875
+      },
+      "harmonic3": {
+        "positive_fraction": 0.999375,
+        "auroc": 0.99968642578125
+      },
+      "noise": {
+        "positive_fraction": 0.9996875,
+        "auroc": 0.99965810546875
+      }
+    },
+    "projected_linear_spikes": {
+      "valid": {
+        "positive_fraction": 0.04375,
+        "auroc": 0.5
+      },
+      "plaid": {
+        "positive_fraction": 0.0440625,
+        "auroc": 0.48896142578125
+      },
+      "opposite": {
+        "positive_fraction": 1.0,
+        "auroc": 1.0
+      },
+      "harmonic3": {
+        "positive_fraction": 1.0,
+        "auroc": 1.0
+      },
+      "noise": {
+        "positive_fraction": 1.0,
+        "auroc": 1.0
+      }
+    }
+  },
+  "valid_endpoint_exponents": {
+    "linear": 0.3334982596122442,
+    "linear_recurrent_only": 4.2700420218937563e-13,
+    "quadratic": -1.043884393778483,
+    "ssn": -0.2573994118507181
+  },
+  "max_fixed_point_residual": 8.572231813275266e-11,
+  "max_real_jacobian_eigenvalue": -0.425793511528905,
+  "aggregate_roc": [
+    {
+      "model": "linear",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "epv",
+      "threshold": 2.041983979144936,
+      "tie_threshold": 0.9540690883019459,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0528125,
+      "tpr": 0.07765625,
+      "auroc": 0.6229453979492188
+    },
+    {
+      "model": "linear",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "raw_e",
+      "threshold": 4.2234216044972435,
+      "tie_threshold": 0.2101221414292369,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.050625,
+      "tpr": 0.073046875,
+      "auroc": 0.5500228271484375
+    },
+    {
+      "model": "linear",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "entropy",
+      "threshold": 3.361475454877725,
+      "tie_threshold": 0.27657079298303877,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0490625,
+      "tpr": 0.114765625,
+      "auroc": 0.6262289428710938
+    },
+    {
+      "model": "linear",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "one_minus_max",
+      "threshold": 0.9427438741932315,
+      "tie_threshold": 0.42875636420434204,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0496875,
+      "tpr": 0.10078125,
+      "auroc": 0.6184974243164063
+    },
+    {
+      "model": "linear",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "one_minus_R1",
+      "threshold": 0.4168964122679317,
+      "tie_threshold": 0.3480434827947789,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0446875,
+      "tpr": 0.938046875,
+      "auroc": 0.95679814453125
+    },
+    {
+      "model": "linear",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "harmonic_epv",
+      "threshold": 1.8052806631390426,
+      "tie_threshold": 0.8701019636867598,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.04375,
+      "tpr": 0.74859375,
+      "auroc": 0.9216879516601563
+    },
+    {
+      "model": "linear",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "raw_harmonic_e",
+      "threshold": 3.9456600395226826,
+      "tie_threshold": 0.8624986789206596,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.04375,
+      "tpr": 0.195546875,
+      "auroc": 0.7454543212890625
+    },
+    {
+      "model": "linear",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "epv",
+      "threshold": 2.041983979144936,
+      "tie_threshold": 0.9540690883019459,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0528125,
+      "tpr": 0.0653125,
+      "auroc": 0.6153015502929687
+    },
+    {
+      "model": "linear",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "raw_e",
+      "threshold": 4.2234216044972435,
+      "tie_threshold": 0.2101221414292369,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.050625,
+      "tpr": 0.05625,
+      "auroc": 0.5426580444335937
+    },
+    {
+      "model": "linear",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "entropy",
+      "threshold": 3.361475454877725,
+      "tie_threshold": 0.27657079298303877,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0490625,
+      "tpr": 0.0978125,
+      "auroc": 0.6174595703125
+    },
+    {
+      "model": "linear",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "one_minus_max",
+      "threshold": 0.9427438741932315,
+      "tie_threshold": 0.42875636420434204,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0496875,
+      "tpr": 0.0853125,
+      "auroc": 0.6094172485351562
+    },
+    {
+      "model": "linear",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "one_minus_R1",
+      "threshold": 0.4168964122679317,
+      "tie_threshold": 0.3480434827947789,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0446875,
+      "tpr": 0.946328125,
+      "auroc": 0.9645624511718751
+    },
+    {
+      "model": "linear",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "harmonic_epv",
+      "threshold": 1.8052806631390426,
+      "tie_threshold": 0.8701019636867598,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.04375,
+      "tpr": 0.745625,
+      "auroc": 0.9200333618164062
+    },
+    {
+      "model": "linear",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "raw_harmonic_e",
+      "threshold": 3.9456600395226826,
+      "tie_threshold": 0.8624986789206596,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.04375,
+      "tpr": 0.184765625,
+      "auroc": 0.74143564453125
+    },
+    {
+      "model": "linear",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "epv",
+      "threshold": 2.041983979144936,
+      "tie_threshold": 0.9540690883019459,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0528125,
+      "tpr": 0.055546875,
+      "auroc": 0.5746952270507812
+    },
+    {
+      "model": "linear",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "raw_e",
+      "threshold": 4.2234216044972435,
+      "tie_threshold": 0.2101221414292369,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.050625,
+      "tpr": 0.056796875,
+      "auroc": 0.5339603271484374
+    },
+    {
+      "model": "linear",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "entropy",
+      "threshold": 3.361475454877725,
+      "tie_threshold": 0.27657079298303877,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0490625,
+      "tpr": 0.09078125,
+      "auroc": 0.5509747314453125
+    },
+    {
+      "model": "linear",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "one_minus_max",
+      "threshold": 0.9427438741932315,
+      "tie_threshold": 0.42875636420434204,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0496875,
+      "tpr": 0.07796875,
+      "auroc": 0.54442568359375
+    },
+    {
+      "model": "linear",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "one_minus_R1",
+      "threshold": 0.4168964122679317,
+      "tie_threshold": 0.3480434827947789,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0446875,
+      "tpr": 0.750625,
+      "auroc": 0.8659288452148438
+    },
+    {
+      "model": "linear",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "harmonic_epv",
+      "threshold": 1.8052806631390426,
+      "tie_threshold": 0.8701019636867598,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.04375,
+      "tpr": 0.734140625,
+      "auroc": 0.8694713012695313
+    },
+    {
+      "model": "linear",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "raw_harmonic_e",
+      "threshold": 3.9456600395226826,
+      "tie_threshold": 0.8624986789206596,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.04375,
+      "tpr": 0.1825,
+      "auroc": 0.7296232421875
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "epv",
+      "threshold": 0.2682639865946794,
+      "tie_threshold": 0.5727110970995821,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0525,
+      "tpr": 0.0575,
+      "auroc": 0.4958551513671875
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "raw_e",
+      "threshold": 4.098258461543237,
+      "tie_threshold": 0.45950501957681744,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.048125,
+      "tpr": 0.072578125,
+      "auroc": 0.5516804565429687
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "entropy",
+      "threshold": 3.3169103484946496,
+      "tie_threshold": 0.38275200895433936,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0471875,
+      "tpr": 0.11125,
+      "auroc": 0.6411266845703125
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "one_minus_max",
+      "threshold": 0.940341346410806,
+      "tie_threshold": 0.9641027625943105,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0475,
+      "tpr": 0.097109375,
+      "auroc": 0.6360087158203125
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "one_minus_R1",
+      "threshold": 0.41834343909972105,
+      "tie_threshold": 0.4317389561958348,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.05,
+      "tpr": 0.94640625,
+      "auroc": 0.9591887817382811
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "harmonic_epv",
+      "threshold": 0.02183803693583486,
+      "tie_threshold": 0.29488046463409634,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0509375,
+      "tpr": 0.763203125,
+      "auroc": 0.9371915771484375
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "raw_harmonic_e",
+      "threshold": 3.830525808277619,
+      "tie_threshold": 0.6316323377385707,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0475,
+      "tpr": 0.189453125,
+      "auroc": 0.7423237915039063
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "epv",
+      "threshold": 0.2682639865946794,
+      "tie_threshold": 0.5727110970995821,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0525,
+      "tpr": 0.052890625,
+      "auroc": 0.498734619140625
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "raw_e",
+      "threshold": 4.098258461543237,
+      "tie_threshold": 0.45950501957681744,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.048125,
+      "tpr": 0.054921875,
+      "auroc": 0.5385756591796875
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "entropy",
+      "threshold": 3.3169103484946496,
+      "tie_threshold": 0.38275200895433936,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0471875,
+      "tpr": 0.0953125,
+      "auroc": 0.6326958740234375
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "one_minus_max",
+      "threshold": 0.940341346410806,
+      "tie_threshold": 0.9641027625943105,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0475,
+      "tpr": 0.08,
+      "auroc": 0.6263666015625
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "one_minus_R1",
+      "threshold": 0.41834343909972105,
+      "tie_threshold": 0.4317389561958348,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.05,
+      "tpr": 0.953125,
+      "auroc": 0.9658192626953125
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "harmonic_epv",
+      "threshold": 0.02183803693583486,
+      "tie_threshold": 0.29488046463409634,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0509375,
+      "tpr": 0.769609375,
+      "auroc": 0.9434719970703125
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "raw_harmonic_e",
+      "threshold": 3.830525808277619,
+      "tie_threshold": 0.6316323377385707,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0475,
+      "tpr": 0.180234375,
+      "auroc": 0.7384321533203125
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "epv",
+      "threshold": 0.2682639865946794,
+      "tie_threshold": 0.5727110970995821,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0525,
+      "tpr": 0.05265625,
+      "auroc": 0.4962439697265625
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "raw_e",
+      "threshold": 4.098258461543237,
+      "tie_threshold": 0.45950501957681744,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.048125,
+      "tpr": 0.054140625,
+      "auroc": 0.5354158569335937
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "entropy",
+      "threshold": 3.3169103484946496,
+      "tie_threshold": 0.38275200895433936,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0471875,
+      "tpr": 0.086171875,
+      "auroc": 0.568506591796875
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "one_minus_max",
+      "threshold": 0.940341346410806,
+      "tie_threshold": 0.9641027625943105,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0475,
+      "tpr": 0.072265625,
+      "auroc": 0.5634593994140625
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "one_minus_R1",
+      "threshold": 0.41834343909972105,
+      "tie_threshold": 0.4317389561958348,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.05,
+      "tpr": 0.75375,
+      "auroc": 0.86708369140625
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "harmonic_epv",
+      "threshold": 0.02183803693583486,
+      "tie_threshold": 0.29488046463409634,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0509375,
+      "tpr": 0.742109375,
+      "auroc": 0.8607787109375
+    },
+    {
+      "model": "linear_recurrent_only",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "raw_harmonic_e",
+      "threshold": 3.830525808277619,
+      "tie_threshold": 0.6316323377385707,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0475,
+      "tpr": 0.175859375,
+      "auroc": 0.726998095703125
+    },
+    {
+      "model": "quadratic",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "epv",
+      "threshold": 4.593129784494534,
+      "tie_threshold": 0.12958170414675663,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.046875,
+      "tpr": 0.09921875,
+      "auroc": 0.5290348266601562
+    },
+    {
+      "model": "quadratic",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "raw_e",
+      "threshold": 4.098258461543237,
+      "tie_threshold": 0.7671598739126906,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0471875,
+      "tpr": 0.070078125,
+      "auroc": 0.5645360717773438
+    },
+    {
+      "model": "quadratic",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "entropy",
+      "threshold": 3.3338171079920107,
+      "tie_threshold": 0.8408039061020863,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0471875,
+      "tpr": 0.111640625,
+      "auroc": 0.6269147705078125
+    },
+    {
+      "model": "quadratic",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "one_minus_max",
+      "threshold": 0.9411442625307823,
+      "tie_threshold": 0.596220515175318,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0478125,
+      "tpr": 0.096640625,
+      "auroc": 0.6196024291992187
+    },
+    {
+      "model": "quadratic",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "one_minus_R1",
+      "threshold": 0.4163539801089414,
+      "tie_threshold": 0.8584908545461076,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0459375,
+      "tpr": 0.9271875,
+      "auroc": 0.9662309570312501
+    },
+    {
+      "model": "quadratic",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "harmonic_epv",
+      "threshold": 4.312496836202984,
+      "tie_threshold": 0.3364029886617992,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.048125,
+      "tpr": 0.338203125,
+      "auroc": 0.7201500366210938
+    },
+    {
+      "model": "quadratic",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "raw_harmonic_e",
+      "threshold": 3.8367958432549765,
+      "tie_threshold": 0.2928400607896122,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0475,
+      "tpr": 0.208828125,
+      "auroc": 0.8083104980468749
+    },
+    {
+      "model": "quadratic",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "epv",
+      "threshold": 4.593129784494534,
+      "tie_threshold": 0.12958170414675663,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.046875,
+      "tpr": 0.09921875,
+      "auroc": 0.5365369140624999
+    },
+    {
+      "model": "quadratic",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "raw_e",
+      "threshold": 4.098258461543237,
+      "tie_threshold": 0.7671598739126906,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0471875,
+      "tpr": 0.04890625,
+      "auroc": 0.5551116943359375
+    },
+    {
+      "model": "quadratic",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "entropy",
+      "threshold": 3.3338171079920107,
+      "tie_threshold": 0.8408039061020863,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0471875,
+      "tpr": 0.0925,
+      "auroc": 0.6201343872070313
+    },
+    {
+      "model": "quadratic",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "one_minus_max",
+      "threshold": 0.9411442625307823,
+      "tie_threshold": 0.596220515175318,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0478125,
+      "tpr": 0.0790625,
+      "auroc": 0.612528857421875
+    },
+    {
+      "model": "quadratic",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "one_minus_R1",
+      "threshold": 0.4163539801089414,
+      "tie_threshold": 0.8584908545461076,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0459375,
+      "tpr": 0.93640625,
+      "auroc": 0.9727366088867186
+    },
+    {
+      "model": "quadratic",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "harmonic_epv",
+      "threshold": 4.312496836202984,
+      "tie_threshold": 0.3364029886617992,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.048125,
+      "tpr": 0.34640625,
+      "auroc": 0.7288992919921875
+    },
+    {
+      "model": "quadratic",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "raw_harmonic_e",
+      "threshold": 3.8367958432549765,
+      "tie_threshold": 0.2928400607896122,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0475,
+      "tpr": 0.19640625,
+      "auroc": 0.8048369018554687
+    },
+    {
+      "model": "quadratic",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "epv",
+      "threshold": 4.593129784494534,
+      "tie_threshold": 0.12958170414675663,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.046875,
+      "tpr": 0.067890625,
+      "auroc": 0.509566796875
+    },
+    {
+      "model": "quadratic",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "raw_e",
+      "threshold": 4.098258461543237,
+      "tie_threshold": 0.7671598739126906,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0471875,
+      "tpr": 0.0515625,
+      "auroc": 0.5238602294921875
+    },
+    {
+      "model": "quadratic",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "entropy",
+      "threshold": 3.3338171079920107,
+      "tie_threshold": 0.8408039061020863,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0471875,
+      "tpr": 0.08453125,
+      "auroc": 0.51373115234375
+    },
+    {
+      "model": "quadratic",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "one_minus_max",
+      "threshold": 0.9411442625307823,
+      "tie_threshold": 0.596220515175318,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0478125,
+      "tpr": 0.070390625,
+      "auroc": 0.5109430908203125
+    },
+    {
+      "model": "quadratic",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "one_minus_R1",
+      "threshold": 0.4163539801089414,
+      "tie_threshold": 0.8584908545461076,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0459375,
+      "tpr": 0.752734375,
+      "auroc": 0.8684579711914062
+    },
+    {
+      "model": "quadratic",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "harmonic_epv",
+      "threshold": 4.312496836202984,
+      "tie_threshold": 0.3364029886617992,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.048125,
+      "tpr": 0.32328125,
+      "auroc": 0.7060552001953125
+    },
+    {
+      "model": "quadratic",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "raw_harmonic_e",
+      "threshold": 3.8367958432549765,
+      "tie_threshold": 0.2928400607896122,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0475,
+      "tpr": 0.19671875,
+      "auroc": 0.7784404052734375
+    },
+    {
+      "model": "ssn",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "epv",
+      "threshold": 0.5527261062763866,
+      "tie_threshold": 0.4745081925967324,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.059375,
+      "tpr": 0.011796875,
+      "auroc": 0.4576403076171875
+    },
+    {
+      "model": "ssn",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "raw_e",
+      "threshold": 4.2234216044972435,
+      "tie_threshold": 0.1421443727916083,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.053125,
+      "tpr": 0.067265625,
+      "auroc": 0.5058225341796875
+    },
+    {
+      "model": "ssn",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "entropy",
+      "threshold": 3.3585317352082993,
+      "tie_threshold": 0.29701574799300345,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.053125,
+      "tpr": 0.10515625,
+      "auroc": 0.4892233276367188
+    },
+    {
+      "model": "ssn",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "one_minus_max",
+      "threshold": 0.9425666687438895,
+      "tie_threshold": 0.8842993465539744,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0528125,
+      "tpr": 0.09359375,
+      "auroc": 0.4825647338867188
+    },
+    {
+      "model": "ssn",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "one_minus_R1",
+      "threshold": 0.402142596436304,
+      "tie_threshold": 0.1779796474668479,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0521875,
+      "tpr": 0.797734375,
+      "auroc": 0.9280667480468751
+    },
+    {
+      "model": "ssn",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "harmonic_epv",
+      "threshold": 0.034160432316049594,
+      "tie_threshold": 0.020657123941806632,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0603125,
+      "tpr": 0.7275,
+      "auroc": 0.8520761474609375
+    },
+    {
+      "model": "ssn",
+      "control": "mean",
+      "stimulus": "all_ood",
+      "detector": "raw_harmonic_e",
+      "threshold": 3.8906213017179656,
+      "tie_threshold": 0.7332993242041896,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.055,
+      "tpr": 0.195078125,
+      "auroc": 0.7556321411132813
+    },
+    {
+      "model": "ssn",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "epv",
+      "threshold": 0.5527261062763866,
+      "tie_threshold": 0.4745081925967324,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.059375,
+      "tpr": 0.02640625,
+      "auroc": 0.4672796142578125
+    },
+    {
+      "model": "ssn",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "raw_e",
+      "threshold": 4.2234216044972435,
+      "tie_threshold": 0.1421443727916083,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.053125,
+      "tpr": 0.047109375,
+      "auroc": 0.48372467041015627
+    },
+    {
+      "model": "ssn",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "entropy",
+      "threshold": 3.3585317352082993,
+      "tie_threshold": 0.29701574799300345,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.053125,
+      "tpr": 0.08859375,
+      "auroc": 0.477060107421875
+    },
+    {
+      "model": "ssn",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "one_minus_max",
+      "threshold": 0.9425666687438895,
+      "tie_threshold": 0.8842993465539744,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0528125,
+      "tpr": 0.07671875,
+      "auroc": 0.4702938720703125
+    },
+    {
+      "model": "ssn",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "one_minus_R1",
+      "threshold": 0.402142596436304,
+      "tie_threshold": 0.1779796474668479,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0521875,
+      "tpr": 0.800625,
+      "auroc": 0.9306287353515625
+    },
+    {
+      "model": "ssn",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "harmonic_epv",
+      "threshold": 0.034160432316049594,
+      "tie_threshold": 0.020657123941806632,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0603125,
+      "tpr": 0.7390625,
+      "auroc": 0.8598585083007813
+    },
+    {
+      "model": "ssn",
+      "control": "rms",
+      "stimulus": "all_ood",
+      "detector": "raw_harmonic_e",
+      "threshold": 3.8906213017179656,
+      "tie_threshold": 0.7332993242041896,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.055,
+      "tpr": 0.183515625,
+      "auroc": 0.7515280639648438
+    },
+    {
+      "model": "ssn",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "epv",
+      "threshold": 0.5527261062763866,
+      "tie_threshold": 0.4745081925967324,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.059375,
+      "tpr": 0.014765625,
+      "auroc": 0.45541169433593753
+    },
+    {
+      "model": "ssn",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "raw_e",
+      "threshold": 4.2234216044972435,
+      "tie_threshold": 0.1421443727916083,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.053125,
+      "tpr": 0.048125,
+      "auroc": 0.4690100463867188
+    },
+    {
+      "model": "ssn",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "entropy",
+      "threshold": 3.3585317352082993,
+      "tie_threshold": 0.29701574799300345,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.053125,
+      "tpr": 0.08109375,
+      "auroc": 0.4403802856445313
+    },
+    {
+      "model": "ssn",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "one_minus_max",
+      "threshold": 0.9425666687438895,
+      "tie_threshold": 0.8842993465539744,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0528125,
+      "tpr": 0.069453125,
+      "auroc": 0.4367060791015625
+    },
+    {
+      "model": "ssn",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "one_minus_R1",
+      "threshold": 0.402142596436304,
+      "tie_threshold": 0.1779796474668479,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0521875,
+      "tpr": 0.751640625,
+      "auroc": 0.8692083251953124
+    },
+    {
+      "model": "ssn",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "harmonic_epv",
+      "threshold": 0.034160432316049594,
+      "tie_threshold": 0.020657123941806632,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.0603125,
+      "tpr": 0.693984375,
+      "auroc": 0.8305778442382813
+    },
+    {
+      "model": "ssn",
+      "control": "joint",
+      "stimulus": "all_ood",
+      "detector": "raw_harmonic_e",
+      "threshold": 3.8906213017179656,
+      "tie_threshold": 0.7332993242041896,
+      "n_valid": 3200,
+      "n_ood": 12800,
+      "val_fpr": 0.05,
+      "test_fpr": 0.055,
+      "tpr": 0.18078125,
+      "auroc": 0.7387089111328125
+    }
+  ],
+  "elapsed_seconds": 3.314892000053078
+}

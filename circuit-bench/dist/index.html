@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Bench · Jamieson Lab</title><meta name="description" content="Build recurrent circuits, disturb their activity and train a readout in this interactive simulation from the Jamieson Lab at UT Southwestern."><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><svg width="38" height="38" viewBox="-21 -21 42 42" fill="none" stroke="#78e6d5" stroke-width="1.65"><ellipse rx="18" ry="8" transform="rotate(-32)"/><ellipse rx="18" ry="8" transform="rotate(32)"/><circle r="3.5" fill="#78e6d5"/></svg>Circuit Bench</div><a class="attribution" href="https://labs.utsouthwestern.edu/jamieson-lab" target="_blank" rel="noopener">Jamieson Lab <span>· UT Southwestern</span></a><a href="tasks.html" class="taskLink">Task lab</a>
+<div class="actions"><button id="quickDisturb" class="shock">Perturb</button><button id="methods">Methods</button><button id="book">Notebook <b id="bookCount">0</b></button><button class="accent" id="export">Export</button></div></header>
+<main>
+<aside>
+<div class="block"><div class="cap">Experiment</div>
+<select id="preset" aria-label="Experiment preset"><option value="robust">Redundant relays</option><option value="step">Delayed relay</option><option value="hub">Workspace hub (Exp 4 Star4)</option><option value="sensory">Sensory evidence (Exp 6A g &lt; gc)</option><option value="pursuit">Closed-loop pursuit</option><option value="aligned">Pooling challenge</option><option value="sweep">Tracking a moving cue</option><option value="hold">Memory after silence</option><option value="pulse">Rhythmic competition</option><option value="conflict">Conflicting inputs</option></select>
+<p id="question"></p><a id="demo" href="tasks.html">Train a readout on a memory task</a>
+<div class="two"><button id="challenge">Paired test</button><button id="pin">Pin baseline</button></div>
+<div id="comparison" class="notice" hidden></div></div>
+<div class="block"><div class="cap">Circuit</div>
+<div class="two field"><label>Populations<select id="count" data-conf><option value="1">1 ring</option><option value="2">2 rings</option><option value="3">3 rings</option><option value="4">4 rings</option><option value="5">5 rings</option><option value="6">6 rings</option><option value="7">7 rings</option><option value="8">8 rings</option><option value="9">9 rings</option><option value="10">10 rings</option><option value="11">11 rings</option><option value="12">12 rings</option><option value="13">13 rings</option><option value="14">14 rings</option><option value="15">15 rings</option><option value="16">16 rings</option></select></label>
+<label>Wiring<select id="wiring" data-conf><option value="chain">Chain</option><option value="fan">Fan-out</option><option value="fork">Fork &amp; join</option><option value="mesh">Mesh</option><option value="smallworld">Shortcuts</option><option value="custom">Custom</option><option value="loop">Loop</option><option value="parallel">Parallel</option></select></label></div>
+<div class="two editbar"><button id="edit">Edit wiring</button><button class="shock" id="disturb">Perturb</button></div>
+<div id="eventList" hidden></div>
+<div class="two switches"><label><input type="checkbox" id="sensor" data-conf>Sensor</label><label><input type="checkbox" id="prior" data-conf>Prior</label></div>
+<div id="inputKnobs"></div><div id="motorKnobs" hidden></div>
+<label class="pair">Full lesion <select id="lesion" data-conf></select></label></div>
+<div class="block"><div class="cap">Global oscillation</div><div id="driveKnobs"></div>
+<canvas id="wave" aria-label="Global sinusoidal input gain"></canvas></div>
+<details class="block" open><summary>Local dynamics</summary><div id="localKnobs"></div>
+<label class="pair">Random seed <input type="number" id="seed" min="1" max="2147483646" data-conf></label>
+<label class="strictLabel"><input type="checkbox" id="continuum"> Continuum parity (Δθ = 2°)</label>
+<label class="strictLabel"><input type="checkbox" id="strict"> Reference arithmetic</label><button id="reset" class="wide">Restore preset</button></details>
+</aside>
+<section id="work">
+<div class="tabs" role="group" aria-label="Views">
+<button data-view="spatial" class="active">3D circuit</button><button data-view="map">Activity map</button><button data-view="flow">Signal flow</button><button data-view="arena" hidden>Arena</button><button data-view="stats">Statistics</button><button data-view="impact">Response</button>
+</div>
+<div id="message" role="status" hidden></div>
+<div id="plot">
+<div class="stagebar"><div class="stageMeta"><span id="tag"></span><span id="regimeBadge" class="regimeBadge"></span></div><div><button id="home">Reset view</button><select id="probe" aria-label="Population to probe"></select></div></div>
+<canvas id="scene" tabindex="0" aria-label="Circuit explorer. Drag to rotate. Use left and right arrow keys to step through time."></canvas>
+<div id="metrics" hidden></div>
+<div id="eventRail" hidden></div><div id="hud"><span id="hint"></span><span id="key"></span></div>
+</div>
+<div class="transport">
+<button id="play" aria-label="Pause or play" title="Play or pause"></button><button id="step" title="Advance one sample" aria-label="Advance one sample">▸│</button>
+<output id="clock"></output><input id="time" aria-label="Playhead" type="range" min="0" max="320" value="155">
+<select id="speed" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+</div>
+<div class="scope">
+<div class="scopehead"><div class="cap" id="traceTitle">Population probe</div><div class="actions"><label>Window<select id="window"><option value="16">16 τ</option><option value="8">8 τ</option><option value="4">4 τ</option><option value="2">2 τ</option></select></label><label>Sample<select id="sample"><option value="1">0.05 τ</option><option value="2">0.10 τ</option><option value="5">0.25 τ</option><option value="10">0.50 τ</option></select></label></div></div>
+<div id="traces"></div>
+<canvas id="trace" aria-label="Time plot of stimulus angle and decoded positions"></canvas>
+<div class="miniStats"></div></div>
+<section id="science" class="scope" aria-label="Full trial measurements">
+<div class="scopehead"><div class="cap">Full trial · output <span id="lastRing"></span></div>
+<button id="compare" class="minor">View measurements</button></div>
+<div id="dashboard"></div><p id="follow"></p><div id="perf"></div></section>
+</section></main><footer class="credit"><div><a class="lab" href="https://labs.utsouthwestern.edu/jamieson-lab" target="_blank" rel="noopener">Jamieson Lab</a> <span>·</span> UT Southwestern Medical Center</div><div>Inspired by the <a href="https://doi.org/10.64898/2026.09.02.748767" target="_blank" rel="noopener">theoretical work of Wen-Hao Zhang and colleagues</a> on continuous attractor networks.</div></footer>
+<dialog id="modal"><div class="modalbar"><h2 id="modalTitle"></h2><button id="close" aria-label="Close dialog">✕</button></div><div id="body"></div></dialog>
+<script src="engine.js"></script><script src="metrics.js"></script><script src="responses.js"></script><script src="display.js"></script><script src="jobs.js"></script><script src="builder.js"></script><script src="readout.js"></script><script src="app.js"></script>
+</body></html>

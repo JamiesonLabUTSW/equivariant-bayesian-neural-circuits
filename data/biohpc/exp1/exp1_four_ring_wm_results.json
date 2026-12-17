@@ -1,0 +1,5589 @@
+{
+  "preflight": {
+    "isolated_bump_2s_median_drift_deg": 1.7117888927459717,
+    "isolated_bump_2s_p95_drift_deg": 5.2340216636657715,
+    "isolated_bump_2s_amp_start": 0.509789764881134,
+    "isolated_bump_2s_amp_end": 0.509299635887146,
+    "isolated_bump_2s_stable_frac": 1.0,
+    "isolated_swap_100_accuracy": 1.0,
+    "isolated_swap_median_err_deg": 1.8377238512039185,
+    "isolated_swap_p95_err_deg": 2.8593833446502686
+  },
+  "device": "cuda",
+  "elapsed_s": 340.71,
+  "conditions": [
+    {
+      "graph": "C4",
+      "lesion_slot": null,
+      "eta": 0.05,
+      "kappa_c": 2.0,
+      "n_edges_intact": 4,
+      "n_targets": 24,
+      "n_seeds": 48,
+      "final_recall_mean": 0.5555555820465088,
+      "final_recall_ci_lo": 0.5329644083976746,
+      "final_recall_ci_hi": 0.5807291865348816,
+      "final_err_median_deg": 9.045974731445312,
+      "targets_above_50pct": 17,
+      "targets_above_80pct": 1,
+      "mean_attempts_per_trial": 40.38715362548828,
+      "mean_blocked_per_trial": 4.766493320465088,
+      "mean_accepted_per_trial": 4.8359375,
+      "mean_completed_per_trial": 4.720486164093018,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.875,
+          "median_err_deg": 5.756743431091309
+        },
+        {
+          "target": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.6666666865348816,
+          "median_err_deg": 6.988509178161621
+        },
+        {
+          "target": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.6666666865348816,
+          "median_err_deg": 7.023153305053711
+        },
+        {
+          "target": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.375,
+          "median_err_deg": 51.37218475341797
+        },
+        {
+          "target": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.4375,
+          "median_err_deg": 49.25103759765625
+        },
+        {
+          "target": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.3541666567325592,
+          "median_err_deg": 67.58499145507812
+        },
+        {
+          "target": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 0.75,
+          "median_err_deg": 6.311686038970947
+        },
+        {
+          "target": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.7083333134651184,
+          "median_err_deg": 6.396927833557129
+        },
+        {
+          "target": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.3958333432674408,
+          "median_err_deg": 51.881202697753906
+        },
+        {
+          "target": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 11.64355754852295
+        },
+        {
+          "target": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.5,
+          "median_err_deg": 28.13302230834961
+        },
+        {
+          "target": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.5,
+          "median_err_deg": 22.09708023071289
+        },
+        {
+          "target": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.5,
+          "median_err_deg": 26.376544952392578
+        },
+        {
+          "target": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 17.43187141418457
+        },
+        {
+          "target": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.375,
+          "median_err_deg": 52.45408630371094
+        },
+        {
+          "target": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.4375,
+          "median_err_deg": 47.38823318481445
+        },
+        {
+          "target": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 10.385403633117676
+        },
+        {
+          "target": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 11.094833374023438
+        },
+        {
+          "target": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "recall_2s": 0.6458333134651184,
+          "median_err_deg": 7.3527421951293945
+        },
+        {
+          "target": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "recall_2s": 0.4583333432674408,
+          "median_err_deg": 42.53252410888672
+        },
+        {
+          "target": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 15.81799030303955
+        },
+        {
+          "target": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "recall_2s": 0.7291666865348816,
+          "median_err_deg": 6.962182521820068
+        },
+        {
+          "target": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "recall_2s": 0.625,
+          "median_err_deg": 5.981505393981934
+        },
+        {
+          "target": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "recall_2s": 0.7291666865348816,
+          "median_err_deg": 7.417881965637207
+        }
+      ],
+      "neutral_audit": null,
+      "label": "C4_intact",
+      "ctmc_final_recall_mean": 0.5885416666666666,
+      "neural_to_ctmc_ratio": 0.9439528473710592
+    },
+    {
+      "graph": "C4",
+      "lesion_slot": null,
+      "eta": 0.05,
+      "kappa_c": 6.0,
+      "n_edges_intact": 4,
+      "n_targets": 24,
+      "n_seeds": 48,
+      "final_recall_mean": 0.640625,
+      "final_recall_ci_lo": 0.6232638955116272,
+      "final_recall_ci_hi": 0.6579861044883728,
+      "final_err_median_deg": 5.580435276031494,
+      "targets_above_50pct": 22,
+      "targets_above_80pct": 6,
+      "mean_attempts_per_trial": 40.26996612548828,
+      "mean_blocked_per_trial": 2.428819417953491,
+      "mean_accepted_per_trial": 2.374131917953491,
+      "mean_completed_per_trial": 2.370659828186035,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 1.0,
+          "median_err_deg": 3.867218494415283
+        },
+        {
+          "target": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.8125,
+          "median_err_deg": 3.81003999710083
+        },
+        {
+          "target": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.875,
+          "median_err_deg": 4.304164886474609
+        },
+        {
+          "target": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.5416666865348816,
+          "median_err_deg": 7.001516342163086
+        },
+        {
+          "target": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.5833333134651184,
+          "median_err_deg": 6.519942760467529
+        },
+        {
+          "target": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.375,
+          "median_err_deg": 59.26150131225586
+        },
+        {
+          "target": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 0.8333333134651184,
+          "median_err_deg": 4.297119140625
+        },
+        {
+          "target": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.9375,
+          "median_err_deg": 4.067087173461914
+        },
+        {
+          "target": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.5625,
+          "median_err_deg": 6.583741188049316
+        },
+        {
+          "target": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 7.229839324951172
+        },
+        {
+          "target": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.6666666865348816,
+          "median_err_deg": 5.407133102416992
+        },
+        {
+          "target": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.5,
+          "median_err_deg": 27.70648956298828
+        },
+        {
+          "target": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 10.552621841430664
+        },
+        {
+          "target": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.5833333134651184,
+          "median_err_deg": 6.2381110191345215
+        },
+        {
+          "target": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.4166666567325592,
+          "median_err_deg": 54.67965316772461
+        },
+        {
+          "target": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.5625,
+          "median_err_deg": 6.956084728240967
+        },
+        {
+          "target": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.6041666865348816,
+          "median_err_deg": 7.134112358093262
+        },
+        {
+          "target": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 0.5625,
+          "median_err_deg": 6.159150123596191
+        },
+        {
+          "target": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "recall_2s": 0.5625,
+          "median_err_deg": 8.454866409301758
+        },
+        {
+          "target": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 8.16196060180664
+        },
+        {
+          "target": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "recall_2s": 0.5416666865348816,
+          "median_err_deg": 7.208292484283447
+        },
+        {
+          "target": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "recall_2s": 0.875,
+          "median_err_deg": 4.24140739440918
+        },
+        {
+          "target": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "recall_2s": 0.6458333134651184,
+          "median_err_deg": 5.541525363922119
+        },
+        {
+          "target": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "recall_2s": 0.7708333134651184,
+          "median_err_deg": 4.9814348220825195
+        }
+      ],
+      "neutral_audit": null,
+      "label": "C4_intact",
+      "ctmc_final_recall_mean": 0.6323784722222222,
+      "neural_to_ctmc_ratio": 1.0130404941660947
+    },
+    {
+      "graph": "C4",
+      "lesion_slot": null,
+      "eta": 0.15,
+      "kappa_c": 2.0,
+      "n_edges_intact": 4,
+      "n_targets": 24,
+      "n_seeds": 48,
+      "final_recall_mean": 0.5190972089767456,
+      "final_recall_ci_lo": 0.4887152910232544,
+      "final_recall_ci_hi": 0.5512152910232544,
+      "final_err_median_deg": 18.770530700683594,
+      "targets_above_50pct": 12,
+      "targets_above_80pct": 2,
+      "mean_attempts_per_trial": 40.06770706176758,
+      "mean_blocked_per_trial": 4.840277671813965,
+      "mean_accepted_per_trial": 4.871527671813965,
+      "mean_completed_per_trial": 4.774305820465088,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.8125,
+          "median_err_deg": 13.147298812866211
+        },
+        {
+          "target": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.6458333134651184,
+          "median_err_deg": 14.873276710510254
+        },
+        {
+          "target": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.8125,
+          "median_err_deg": 13.080987930297852
+        },
+        {
+          "target": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.4791666567325592,
+          "median_err_deg": 28.428836822509766
+        },
+        {
+          "target": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.5833333134651184,
+          "median_err_deg": 16.619895935058594
+        },
+        {
+          "target": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.3333333432674408,
+          "median_err_deg": 60.24778366088867
+        },
+        {
+          "target": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 0.6666666865348816,
+          "median_err_deg": 14.724254608154297
+        },
+        {
+          "target": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.6875,
+          "median_err_deg": 14.48896598815918
+        },
+        {
+          "target": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.375,
+          "median_err_deg": 51.86476135253906
+        },
+        {
+          "target": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.3541666567325592,
+          "median_err_deg": 58.632118225097656
+        },
+        {
+          "target": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.4375,
+          "median_err_deg": 23.70829200744629
+        },
+        {
+          "target": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.5625,
+          "median_err_deg": 16.82747459411621
+        },
+        {
+          "target": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.4583333432674408,
+          "median_err_deg": 33.9130973815918
+        },
+        {
+          "target": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.5625,
+          "median_err_deg": 16.95221519470215
+        },
+        {
+          "target": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.3541666567325592,
+          "median_err_deg": 50.446250915527344
+        },
+        {
+          "target": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.625,
+          "median_err_deg": 15.20563793182373
+        },
+        {
+          "target": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.4791666567325592,
+          "median_err_deg": 41.23539733886719
+        },
+        {
+          "target": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 0.3125,
+          "median_err_deg": 46.964088439941406
+        },
+        {
+          "target": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "recall_2s": 0.5,
+          "median_err_deg": 20.18052864074707
+        },
+        {
+          "target": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "recall_2s": 0.4375,
+          "median_err_deg": 46.31345748901367
+        },
+        {
+          "target": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "recall_2s": 0.3958333432674408,
+          "median_err_deg": 53.07037353515625
+        },
+        {
+          "target": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "recall_2s": 0.6041666865348816,
+          "median_err_deg": 15.071141242980957
+        },
+        {
+          "target": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "recall_2s": 0.4166666567325592,
+          "median_err_deg": 51.898380279541016
+        },
+        {
+          "target": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "recall_2s": 0.5625,
+          "median_err_deg": 18.135656356811523
+        }
+      ],
+      "neutral_audit": null,
+      "label": "C4_intact",
+      "ctmc_final_recall_mean": 0.6154513888888888,
+      "neural_to_ctmc_ratio": 0.8434414453331608
+    },
+    {
+      "graph": "C4",
+      "lesion_slot": null,
+      "eta": 0.15,
+      "kappa_c": 6.0,
+      "n_edges_intact": 4,
+      "n_targets": 24,
+      "n_seeds": 48,
+      "final_recall_mean": 0.5798611044883728,
+      "final_recall_ci_lo": 0.561610221862793,
+      "final_recall_ci_hi": 0.5980902910232544,
+      "final_err_median_deg": 15.251642227172852,
+      "targets_above_50pct": 15,
+      "targets_above_80pct": 4,
+      "mean_attempts_per_trial": 39.91059112548828,
+      "mean_blocked_per_trial": 2.414930582046509,
+      "mean_accepted_per_trial": 2.407118082046509,
+      "mean_completed_per_trial": 2.394965410232544,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.9375,
+          "median_err_deg": 10.924402236938477
+        },
+        {
+          "target": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.8541666865348816,
+          "median_err_deg": 11.401735305786133
+        },
+        {
+          "target": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.8333333134651184,
+          "median_err_deg": 12.045686721801758
+        },
+        {
+          "target": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.4375,
+          "median_err_deg": 43.37267303466797
+        },
+        {
+          "target": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.5625,
+          "median_err_deg": 16.50483512878418
+        },
+        {
+          "target": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.375,
+          "median_err_deg": 64.11177825927734
+        },
+        {
+          "target": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 0.9166666865348816,
+          "median_err_deg": 12.008846282958984
+        },
+        {
+          "target": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.6458333134651184,
+          "median_err_deg": 12.898600578308105
+        },
+        {
+          "target": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.5,
+          "median_err_deg": 27.743600845336914
+        },
+        {
+          "target": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 17.14806365966797
+        },
+        {
+          "target": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.5833333134651184,
+          "median_err_deg": 12.457864761352539
+        },
+        {
+          "target": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.5416666865348816,
+          "median_err_deg": 15.742166519165039
+        },
+        {
+          "target": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.4583333432674408,
+          "median_err_deg": 40.552616119384766
+        },
+        {
+          "target": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.5833333134651184,
+          "median_err_deg": 14.18210220336914
+        },
+        {
+          "target": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.3541666567325592,
+          "median_err_deg": 55.218563079833984
+        },
+        {
+          "target": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.4166666567325592,
+          "median_err_deg": 53.8413200378418
+        },
+        {
+          "target": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.5416666865348816,
+          "median_err_deg": 17.27593231201172
+        },
+        {
+          "target": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 0.4791666567325592,
+          "median_err_deg": 44.940391540527344
+        },
+        {
+          "target": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "recall_2s": 0.4375,
+          "median_err_deg": 62.52798080444336
+        },
+        {
+          "target": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "recall_2s": 0.4791666567325592,
+          "median_err_deg": 22.898517608642578
+        },
+        {
+          "target": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "recall_2s": 0.4375,
+          "median_err_deg": 58.4327392578125
+        },
+        {
+          "target": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "recall_2s": 0.75,
+          "median_err_deg": 14.325983047485352
+        },
+        {
+          "target": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "recall_2s": 0.6041666865348816,
+          "median_err_deg": 13.482868194580078
+        },
+        {
+          "target": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "recall_2s": 0.6666666865348816,
+          "median_err_deg": 13.777801513671875
+        }
+      ],
+      "neutral_audit": null,
+      "label": "C4_intact",
+      "ctmc_final_recall_mean": 0.6284722222222222,
+      "neural_to_ctmc_ratio": 0.9226519231638197
+    },
+    {
+      "graph": "C4",
+      "lesion_slot": null,
+      "eta": 0.05,
+      "kappa_c": 0.0,
+      "n_edges_intact": 4,
+      "n_targets": 24,
+      "n_seeds": 48,
+      "final_recall_mean": 0.0381944440305233,
+      "final_recall_ci_lo": 0.02864583395421505,
+      "final_recall_ci_hi": 0.0477430559694767,
+      "final_err_median_deg": 147.97164916992188,
+      "targets_above_50pct": 0,
+      "targets_above_80pct": 0,
+      "mean_attempts_per_trial": 39.90625,
+      "mean_blocked_per_trial": 12.97569465637207,
+      "mean_accepted_per_trial": 13.375,
+      "mean_completed_per_trial": 12.901041984558105,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.0625,
+          "median_err_deg": 153.69195556640625
+        },
+        {
+          "target": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.1041666641831398,
+          "median_err_deg": 149.4489288330078
+        },
+        {
+          "target": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 136.63853454589844
+        },
+        {
+          "target": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 151.55886840820312
+        },
+        {
+          "target": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 134.0382843017578
+        },
+        {
+          "target": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 154.6185302734375
+        },
+        {
+          "target": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 0.0625,
+          "median_err_deg": 149.9588623046875
+        },
+        {
+          "target": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.0625,
+          "median_err_deg": 158.80979919433594
+        },
+        {
+          "target": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 147.61431884765625
+        },
+        {
+          "target": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 148.29129028320312
+        },
+        {
+          "target": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 152.96726989746094
+        },
+        {
+          "target": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 138.3523712158203
+        },
+        {
+          "target": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 144.52108764648438
+        },
+        {
+          "target": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 138.89614868164062
+        },
+        {
+          "target": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.0833333358168602,
+          "median_err_deg": 157.48468017578125
+        },
+        {
+          "target": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 147.39666748046875
+        },
+        {
+          "target": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 142.9967041015625
+        },
+        {
+          "target": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 153.43618774414062
+        },
+        {
+          "target": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 149.9971923828125
+        },
+        {
+          "target": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 155.66128540039062
+        },
+        {
+          "target": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 140.1331787109375
+        },
+        {
+          "target": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "recall_2s": 0.0625,
+          "median_err_deg": 140.55908203125
+        },
+        {
+          "target": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 148.76393127441406
+        },
+        {
+          "target": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 149.68072509765625
+        }
+      ],
+      "neutral_audit": {
+        "tv_wall_vs_uniform": 0.029283259695630826,
+        "tv_prop_vs_uniform": 0.029147773323694993,
+        "tv_wall_vs_prop": 0.014530605497707537,
+        "wall_samples": 23765,
+        "prop_samples": 15217
+      },
+      "label": "C4_intact",
+      "ctmc_final_recall_mean": 0.040364583333333336,
+      "neural_to_ctmc_ratio": 0.9462365488852224
+    },
+    {
+      "graph": "DH",
+      "lesion_slot": null,
+      "eta": 0.05,
+      "kappa_c": 2.0,
+      "n_edges_intact": 5,
+      "n_targets": 24,
+      "n_seeds": 48,
+      "final_recall_mean": 0.6241319179534912,
+      "final_recall_ci_lo": 0.5928819179534912,
+      "final_recall_ci_hi": 0.6536458134651184,
+      "final_err_median_deg": 7.512665271759033,
+      "targets_above_50pct": 20,
+      "targets_above_80pct": 2,
+      "mean_attempts_per_trial": 39.9366340637207,
+      "mean_blocked_per_trial": 5.359375,
+      "mean_accepted_per_trial": 4.676215171813965,
+      "mean_completed_per_trial": 4.578125,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.8125,
+          "median_err_deg": 5.072666168212891
+        },
+        {
+          "target": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.3958333432674408,
+          "median_err_deg": 52.98724365234375
+        },
+        {
+          "target": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.7708333134651184,
+          "median_err_deg": 6.284170150756836
+        },
+        {
+          "target": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.6041666865348816,
+          "median_err_deg": 8.331945419311523
+        },
+        {
+          "target": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.3958333432674408,
+          "median_err_deg": 49.41994094848633
+        },
+        {
+          "target": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.7083333134651184,
+          "median_err_deg": 6.374267101287842
+        },
+        {
+          "target": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 0.8125,
+          "median_err_deg": 6.049616813659668
+        },
+        {
+          "target": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.3958333432674408,
+          "median_err_deg": 48.603050231933594
+        },
+        {
+          "target": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.6875,
+          "median_err_deg": 5.994015693664551
+        },
+        {
+          "target": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.5,
+          "median_err_deg": 26.9554443359375
+        },
+        {
+          "target": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.5416666865348816,
+          "median_err_deg": 8.101747512817383
+        },
+        {
+          "target": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.6875,
+          "median_err_deg": 6.745514869689941
+        },
+        {
+          "target": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.75,
+          "median_err_deg": 7.134015083312988
+        },
+        {
+          "target": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.5,
+          "median_err_deg": 26.678808212280273
+        },
+        {
+          "target": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.7291666865348816,
+          "median_err_deg": 6.345179557800293
+        },
+        {
+          "target": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.4583333432674408,
+          "median_err_deg": 44.666351318359375
+        },
+        {
+          "target": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 10.467381477355957
+        },
+        {
+          "target": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 0.6666666865348816,
+          "median_err_deg": 7.351768493652344
+        },
+        {
+          "target": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "recall_2s": 0.6458333134651184,
+          "median_err_deg": 7.36724853515625
+        },
+        {
+          "target": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "recall_2s": 0.7291666865348816,
+          "median_err_deg": 6.207279682159424
+        },
+        {
+          "target": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "recall_2s": 0.5,
+          "median_err_deg": 25.75788116455078
+        },
+        {
+          "target": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "recall_2s": 0.7916666865348816,
+          "median_err_deg": 5.518789291381836
+        },
+        {
+          "target": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "recall_2s": 0.75,
+          "median_err_deg": 7.182323455810547
+        },
+        {
+          "target": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "recall_2s": 0.625,
+          "median_err_deg": 7.681846618652344
+        }
+      ],
+      "neutral_audit": null,
+      "label": "DH_intact",
+      "ctmc_final_recall_mean": 0.6727430555555557,
+      "neural_to_ctmc_ratio": 0.9277418961063506
+    },
+    {
+      "graph": "DH",
+      "lesion_slot": null,
+      "eta": 0.05,
+      "kappa_c": 6.0,
+      "n_edges_intact": 5,
+      "n_targets": 24,
+      "n_seeds": 48,
+      "final_recall_mean": 0.7543402910232544,
+      "final_recall_ci_lo": 0.734375,
+      "final_recall_ci_hi": 0.7717013955116272,
+      "final_err_median_deg": 4.805576324462891,
+      "targets_above_50pct": 22,
+      "targets_above_80pct": 11,
+      "mean_attempts_per_trial": 39.9375,
+      "mean_blocked_per_trial": 2.7170138359069824,
+      "mean_accepted_per_trial": 2.4270832538604736,
+      "mean_completed_per_trial": 2.421875,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 1.0,
+          "median_err_deg": 3.653236150741577
+        },
+        {
+          "target": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.4375,
+          "median_err_deg": 52.158935546875
+        },
+        {
+          "target": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.8958333134651184,
+          "median_err_deg": 4.530937194824219
+        },
+        {
+          "target": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.5416666865348816,
+          "median_err_deg": 6.4871416091918945
+        },
+        {
+          "target": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.5833333134651184,
+          "median_err_deg": 6.9905548095703125
+        },
+        {
+          "target": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.9583333134651184,
+          "median_err_deg": 3.9799957275390625
+        },
+        {
+          "target": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 1.0,
+          "median_err_deg": 3.6229560375213623
+        },
+        {
+          "target": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.5,
+          "median_err_deg": 27.740697860717773
+        },
+        {
+          "target": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.9583333134651184,
+          "median_err_deg": 4.352100849151611
+        },
+        {
+          "target": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.5625,
+          "median_err_deg": 7.284048080444336
+        },
+        {
+          "target": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.75,
+          "median_err_deg": 5.226645469665527
+        },
+        {
+          "target": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.9166666865348816,
+          "median_err_deg": 4.512738227844238
+        },
+        {
+          "target": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.9166666865348816,
+          "median_err_deg": 4.5068864822387695
+        },
+        {
+          "target": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.6458333134651184,
+          "median_err_deg": 5.852456092834473
+        },
+        {
+          "target": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.9166666865348816,
+          "median_err_deg": 3.7773303985595703
+        },
+        {
+          "target": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.4791666567325592,
+          "median_err_deg": 46.88091278076172
+        },
+        {
+          "target": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.6875,
+          "median_err_deg": 5.310583114624023
+        },
+        {
+          "target": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 0.7708333134651184,
+          "median_err_deg": 4.639213562011719
+        },
+        {
+          "target": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "recall_2s": 0.6458333134651184,
+          "median_err_deg": 5.077343940734863
+        },
+        {
+          "target": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "recall_2s": 0.8333333134651184,
+          "median_err_deg": 4.566439151763916
+        },
+        {
+          "target": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "recall_2s": 0.625,
+          "median_err_deg": 5.7302656173706055
+        },
+        {
+          "target": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "recall_2s": 0.9166666865348816,
+          "median_err_deg": 4.4857401847839355
+        },
+        {
+          "target": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "recall_2s": 0.7083333134651184,
+          "median_err_deg": 5.182712078094482
+        },
+        {
+          "target": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "recall_2s": 0.8541666865348816,
+          "median_err_deg": 4.8040361404418945
+        }
+      ],
+      "neutral_audit": null,
+      "label": "DH_intact",
+      "ctmc_final_recall_mean": 0.7625868055555557,
+      "neural_to_ctmc_ratio": 0.9891861300612281
+    },
+    {
+      "graph": "DH",
+      "lesion_slot": null,
+      "eta": 0.15,
+      "kappa_c": 2.0,
+      "n_edges_intact": 5,
+      "n_targets": 24,
+      "n_seeds": 48,
+      "final_recall_mean": 0.5798611044883728,
+      "final_recall_ci_lo": 0.546875,
+      "final_recall_ci_hi": 0.6120008826255798,
+      "final_err_median_deg": 15.792078018188477,
+      "targets_above_50pct": 19,
+      "targets_above_80pct": 1,
+      "mean_attempts_per_trial": 39.95833206176758,
+      "mean_blocked_per_trial": 5.06163215637207,
+      "mean_accepted_per_trial": 4.642361164093018,
+      "mean_completed_per_trial": 4.551215171813965,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.8541666865348816,
+          "median_err_deg": 10.804805755615234
+        },
+        {
+          "target": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.3958333432674408,
+          "median_err_deg": 58.562034606933594
+        },
+        {
+          "target": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.75,
+          "median_err_deg": 12.732976913452148
+        },
+        {
+          "target": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.5,
+          "median_err_deg": 20.226604461669922
+        },
+        {
+          "target": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.3958333432674408,
+          "median_err_deg": 52.89958953857422
+        },
+        {
+          "target": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.5833333134651184,
+          "median_err_deg": 16.89071273803711
+        },
+        {
+          "target": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 0.7083333134651184,
+          "median_err_deg": 12.976825714111328
+        },
+        {
+          "target": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.4166666567325592,
+          "median_err_deg": 49.781455993652344
+        },
+        {
+          "target": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.7291666865348816,
+          "median_err_deg": 13.390491485595703
+        },
+        {
+          "target": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 18.31307601928711
+        },
+        {
+          "target": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 17.695283889770508
+        },
+        {
+          "target": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.6041666865348816,
+          "median_err_deg": 15.330429077148438
+        },
+        {
+          "target": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.625,
+          "median_err_deg": 14.72929573059082
+        },
+        {
+          "target": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.5625,
+          "median_err_deg": 17.557933807373047
+        },
+        {
+          "target": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.625,
+          "median_err_deg": 15.529581069946289
+        },
+        {
+          "target": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.4166666567325592,
+          "median_err_deg": 42.397972106933594
+        },
+        {
+          "target": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.6041666865348816,
+          "median_err_deg": 14.667287826538086
+        },
+        {
+          "target": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 0.5625,
+          "median_err_deg": 17.00572967529297
+        },
+        {
+          "target": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "recall_2s": 0.5,
+          "median_err_deg": 17.754642486572266
+        },
+        {
+          "target": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "recall_2s": 0.7291666865348816,
+          "median_err_deg": 13.061498641967773
+        },
+        {
+          "target": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "recall_2s": 0.375,
+          "median_err_deg": 51.85251235961914
+        },
+        {
+          "target": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "recall_2s": 0.6666666865348816,
+          "median_err_deg": 15.685907363891602
+        },
+        {
+          "target": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "recall_2s": 0.5833333134651184,
+          "median_err_deg": 16.84471893310547
+        },
+        {
+          "target": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "recall_2s": 0.6875,
+          "median_err_deg": 14.581930160522461
+        }
+      ],
+      "neutral_audit": null,
+      "label": "DH_intact",
+      "ctmc_final_recall_mean": 0.6636284722222222,
+      "neural_to_ctmc_ratio": 0.8737736983264951
+    },
+    {
+      "graph": "DH",
+      "lesion_slot": null,
+      "eta": 0.15,
+      "kappa_c": 6.0,
+      "n_edges_intact": 5,
+      "n_targets": 24,
+      "n_seeds": 48,
+      "final_recall_mean": 0.7204861044883728,
+      "final_recall_ci_lo": 0.7022569179534912,
+      "final_recall_ci_hi": 0.7387369871139526,
+      "final_err_median_deg": 12.737743377685547,
+      "targets_above_50pct": 22,
+      "targets_above_80pct": 9,
+      "mean_attempts_per_trial": 40.14930725097656,
+      "mean_blocked_per_trial": 2.782118082046509,
+      "mean_accepted_per_trial": 2.4609375,
+      "mean_completed_per_trial": 2.4513888359069824,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.9791666865348816,
+          "median_err_deg": 10.587003707885742
+        },
+        {
+          "target": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.4375,
+          "median_err_deg": 53.142303466796875
+        },
+        {
+          "target": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.9166666865348816,
+          "median_err_deg": 11.104357719421387
+        },
+        {
+          "target": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.5625,
+          "median_err_deg": 14.780193328857422
+        },
+        {
+          "target": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 17.872352600097656
+        },
+        {
+          "target": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.9583333134651184,
+          "median_err_deg": 11.422743797302246
+        },
+        {
+          "target": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 0.9166666865348816,
+          "median_err_deg": 10.72655200958252
+        },
+        {
+          "target": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 18.33667755126953
+        },
+        {
+          "target": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.8958333134651184,
+          "median_err_deg": 10.678289413452148
+        },
+        {
+          "target": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.5833333134651184,
+          "median_err_deg": 15.129807472229004
+        },
+        {
+          "target": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.7291666865348816,
+          "median_err_deg": 13.94692611694336
+        },
+        {
+          "target": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.875,
+          "median_err_deg": 11.316608428955078
+        },
+        {
+          "target": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.8541666865348816,
+          "median_err_deg": 11.842060089111328
+        },
+        {
+          "target": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.625,
+          "median_err_deg": 16.603015899658203
+        },
+        {
+          "target": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.875,
+          "median_err_deg": 10.33980941772461
+        },
+        {
+          "target": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.4583333432674408,
+          "median_err_deg": 51.424102783203125
+        },
+        {
+          "target": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.7291666865348816,
+          "median_err_deg": 12.017423629760742
+        },
+        {
+          "target": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 0.6666666865348816,
+          "median_err_deg": 13.545177459716797
+        },
+        {
+          "target": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "recall_2s": 0.6041666865348816,
+          "median_err_deg": 13.736583709716797
+        },
+        {
+          "target": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "recall_2s": 0.9166666865348816,
+          "median_err_deg": 11.265113830566406
+        },
+        {
+          "target": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 17.98556137084961
+        },
+        {
+          "target": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "recall_2s": 0.7916666865348816,
+          "median_err_deg": 11.606719017028809
+        },
+        {
+          "target": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "recall_2s": 0.5833333134651184,
+          "median_err_deg": 15.121570587158203
+        },
+        {
+          "target": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "recall_2s": 0.7708333134651184,
+          "median_err_deg": 13.614910125732422
+        }
+      ],
+      "neutral_audit": null,
+      "label": "DH_intact",
+      "ctmc_final_recall_mean": 0.7686631944444443,
+      "neural_to_ctmc_ratio": 0.9373235374032813
+    },
+    {
+      "graph": "DH",
+      "lesion_slot": null,
+      "eta": 0.05,
+      "kappa_c": 0.0,
+      "n_edges_intact": 5,
+      "n_targets": 24,
+      "n_seeds": 48,
+      "final_recall_mean": 0.02777777798473835,
+      "final_recall_ci_lo": 0.01996527798473835,
+      "final_recall_ci_hi": 0.0364583320915699,
+      "final_err_median_deg": 145.7013397216797,
+      "targets_above_50pct": 0,
+      "targets_above_80pct": 0,
+      "mean_attempts_per_trial": 39.78472137451172,
+      "mean_blocked_per_trial": 14.231770515441895,
+      "mean_accepted_per_trial": 12.89670181274414,
+      "mean_completed_per_trial": 12.462674140930176,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 154.8949737548828
+        },
+        {
+          "target": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 147.136474609375
+        },
+        {
+          "target": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.0625,
+          "median_err_deg": 142.20138549804688
+        },
+        {
+          "target": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 139.40765380859375
+        },
+        {
+          "target": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 148.35980224609375
+        },
+        {
+          "target": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 154.58218383789062
+        },
+        {
+          "target": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 147.62757873535156
+        },
+        {
+          "target": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 140.03713989257812
+        },
+        {
+          "target": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 140.2105712890625
+        },
+        {
+          "target": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 155.51559448242188
+        },
+        {
+          "target": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 152.33737182617188
+        },
+        {
+          "target": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 154.34609985351562
+        },
+        {
+          "target": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 160.1453399658203
+        },
+        {
+          "target": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 137.61587524414062
+        },
+        {
+          "target": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 144.87933349609375
+        },
+        {
+          "target": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 142.1712646484375
+        },
+        {
+          "target": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 144.9411163330078
+        },
+        {
+          "target": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 143.97698974609375
+        },
+        {
+          "target": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 143.28836059570312
+        },
+        {
+          "target": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 135.01010131835938
+        },
+        {
+          "target": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 148.51654052734375
+        },
+        {
+          "target": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 144.083984375
+        },
+        {
+          "target": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 146.973388671875
+        },
+        {
+          "target": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 140.9427490234375
+        }
+      ],
+      "neutral_audit": {
+        "tv_wall_vs_uniform": 0.030778824056947474,
+        "tv_prop_vs_uniform": 0.03249737694448247,
+        "tv_wall_vs_prop": 0.009954653036727032,
+        "wall_samples": 23788,
+        "prop_samples": 14614
+      },
+      "label": "DH_intact",
+      "ctmc_final_recall_mean": 0.046875,
+      "neural_to_ctmc_ratio": 0.5925925970077515
+    },
+    {
+      "graph": "Star",
+      "lesion_slot": null,
+      "eta": 0.05,
+      "kappa_c": 2.0,
+      "n_edges_intact": 3,
+      "n_targets": 24,
+      "n_seeds": 48,
+      "final_recall_mean": 0.4105902910232544,
+      "final_recall_ci_lo": 0.3819444477558136,
+      "final_recall_ci_hi": 0.43838977813720703,
+      "final_err_median_deg": 51.91393280029297,
+      "targets_above_50pct": 5,
+      "targets_above_80pct": 1,
+      "mean_attempts_per_trial": 40.0234375,
+      "mean_blocked_per_trial": 6.763888835906982,
+      "mean_accepted_per_trial": 4.85069465637207,
+      "mean_completed_per_trial": 4.737847328186035,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.9375,
+          "median_err_deg": 5.452152252197266
+        },
+        {
+          "target": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.3958333432674408,
+          "median_err_deg": 56.54425048828125
+        },
+        {
+          "target": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.3125,
+          "median_err_deg": 61.770782470703125
+        },
+        {
+          "target": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.2083333283662796,
+          "median_err_deg": 62.87158966064453
+        },
+        {
+          "target": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.2708333432674408,
+          "median_err_deg": 64.57841491699219
+        },
+        {
+          "target": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.3541666567325592,
+          "median_err_deg": 55.80522918701172
+        },
+        {
+          "target": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 0.75,
+          "median_err_deg": 6.532757759094238
+        },
+        {
+          "target": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.2916666567325592,
+          "median_err_deg": 58.811912536621094
+        },
+        {
+          "target": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.5,
+          "median_err_deg": 26.890026092529297
+        },
+        {
+          "target": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.3125,
+          "median_err_deg": 60.16636657714844
+        },
+        {
+          "target": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.3333333432674408,
+          "median_err_deg": 59.057254791259766
+        },
+        {
+          "target": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.4791666567325592,
+          "median_err_deg": 50.7144775390625
+        },
+        {
+          "target": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.3958333432674408,
+          "median_err_deg": 51.25761413574219
+        },
+        {
+          "target": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.2291666716337204,
+          "median_err_deg": 71.23294067382812
+        },
+        {
+          "target": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.6666666865348816,
+          "median_err_deg": 7.51521635055542
+        },
+        {
+          "target": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.375,
+          "median_err_deg": 53.135528564453125
+        },
+        {
+          "target": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.3125,
+          "median_err_deg": 73.77313995361328
+        },
+        {
+          "target": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 0.2916666567325592,
+          "median_err_deg": 71.85977172851562
+        },
+        {
+          "target": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "recall_2s": 0.25,
+          "median_err_deg": 67.32536315917969
+        },
+        {
+          "target": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "recall_2s": 0.4375,
+          "median_err_deg": 50.33066177368164
+        },
+        {
+          "target": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "recall_2s": 0.4583333432674408,
+          "median_err_deg": 49.14978790283203
+        },
+        {
+          "target": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "recall_2s": 0.7916666865348816,
+          "median_err_deg": 6.47305965423584
+        },
+        {
+          "target": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "recall_2s": 0.3333333432674408,
+          "median_err_deg": 60.3465576171875
+        },
+        {
+          "target": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "recall_2s": 0.1666666716337204,
+          "median_err_deg": 70.59927368164062
+        }
+      ],
+      "neutral_audit": null,
+      "label": "Star_intact",
+      "ctmc_final_recall_mean": 0.4513888888888889,
+      "neural_to_ctmc_ratio": 0.9096154139592098
+    },
+    {
+      "graph": "Star",
+      "lesion_slot": null,
+      "eta": 0.05,
+      "kappa_c": 6.0,
+      "n_edges_intact": 3,
+      "n_targets": 24,
+      "n_seeds": 48,
+      "final_recall_mean": 0.4053819477558136,
+      "final_recall_ci_lo": 0.3819444477558136,
+      "final_recall_ci_hi": 0.4271050691604614,
+      "final_err_median_deg": 58.77344512939453,
+      "targets_above_50pct": 7,
+      "targets_above_80pct": 3,
+      "mean_attempts_per_trial": 40.19357681274414,
+      "mean_blocked_per_trial": 3.1232638359069824,
+      "mean_accepted_per_trial": 2.2795138359069824,
+      "mean_completed_per_trial": 2.2595486640930176,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 1.0,
+          "median_err_deg": 3.0552220344543457
+        },
+        {
+          "target": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.3333333432674408,
+          "median_err_deg": 60.89369201660156
+        },
+        {
+          "target": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.2291666716337204,
+          "median_err_deg": 81.7835693359375
+        },
+        {
+          "target": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.2083333283662796,
+          "median_err_deg": 79.08243560791016
+        },
+        {
+          "target": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.1666666716337204,
+          "median_err_deg": 89.55664825439453
+        },
+        {
+          "target": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.2916666567325592,
+          "median_err_deg": 66.10401153564453
+        },
+        {
+          "target": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 0.8541666865348816,
+          "median_err_deg": 3.652212381362915
+        },
+        {
+          "target": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.25,
+          "median_err_deg": 61.41956329345703
+        },
+        {
+          "target": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.625,
+          "median_err_deg": 5.674921035766602
+        },
+        {
+          "target": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.2708333432674408,
+          "median_err_deg": 69.91673278808594
+        },
+        {
+          "target": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.2291666716337204,
+          "median_err_deg": 86.73681640625
+        },
+        {
+          "target": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.4583333432674408,
+          "median_err_deg": 51.44025421142578
+        },
+        {
+          "target": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 6.541963577270508
+        },
+        {
+          "target": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.25,
+          "median_err_deg": 86.57542419433594
+        },
+        {
+          "target": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.7916666865348816,
+          "median_err_deg": 3.831972599029541
+        },
+        {
+          "target": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.3125,
+          "median_err_deg": 68.01458740234375
+        },
+        {
+          "target": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.1458333283662796,
+          "median_err_deg": 95.95746612548828
+        },
+        {
+          "target": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 0.1666666716337204,
+          "median_err_deg": 102.93115234375
+        },
+        {
+          "target": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "recall_2s": 0.25,
+          "median_err_deg": 70.15322875976562
+        },
+        {
+          "target": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "recall_2s": 0.4791666567325592,
+          "median_err_deg": 48.105743408203125
+        },
+        {
+          "target": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "recall_2s": 0.5,
+          "median_err_deg": 30.334863662719727
+        },
+        {
+          "target": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "recall_2s": 0.8958333134651184,
+          "median_err_deg": 4.661764144897461
+        },
+        {
+          "target": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "recall_2s": 0.2291666716337204,
+          "median_err_deg": 73.61026000976562
+        },
+        {
+          "target": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "recall_2s": 0.2708333432674408,
+          "median_err_deg": 64.116943359375
+        }
+      ],
+      "neutral_audit": null,
+      "label": "Star_intact",
+      "ctmc_final_recall_mean": 0.3997395833333333,
+      "neural_to_ctmc_ratio": 1.0141151005748041
+    },
+    {
+      "graph": "Star",
+      "lesion_slot": null,
+      "eta": 0.15,
+      "kappa_c": 2.0,
+      "n_edges_intact": 3,
+      "n_targets": 24,
+      "n_seeds": 48,
+      "final_recall_mean": 0.3645833432674408,
+      "final_recall_ci_lo": 0.3350694477558136,
+      "final_recall_ci_hi": 0.39064672589302063,
+      "final_err_median_deg": 56.83335494995117,
+      "targets_above_50pct": 6,
+      "targets_above_80pct": 0,
+      "mean_attempts_per_trial": 40.01996612548828,
+      "mean_blocked_per_trial": 6.6171875,
+      "mean_accepted_per_trial": 4.787326335906982,
+      "mean_completed_per_trial": 4.659722328186035,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.75,
+          "median_err_deg": 10.84925651550293
+        },
+        {
+          "target": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.2916666567325592,
+          "median_err_deg": 62.225242614746094
+        },
+        {
+          "target": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.2708333432674408,
+          "median_err_deg": 63.40461349487305
+        },
+        {
+          "target": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.2083333283662796,
+          "median_err_deg": 75.4018783569336
+        },
+        {
+          "target": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.2083333283662796,
+          "median_err_deg": 76.05867767333984
+        },
+        {
+          "target": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.3333333432674408,
+          "median_err_deg": 55.96581268310547
+        },
+        {
+          "target": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 0.6666666865348816,
+          "median_err_deg": 12.615169525146484
+        },
+        {
+          "target": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.2083333283662796,
+          "median_err_deg": 68.58432006835938
+        },
+        {
+          "target": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 17.403827667236328
+        },
+        {
+          "target": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.2083333283662796,
+          "median_err_deg": 63.414100646972656
+        },
+        {
+          "target": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.2708333432674408,
+          "median_err_deg": 70.495849609375
+        },
+        {
+          "target": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.4583333432674408,
+          "median_err_deg": 47.322906494140625
+        },
+        {
+          "target": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.5,
+          "median_err_deg": 19.616477966308594
+        },
+        {
+          "target": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.1875,
+          "median_err_deg": 81.22659301757812
+        },
+        {
+          "target": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.6458333134651184,
+          "median_err_deg": 13.790960311889648
+        },
+        {
+          "target": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.3958333432674408,
+          "median_err_deg": 47.482330322265625
+        },
+        {
+          "target": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.2708333432674408,
+          "median_err_deg": 67.24609375
+        },
+        {
+          "target": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 0.1875,
+          "median_err_deg": 76.7791519165039
+        },
+        {
+          "target": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "recall_2s": 0.2708333432674408,
+          "median_err_deg": 79.4202651977539
+        },
+        {
+          "target": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "recall_2s": 0.3541666567325592,
+          "median_err_deg": 52.802337646484375
+        },
+        {
+          "target": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "recall_2s": 0.3958333432674408,
+          "median_err_deg": 48.59276580810547
+        },
+        {
+          "target": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "recall_2s": 0.7291666865348816,
+          "median_err_deg": 14.266124725341797
+        },
+        {
+          "target": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "recall_2s": 0.2291666716337204,
+          "median_err_deg": 75.20794677734375
+        },
+        {
+          "target": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "recall_2s": 0.1875,
+          "median_err_deg": 77.2955322265625
+        }
+      ],
+      "neutral_audit": null,
+      "label": "Star_intact",
+      "ctmc_final_recall_mean": 0.4639756944444445,
+      "neural_to_ctmc_ratio": 0.785781125246196
+    },
+    {
+      "graph": "Star",
+      "lesion_slot": null,
+      "eta": 0.15,
+      "kappa_c": 6.0,
+      "n_edges_intact": 3,
+      "n_targets": 24,
+      "n_seeds": 48,
+      "final_recall_mean": 0.3828125,
+      "final_recall_ci_lo": 0.3611111044883728,
+      "final_recall_ci_hi": 0.4019097089767456,
+      "final_err_median_deg": 63.163536071777344,
+      "targets_above_50pct": 6,
+      "targets_above_80pct": 3,
+      "mean_attempts_per_trial": 40.1866340637207,
+      "mean_blocked_per_trial": 3.202256917953491,
+      "mean_accepted_per_trial": 2.305555582046509,
+      "mean_completed_per_trial": 2.2916667461395264,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.9791666865348816,
+          "median_err_deg": 9.156538009643555
+        },
+        {
+          "target": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.2916666567325592,
+          "median_err_deg": 64.53338623046875
+        },
+        {
+          "target": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.2083333283662796,
+          "median_err_deg": 92.16036987304688
+        },
+        {
+          "target": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.2708333432674408,
+          "median_err_deg": 81.42405700683594
+        },
+        {
+          "target": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.1458333283662796,
+          "median_err_deg": 100.21920013427734
+        },
+        {
+          "target": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.3125,
+          "median_err_deg": 67.49371337890625
+        },
+        {
+          "target": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 0.75,
+          "median_err_deg": 11.640275001525879
+        },
+        {
+          "target": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.125,
+          "median_err_deg": 88.54026794433594
+        },
+        {
+          "target": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.4791666567325592,
+          "median_err_deg": 30.408885955810547
+        },
+        {
+          "target": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.2708333432674408,
+          "median_err_deg": 70.78125762939453
+        },
+        {
+          "target": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.3125,
+          "median_err_deg": 69.07771301269531
+        },
+        {
+          "target": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.4791666567325592,
+          "median_err_deg": 47.98908233642578
+        },
+        {
+          "target": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.5833333134651184,
+          "median_err_deg": 14.356237411499023
+        },
+        {
+          "target": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.1666666716337204,
+          "median_err_deg": 91.95794677734375
+        },
+        {
+          "target": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.8125,
+          "median_err_deg": 11.595352172851562
+        },
+        {
+          "target": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.3125,
+          "median_err_deg": 74.28712463378906
+        },
+        {
+          "target": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.1458333283662796,
+          "median_err_deg": 91.0169677734375
+        },
+        {
+          "target": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 0.2291666716337204,
+          "median_err_deg": 90.04857635498047
+        },
+        {
+          "target": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "recall_2s": 0.1458333283662796,
+          "median_err_deg": 82.05450439453125
+        },
+        {
+          "target": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 19.01235580444336
+        },
+        {
+          "target": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "recall_2s": 0.4375,
+          "median_err_deg": 50.63453674316406
+        },
+        {
+          "target": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "recall_2s": 0.8333333134651184,
+          "median_err_deg": 12.64039421081543
+        },
+        {
+          "target": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "recall_2s": 0.1458333283662796,
+          "median_err_deg": 78.8028564453125
+        },
+        {
+          "target": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "recall_2s": 0.2291666716337204,
+          "median_err_deg": 85.81413269042969
+        }
+      ],
+      "neutral_audit": null,
+      "label": "Star_intact",
+      "ctmc_final_recall_mean": 0.3997395833333333,
+      "neural_to_ctmc_ratio": 0.9576547231270359
+    },
+    {
+      "graph": "Star",
+      "lesion_slot": null,
+      "eta": 0.05,
+      "kappa_c": 0.0,
+      "n_edges_intact": 3,
+      "n_targets": 24,
+      "n_seeds": 48,
+      "final_recall_mean": 0.0347222238779068,
+      "final_recall_ci_lo": 0.02515191026031971,
+      "final_recall_ci_hi": 0.0451388880610466,
+      "final_err_median_deg": 147.54388427734375,
+      "targets_above_50pct": 0,
+      "targets_above_80pct": 0,
+      "mean_attempts_per_trial": 40.00868225097656,
+      "mean_blocked_per_trial": 16.2421875,
+      "mean_accepted_per_trial": 11.886284828186035,
+      "mean_completed_per_trial": 11.472222328186035,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.0625,
+          "median_err_deg": 140.68914794921875
+        },
+        {
+          "target": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 144.9813232421875
+        },
+        {
+          "target": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.1041666641831398,
+          "median_err_deg": 150.25048828125
+        },
+        {
+          "target": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 130.34854125976562
+        },
+        {
+          "target": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 155.96017456054688
+        },
+        {
+          "target": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 155.1861572265625
+        },
+        {
+          "target": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 0.0625,
+          "median_err_deg": 143.13946533203125
+        },
+        {
+          "target": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 152.39816284179688
+        },
+        {
+          "target": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 141.60446166992188
+        },
+        {
+          "target": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 147.94581604003906
+        },
+        {
+          "target": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 143.36422729492188
+        },
+        {
+          "target": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 137.86990356445312
+        },
+        {
+          "target": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.0625,
+          "median_err_deg": 135.78268432617188
+        },
+        {
+          "target": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 154.83934020996094
+        },
+        {
+          "target": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 154.20159912109375
+        },
+        {
+          "target": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 139.82797241210938
+        },
+        {
+          "target": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 155.9403076171875
+        },
+        {
+          "target": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 157.64013671875
+        },
+        {
+          "target": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 162.17861938476562
+        },
+        {
+          "target": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 157.9996337890625
+        },
+        {
+          "target": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 136.19985961914062
+        },
+        {
+          "target": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "recall_2s": 0.0416666679084301,
+          "median_err_deg": 153.77975463867188
+        },
+        {
+          "target": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "recall_2s": 0.02083333395421505,
+          "median_err_deg": 143.71864318847656
+        },
+        {
+          "target": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "recall_2s": 0.0625,
+          "median_err_deg": 144.52108764648438
+        }
+      ],
+      "neutral_audit": {
+        "tv_wall_vs_uniform": 0.050963999496496444,
+        "tv_prop_vs_uniform": 0.05662644692956641,
+        "tv_wall_vs_prop": 0.011785787394911717,
+        "wall_samples": 23833,
+        "prop_samples": 13592
+      },
+      "label": "Star_intact",
+      "ctmc_final_recall_mean": 0.04340277777777777,
+      "neural_to_ctmc_ratio": 0.8000000381469728
+    },
+    {
+      "graph": "C4",
+      "lesion_slot": 0,
+      "eta": 0.05,
+      "kappa_c": 2.0,
+      "n_edges_intact": 2,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.7118055820465088,
+      "final_recall_ci_lo": 0.6736111044883728,
+      "final_recall_ci_hi": 0.7465277910232544,
+      "final_err_median_deg": 6.835643291473389,
+      "targets_above_50pct": 5,
+      "targets_above_80pct": 3,
+      "mean_attempts_per_trial": 39.43402862548828,
+      "mean_blocked_per_trial": 5.135416507720947,
+      "mean_accepted_per_trial": 3.7048611640930176,
+      "mean_completed_per_trial": 3.6354167461395264,
+      "per_target_recall": [
+        {
+          "target": [
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.875,
+          "median_err_deg": 5.551089763641357
+        },
+        {
+          "target": [
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.8333333134651184,
+          "median_err_deg": 4.854184150695801
+        },
+        {
+          "target": [
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.8541666865348816,
+          "median_err_deg": 5.461762428283691
+        },
+        {
+          "target": [
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.6875,
+          "median_err_deg": 7.446096420288086
+        },
+        {
+          "target": [
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.5416666865348816,
+          "median_err_deg": 10.154436111450195
+        },
+        {
+          "target": [
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.4791666567325592,
+          "median_err_deg": 42.34869384765625
+        }
+      ],
+      "neutral_audit": null,
+      "label": "C4_lesion_any",
+      "ctmc_final_recall_mean": 0.7204861111111112,
+      "neural_to_ctmc_ratio": 0.987951843997082
+    },
+    {
+      "graph": "C4",
+      "lesion_slot": 0,
+      "eta": 0.05,
+      "kappa_c": 6.0,
+      "n_edges_intact": 2,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.7118055820465088,
+      "final_recall_ci_lo": 0.6701388955116272,
+      "final_recall_ci_hi": 0.7534722089767456,
+      "final_err_median_deg": 4.637930870056152,
+      "targets_above_50pct": 5,
+      "targets_above_80pct": 3,
+      "mean_attempts_per_trial": 39.84375,
+      "mean_blocked_per_trial": 1.7430555820465088,
+      "mean_accepted_per_trial": 1.3090277910232544,
+      "mean_completed_per_trial": 1.3055555820465088,
+      "per_target_recall": [
+        {
+          "target": [
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 1.0,
+          "median_err_deg": 3.128380298614502
+        },
+        {
+          "target": [
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.8958333134651184,
+          "median_err_deg": 4.352777481079102
+        },
+        {
+          "target": [
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.8541666865348816,
+          "median_err_deg": 3.7328035831451416
+        },
+        {
+          "target": [
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.625,
+          "median_err_deg": 5.60387659072876
+        },
+        {
+          "target": [
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.5625,
+          "median_err_deg": 6.139972686767578
+        },
+        {
+          "target": [
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.3333333432674408,
+          "median_err_deg": 62.395774841308594
+        }
+      ],
+      "neutral_audit": null,
+      "label": "C4_lesion_any",
+      "ctmc_final_recall_mean": 0.7274305555555557,
+      "neural_to_ctmc_ratio": 0.9785203228133389
+    },
+    {
+      "graph": "C4",
+      "lesion_slot": 0,
+      "eta": 0.15,
+      "kappa_c": 2.0,
+      "n_edges_intact": 2,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.6284722089767456,
+      "final_recall_ci_lo": 0.5659722089767456,
+      "final_recall_ci_hi": 0.6840277910232544,
+      "final_err_median_deg": 14.769737243652344,
+      "targets_above_50pct": 5,
+      "targets_above_80pct": 2,
+      "mean_attempts_per_trial": 40.22222137451172,
+      "mean_blocked_per_trial": 5.208333492279053,
+      "mean_accepted_per_trial": 3.743055582046509,
+      "mean_completed_per_trial": 3.649305582046509,
+      "per_target_recall": [
+        {
+          "target": [
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.8333333134651184,
+          "median_err_deg": 11.865056037902832
+        },
+        {
+          "target": [
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.6666666865348816,
+          "median_err_deg": 15.696224212646484
+        },
+        {
+          "target": [
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.8125,
+          "median_err_deg": 11.48068618774414
+        },
+        {
+          "target": [
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.5416666865348816,
+          "median_err_deg": 16.71892547607422
+        },
+        {
+          "target": [
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.5416666865348816,
+          "median_err_deg": 17.94282341003418
+        },
+        {
+          "target": [
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.375,
+          "median_err_deg": 55.135475158691406
+        }
+      ],
+      "neutral_audit": null,
+      "label": "C4_lesion_any",
+      "ctmc_final_recall_mean": 0.6979166666666666,
+      "neural_to_ctmc_ratio": 0.9004974934592176
+    },
+    {
+      "graph": "C4",
+      "lesion_slot": 0,
+      "eta": 0.15,
+      "kappa_c": 6.0,
+      "n_edges_intact": 2,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.6840277910232544,
+      "final_recall_ci_lo": 0.6493055820465088,
+      "final_recall_ci_hi": 0.7152777910232544,
+      "final_err_median_deg": 12.081003189086914,
+      "targets_above_50pct": 5,
+      "targets_above_80pct": 3,
+      "mean_attempts_per_trial": 39.62847137451172,
+      "mean_blocked_per_trial": 2.027777910232544,
+      "mean_accepted_per_trial": 1.40625,
+      "mean_completed_per_trial": 1.4027777910232544,
+      "per_target_recall": [
+        {
+          "target": [
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.9375,
+          "median_err_deg": 9.624399185180664
+        },
+        {
+          "target": [
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.8541666865348816,
+          "median_err_deg": 9.58377742767334
+        },
+        {
+          "target": [
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.9375,
+          "median_err_deg": 9.336219787597656
+        },
+        {
+          "target": [
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.5625,
+          "median_err_deg": 17.200498580932617
+        },
+        {
+          "target": [
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.5416666865348816,
+          "median_err_deg": 15.906274795532227
+        },
+        {
+          "target": [
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.2708333432674408,
+          "median_err_deg": 74.67401885986328
+        }
+      ],
+      "neutral_audit": null,
+      "label": "C4_lesion_any",
+      "ctmc_final_recall_mean": 0.7204861111111112,
+      "neural_to_ctmc_ratio": 0.9493976087455289
+    },
+    {
+      "graph": "DH",
+      "lesion_slot": 0,
+      "eta": 0.05,
+      "kappa_c": 2.0,
+      "n_edges_intact": 2,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.7118055820465088,
+      "final_recall_ci_lo": 0.6631944179534912,
+      "final_recall_ci_hi": 0.7604166865348816,
+      "final_err_median_deg": 6.595155715942383,
+      "targets_above_50pct": 5,
+      "targets_above_80pct": 2,
+      "mean_attempts_per_trial": 39.63541793823242,
+      "mean_blocked_per_trial": 4.774305820465088,
+      "mean_accepted_per_trial": 3.4826388359069824,
+      "mean_completed_per_trial": 3.409722328186035,
+      "per_target_recall": [
+        {
+          "target": [
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.9166666865348816,
+          "median_err_deg": 4.8903679847717285
+        },
+        {
+          "target": [
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.4375,
+          "median_err_deg": 47.297088623046875
+        },
+        {
+          "target": [
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.875,
+          "median_err_deg": 5.347585678100586
+        },
+        {
+          "target": [
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.7083333134651184,
+          "median_err_deg": 6.140203475952148
+        },
+        {
+          "target": [
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.5833333134651184,
+          "median_err_deg": 9.469841003417969
+        },
+        {
+          "target": [
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.75,
+          "median_err_deg": 5.635875701904297
+        }
+      ],
+      "neutral_audit": null,
+      "label": "DH_lesion_hub",
+      "ctmc_final_recall_mean": 0.767361111111111,
+      "neural_to_ctmc_ratio": 0.9276018444768984
+    },
+    {
+      "graph": "DH",
+      "lesion_slot": 0,
+      "eta": 0.05,
+      "kappa_c": 6.0,
+      "n_edges_intact": 2,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.6840277910232544,
+      "final_recall_ci_lo": 0.6492187976837158,
+      "final_recall_ci_hi": 0.7222222089767456,
+      "final_err_median_deg": 5.215259552001953,
+      "targets_above_50pct": 4,
+      "targets_above_80pct": 3,
+      "mean_attempts_per_trial": 39.70138931274414,
+      "mean_blocked_per_trial": 2.024305582046509,
+      "mean_accepted_per_trial": 1.4409722089767456,
+      "mean_completed_per_trial": 1.4375,
+      "per_target_recall": [
+        {
+          "target": [
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 1.0,
+          "median_err_deg": 3.340898275375366
+        },
+        {
+          "target": [
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.3125,
+          "median_err_deg": 66.05911254882812
+        },
+        {
+          "target": [
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.8541666865348816,
+          "median_err_deg": 4.30280876159668
+        },
+        {
+          "target": [
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.4375,
+          "median_err_deg": 53.22389602661133
+        },
+        {
+          "target": [
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.5833333134651184,
+          "median_err_deg": 7.9490580558776855
+        },
+        {
+          "target": [
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.9166666865348816,
+          "median_err_deg": 4.743488311767578
+        }
+      ],
+      "neutral_audit": null,
+      "label": "DH_lesion_hub",
+      "ctmc_final_recall_mean": 0.7256944444444445,
+      "neural_to_ctmc_ratio": 0.9425837503095562
+    },
+    {
+      "graph": "DH",
+      "lesion_slot": 0,
+      "eta": 0.15,
+      "kappa_c": 2.0,
+      "n_edges_intact": 2,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.6701388955116272,
+      "final_recall_ci_lo": 0.6145833134651184,
+      "final_recall_ci_hi": 0.7256944179534912,
+      "final_err_median_deg": 13.326240539550781,
+      "targets_above_50pct": 5,
+      "targets_above_80pct": 1,
+      "mean_attempts_per_trial": 40.1875,
+      "mean_blocked_per_trial": 4.982638835906982,
+      "mean_accepted_per_trial": 3.506944417953491,
+      "mean_completed_per_trial": 3.4479167461395264,
+      "per_target_recall": [
+        {
+          "target": [
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.7708333134651184,
+          "median_err_deg": 10.215343475341797
+        },
+        {
+          "target": [
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.5833333134651184,
+          "median_err_deg": 16.6610107421875
+        },
+        {
+          "target": [
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.875,
+          "median_err_deg": 10.943260192871094
+        },
+        {
+          "target": [
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.6041666865348816,
+          "median_err_deg": 15.111591339111328
+        },
+        {
+          "target": [
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.4583333432674408,
+          "median_err_deg": 22.210468292236328
+        },
+        {
+          "target": [
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.7291666865348816,
+          "median_err_deg": 13.100143432617188
+        }
+      ],
+      "neutral_audit": null,
+      "label": "DH_lesion_hub",
+      "ctmc_final_recall_mean": 0.7708333333333334,
+      "neural_to_ctmc_ratio": 0.8693693779610299
+    },
+    {
+      "graph": "DH",
+      "lesion_slot": 0,
+      "eta": 0.15,
+      "kappa_c": 6.0,
+      "n_edges_intact": 2,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.7118055820465088,
+      "final_recall_ci_lo": 0.6770833134651184,
+      "final_recall_ci_hi": 0.7465277910232544,
+      "final_err_median_deg": 11.656976699829102,
+      "targets_above_50pct": 5,
+      "targets_above_80pct": 3,
+      "mean_attempts_per_trial": 39.9131965637207,
+      "mean_blocked_per_trial": 1.9236111640930176,
+      "mean_accepted_per_trial": 1.3819444179534912,
+      "mean_completed_per_trial": 1.3784722089767456,
+      "per_target_recall": [
+        {
+          "target": [
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.9791666865348816,
+          "median_err_deg": 9.245729446411133
+        },
+        {
+          "target": [
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.3125,
+          "median_err_deg": 63.357322692871094
+        },
+        {
+          "target": [
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.8958333134651184,
+          "median_err_deg": 9.59980583190918
+        },
+        {
+          "target": [
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.5833333134651184,
+          "median_err_deg": 13.881952285766602
+        },
+        {
+          "target": [
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 13.314675331115723
+        },
+        {
+          "target": [
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.9791666865348816,
+          "median_err_deg": 8.784378051757812
+        }
+      ],
+      "neutral_audit": null,
+      "label": "DH_lesion_hub",
+      "ctmc_final_recall_mean": 0.7309027777777778,
+      "neural_to_ctmc_ratio": 0.9738717702109003
+    },
+    {
+      "graph": "DH",
+      "lesion_slot": 2,
+      "eta": 0.05,
+      "kappa_c": 2.0,
+      "n_edges_intact": 3,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.7881944179534912,
+      "final_recall_ci_lo": 0.7291666865348816,
+      "final_recall_ci_hi": 0.84375,
+      "final_err_median_deg": 6.353192329406738,
+      "targets_above_50pct": 6,
+      "targets_above_80pct": 3,
+      "mean_attempts_per_trial": 40.1875,
+      "mean_blocked_per_trial": 5.666666507720947,
+      "mean_accepted_per_trial": 3.972222328186035,
+      "mean_completed_per_trial": 3.840277910232544,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.7708333134651184,
+          "median_err_deg": 5.973998546600342
+        },
+        {
+          "target": [
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.8125,
+          "median_err_deg": 6.454006195068359
+        },
+        {
+          "target": [
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.75,
+          "median_err_deg": 5.747978210449219
+        },
+        {
+          "target": [
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.8125,
+          "median_err_deg": 7.395988464355469
+        },
+        {
+          "target": [
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.8333333134651184,
+          "median_err_deg": 5.361417293548584
+        },
+        {
+          "target": [
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 0.75,
+          "median_err_deg": 7.032049179077148
+        }
+      ],
+      "neutral_audit": null,
+      "label": "DH_lesion_leaf",
+      "ctmc_final_recall_mean": 0.8836805555555555,
+      "neural_to_ctmc_ratio": 0.8919449601988428
+    },
+    {
+      "graph": "DH",
+      "lesion_slot": 2,
+      "eta": 0.05,
+      "kappa_c": 6.0,
+      "n_edges_intact": 3,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 1.0,
+      "final_recall_ci_lo": 1.0,
+      "final_recall_ci_hi": 1.0,
+      "final_err_median_deg": 3.8479442596435547,
+      "targets_above_50pct": 6,
+      "targets_above_80pct": 6,
+      "mean_attempts_per_trial": 39.67361068725586,
+      "mean_blocked_per_trial": 2.038194417953491,
+      "mean_accepted_per_trial": 1.4722222089767456,
+      "mean_completed_per_trial": 1.4722222089767456,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 1.0,
+          "median_err_deg": 2.9427361488342285
+        },
+        {
+          "target": [
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 1.0,
+          "median_err_deg": 4.011308670043945
+        },
+        {
+          "target": [
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 1.0,
+          "median_err_deg": 4.0599870681762695
+        },
+        {
+          "target": [
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 1.0,
+          "median_err_deg": 4.1711320877075195
+        },
+        {
+          "target": [
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 1.0,
+          "median_err_deg": 4.277384281158447
+        },
+        {
+          "target": [
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 1.0,
+          "median_err_deg": 3.735795259475708
+        }
+      ],
+      "neutral_audit": null,
+      "label": "DH_lesion_leaf",
+      "ctmc_final_recall_mean": 0.9913194444444443,
+      "neural_to_ctmc_ratio": 1.0087565674255694
+    },
+    {
+      "graph": "DH",
+      "lesion_slot": 2,
+      "eta": 0.15,
+      "kappa_c": 2.0,
+      "n_edges_intact": 3,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.7465277910232544,
+      "final_recall_ci_lo": 0.6909722089767456,
+      "final_recall_ci_hi": 0.8055555820465088,
+      "final_err_median_deg": 12.544964790344238,
+      "targets_above_50pct": 6,
+      "targets_above_80pct": 2,
+      "mean_attempts_per_trial": 39.95138931274414,
+      "mean_blocked_per_trial": 5.003472328186035,
+      "mean_accepted_per_trial": 3.725694417953491,
+      "mean_completed_per_trial": 3.6145832538604736,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.8333333134651184,
+          "median_err_deg": 10.376331329345703
+        },
+        {
+          "target": [
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.6458333134651184,
+          "median_err_deg": 14.793479919433594
+        },
+        {
+          "target": [
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.75,
+          "median_err_deg": 11.321172714233398
+        },
+        {
+          "target": [
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.875,
+          "median_err_deg": 11.042375564575195
+        },
+        {
+          "target": [
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.7083333134651184,
+          "median_err_deg": 14.279206275939941
+        },
+        {
+          "target": [
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 0.6666666865348816,
+          "median_err_deg": 13.876124382019043
+        }
+      ],
+      "neutral_audit": null,
+      "label": "DH_lesion_leaf",
+      "ctmc_final_recall_mean": 0.8767361111111112,
+      "neural_to_ctmc_ratio": 0.8514851636225634
+    },
+    {
+      "graph": "DH",
+      "lesion_slot": 2,
+      "eta": 0.15,
+      "kappa_c": 6.0,
+      "n_edges_intact": 3,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.9652777910232544,
+      "final_recall_ci_lo": 0.9409722089767456,
+      "final_recall_ci_hi": 0.9861111044883728,
+      "final_err_median_deg": 9.13292121887207,
+      "targets_above_50pct": 6,
+      "targets_above_80pct": 6,
+      "mean_attempts_per_trial": 39.44791793823242,
+      "mean_blocked_per_trial": 1.9270833730697632,
+      "mean_accepted_per_trial": 1.5034722089767456,
+      "mean_completed_per_trial": 1.4895833730697632,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            1,
+            3
+          ],
+          "recall_2s": 0.9583333134651184,
+          "median_err_deg": 10.035964965820312
+        },
+        {
+          "target": [
+            0,
+            3,
+            1
+          ],
+          "recall_2s": 0.9375,
+          "median_err_deg": 8.618173599243164
+        },
+        {
+          "target": [
+            1,
+            0,
+            3
+          ],
+          "recall_2s": 0.9583333134651184,
+          "median_err_deg": 8.757145881652832
+        },
+        {
+          "target": [
+            1,
+            3,
+            0
+          ],
+          "recall_2s": 0.9791666865348816,
+          "median_err_deg": 8.995719909667969
+        },
+        {
+          "target": [
+            3,
+            0,
+            1
+          ],
+          "recall_2s": 0.9583333134651184,
+          "median_err_deg": 10.276263236999512
+        },
+        {
+          "target": [
+            3,
+            1,
+            0
+          ],
+          "recall_2s": 1.0,
+          "median_err_deg": 8.557729721069336
+        }
+      ],
+      "neutral_audit": null,
+      "label": "DH_lesion_leaf",
+      "ctmc_final_recall_mean": 0.998263888888889,
+      "neural_to_ctmc_ratio": 0.9669565350076426
+    },
+    {
+      "graph": "Star",
+      "lesion_slot": 0,
+      "eta": 0.05,
+      "kappa_c": 2.0,
+      "n_edges_intact": 0,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.1666666716337204,
+      "final_recall_ci_lo": 0.1666666716337204,
+      "final_recall_ci_hi": 0.1666666716337204,
+      "final_err_median_deg": 129.31565856933594,
+      "targets_above_50pct": 1,
+      "targets_above_80pct": 1,
+      "mean_attempts_per_trial": 0.0,
+      "mean_blocked_per_trial": 0.0,
+      "mean_accepted_per_trial": 0.0,
+      "mean_completed_per_trial": 0.0,
+      "per_target_recall": [
+        {
+          "target": [
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 1.0,
+          "median_err_deg": 3.418417453765869
+        },
+        {
+          "target": [
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 118.54133605957031
+        },
+        {
+          "target": [
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 112.27274322509766
+        },
+        {
+          "target": [
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 163.175537109375
+        },
+        {
+          "target": [
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 161.65057373046875
+        },
+        {
+          "target": [
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 102.61186218261719
+        }
+      ],
+      "neutral_audit": null,
+      "label": "Star_lesion_hub",
+      "ctmc_final_recall_mean": 0.16666666666666666,
+      "neural_to_ctmc_ratio": 1.0000000298023224
+    },
+    {
+      "graph": "Star",
+      "lesion_slot": 0,
+      "eta": 0.05,
+      "kappa_c": 6.0,
+      "n_edges_intact": 0,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.1666666716337204,
+      "final_recall_ci_lo": 0.1666666716337204,
+      "final_recall_ci_hi": 0.1666666716337204,
+      "final_err_median_deg": 129.6350860595703,
+      "targets_above_50pct": 1,
+      "targets_above_80pct": 1,
+      "mean_attempts_per_trial": 0.0,
+      "mean_blocked_per_trial": 0.0,
+      "mean_accepted_per_trial": 0.0,
+      "mean_completed_per_trial": 0.0,
+      "per_target_recall": [
+        {
+          "target": [
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 1.0,
+          "median_err_deg": 3.644392490386963
+        },
+        {
+          "target": [
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 119.62635040283203
+        },
+        {
+          "target": [
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 111.58287048339844
+        },
+        {
+          "target": [
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 161.18040466308594
+        },
+        {
+          "target": [
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 162.79931640625
+        },
+        {
+          "target": [
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 103.59996795654297
+        }
+      ],
+      "neutral_audit": null,
+      "label": "Star_lesion_hub",
+      "ctmc_final_recall_mean": 0.16666666666666666,
+      "neural_to_ctmc_ratio": 1.0000000298023224
+    },
+    {
+      "graph": "Star",
+      "lesion_slot": 0,
+      "eta": 0.15,
+      "kappa_c": 2.0,
+      "n_edges_intact": 0,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.1597222238779068,
+      "final_recall_ci_lo": 0.1493055522441864,
+      "final_recall_ci_hi": 0.1666666716337204,
+      "final_err_median_deg": 130.4263916015625,
+      "targets_above_50pct": 1,
+      "targets_above_80pct": 1,
+      "mean_attempts_per_trial": 0.0,
+      "mean_blocked_per_trial": 0.0,
+      "mean_accepted_per_trial": 0.0,
+      "mean_completed_per_trial": 0.0,
+      "per_target_recall": [
+        {
+          "target": [
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.9583333134651184,
+          "median_err_deg": 8.858786582946777
+        },
+        {
+          "target": [
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 120.63941955566406
+        },
+        {
+          "target": [
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 114.29200744628906
+        },
+        {
+          "target": [
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 161.5825958251953
+        },
+        {
+          "target": [
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 160.1258087158203
+        },
+        {
+          "target": [
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 106.43406677246094
+        }
+      ],
+      "neutral_audit": null,
+      "label": "Star_lesion_hub",
+      "ctmc_final_recall_mean": 0.16666666666666666,
+      "neural_to_ctmc_ratio": 0.9583333432674408
+    },
+    {
+      "graph": "Star",
+      "lesion_slot": 0,
+      "eta": 0.15,
+      "kappa_c": 6.0,
+      "n_edges_intact": 0,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.1631944477558136,
+      "final_recall_ci_lo": 0.15625,
+      "final_recall_ci_hi": 0.1666666716337204,
+      "final_err_median_deg": 127.51945495605469,
+      "targets_above_50pct": 1,
+      "targets_above_80pct": 1,
+      "mean_attempts_per_trial": 0.0,
+      "mean_blocked_per_trial": 0.0,
+      "mean_accepted_per_trial": 0.0,
+      "mean_completed_per_trial": 0.0,
+      "per_target_recall": [
+        {
+          "target": [
+            1,
+            2,
+            3
+          ],
+          "recall_2s": 0.9791666865348816,
+          "median_err_deg": 8.670931816101074
+        },
+        {
+          "target": [
+            1,
+            3,
+            2
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 122.22557067871094
+        },
+        {
+          "target": [
+            2,
+            1,
+            3
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 115.62167358398438
+        },
+        {
+          "target": [
+            2,
+            3,
+            1
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 162.080810546875
+        },
+        {
+          "target": [
+            3,
+            1,
+            2
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 166.28079223632812
+        },
+        {
+          "target": [
+            3,
+            2,
+            1
+          ],
+          "recall_2s": 0.0,
+          "median_err_deg": 106.7912368774414
+        }
+      ],
+      "neutral_audit": null,
+      "label": "Star_lesion_hub",
+      "ctmc_final_recall_mean": 0.16666666666666666,
+      "neural_to_ctmc_ratio": 0.9791666865348816
+    },
+    {
+      "graph": "Star",
+      "lesion_slot": 1,
+      "eta": 0.05,
+      "kappa_c": 2.0,
+      "n_edges_intact": 2,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.65625,
+      "final_recall_ci_lo": 0.6041666865348816,
+      "final_recall_ci_hi": 0.7083333134651184,
+      "final_err_median_deg": 7.405052661895752,
+      "targets_above_50pct": 5,
+      "targets_above_80pct": 0,
+      "mean_attempts_per_trial": 40.30902862548828,
+      "mean_blocked_per_trial": 5.125,
+      "mean_accepted_per_trial": 3.746527910232544,
+      "mean_completed_per_trial": 3.625,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 0.7916666865348816,
+          "median_err_deg": 4.439209938049316
+        },
+        {
+          "target": [
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.4166666567325592,
+          "median_err_deg": 51.040245056152344
+        },
+        {
+          "target": [
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.7291666865348816,
+          "median_err_deg": 6.311530590057373
+        },
+        {
+          "target": [
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.6041666865348816,
+          "median_err_deg": 7.562577247619629
+        },
+        {
+          "target": [
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.6875,
+          "median_err_deg": 8.30264663696289
+        },
+        {
+          "target": [
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.7083333134651184,
+          "median_err_deg": 5.210641860961914
+        }
+      ],
+      "neutral_audit": null,
+      "label": "Star_lesion_leaf",
+      "ctmc_final_recall_mean": 0.7673611111111112,
+      "neural_to_ctmc_ratio": 0.8552036199095022
+    },
+    {
+      "graph": "Star",
+      "lesion_slot": 1,
+      "eta": 0.05,
+      "kappa_c": 6.0,
+      "n_edges_intact": 2,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.7152777910232544,
+      "final_recall_ci_lo": 0.6840277910232544,
+      "final_recall_ci_hi": 0.7465277910232544,
+      "final_err_median_deg": 4.537810325622559,
+      "targets_above_50pct": 4,
+      "targets_above_80pct": 3,
+      "mean_attempts_per_trial": 40.10416793823242,
+      "mean_blocked_per_trial": 1.732638955116272,
+      "mean_accepted_per_trial": 1.2916666269302368,
+      "mean_completed_per_trial": 1.28125,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 1.0,
+          "median_err_deg": 3.245760679244995
+        },
+        {
+          "target": [
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.375,
+          "median_err_deg": 58.78838348388672
+        },
+        {
+          "target": [
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.9583333134651184,
+          "median_err_deg": 3.602357864379883
+        },
+        {
+          "target": [
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.4791666567325592,
+          "median_err_deg": 50.28691101074219
+        },
+        {
+          "target": [
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.5416666865348816,
+          "median_err_deg": 7.315537452697754
+        },
+        {
+          "target": [
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.9375,
+          "median_err_deg": 3.9384937286376953
+        }
+      ],
+      "neutral_audit": null,
+      "label": "Star_lesion_leaf",
+      "ctmc_final_recall_mean": 0.7152777777777778,
+      "neural_to_ctmc_ratio": 1.0000000185179478
+    },
+    {
+      "graph": "Star",
+      "lesion_slot": 1,
+      "eta": 0.15,
+      "kappa_c": 2.0,
+      "n_edges_intact": 2,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.6319444179534912,
+      "final_recall_ci_lo": 0.5763888955116272,
+      "final_recall_ci_hi": 0.6944444179534912,
+      "final_err_median_deg": 14.058757781982422,
+      "targets_above_50pct": 4,
+      "targets_above_80pct": 2,
+      "mean_attempts_per_trial": 40.2881965637207,
+      "mean_blocked_per_trial": 5.291666507720947,
+      "mean_accepted_per_trial": 3.809027910232544,
+      "mean_completed_per_trial": 3.7048611640930176,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 0.8541666865348816,
+          "median_err_deg": 10.426971435546875
+        },
+        {
+          "target": [
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.4166666567325592,
+          "median_err_deg": 46.246421813964844
+        },
+        {
+          "target": [
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.75,
+          "median_err_deg": 12.924431800842285
+        },
+        {
+          "target": [
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.4166666567325592,
+          "median_err_deg": 23.815635681152344
+        },
+        {
+          "target": [
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.5416666865348816,
+          "median_err_deg": 16.090351104736328
+        },
+        {
+          "target": [
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 0.8125,
+          "median_err_deg": 12.499589920043945
+        }
+      ],
+      "neutral_audit": null,
+      "label": "Star_lesion_leaf",
+      "ctmc_final_recall_mean": 0.734375,
+      "neural_to_ctmc_ratio": 0.8605200584898604
+    },
+    {
+      "graph": "Star",
+      "lesion_slot": 1,
+      "eta": 0.15,
+      "kappa_c": 6.0,
+      "n_edges_intact": 2,
+      "n_targets": 6,
+      "n_seeds": 48,
+      "final_recall_mean": 0.6944444179534912,
+      "final_recall_ci_lo": 0.6597222089767456,
+      "final_recall_ci_hi": 0.7291666865348816,
+      "final_err_median_deg": 12.8439359664917,
+      "targets_above_50pct": 4,
+      "targets_above_80pct": 3,
+      "mean_attempts_per_trial": 39.83333206176758,
+      "mean_blocked_per_trial": 2.1354167461395264,
+      "mean_accepted_per_trial": 1.3993055820465088,
+      "mean_completed_per_trial": 1.3958333730697632,
+      "per_target_recall": [
+        {
+          "target": [
+            0,
+            2,
+            3
+          ],
+          "recall_2s": 0.9375,
+          "median_err_deg": 10.18045425415039
+        },
+        {
+          "target": [
+            0,
+            3,
+            2
+          ],
+          "recall_2s": 0.375,
+          "median_err_deg": 57.12152862548828
+        },
+        {
+          "target": [
+            2,
+            0,
+            3
+          ],
+          "recall_2s": 0.8541666865348816,
+          "median_err_deg": 11.11976146697998
+        },
+        {
+          "target": [
+            2,
+            3,
+            0
+          ],
+          "recall_2s": 0.4791666567325592,
+          "median_err_deg": 38.77342987060547
+        },
+        {
+          "target": [
+            3,
+            0,
+            2
+          ],
+          "recall_2s": 0.5208333134651184,
+          "median_err_deg": 18.081104278564453
+        },
+        {
+          "target": [
+            3,
+            2,
+            0
+          ],
+          "recall_2s": 1.0,
+          "median_err_deg": 9.157987594604492
+        }
+      ],
+      "neutral_audit": null,
+      "label": "Star_lesion_leaf",
+      "ctmc_final_recall_mean": 0.7083333333333334,
+      "neural_to_ctmc_ratio": 0.9803921194637523
+    }
+  ]
+}

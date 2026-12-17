@@ -1,0 +1,464 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.88in,top=0.90in,bottom=0.92in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[labelfont=bf,font=small,skip=5pt]{caption}
+\usepackage{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=TealBlue,pdftitle={Equivariant Probabilistic Neural Circuits},pdfauthor={Andrew R. Jamieson}]{hyperref}
+
+\definecolor{NavyBlue}{HTML}{1B365D}
+\definecolor{AccentBlue}{HTML}{0072B2}
+\definecolor{TealBlue}{HTML}{007A5E}
+\definecolor{WarmOrange}{HTML}{C2410C}
+\definecolor{BoxBg}{HTML}{F8FAFC}
+\definecolor{BoxFrame}{HTML}{1B365D}
+\definecolor{PredBg}{HTML}{ECFDF5}
+\definecolor{PredFrame}{HTML}{059669}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newtcolorbox{theorembox}[1][]{
+  colback=BoxBg,
+  colframe=BoxFrame,
+  boxrule=0.85pt,
+  arc=3pt,
+  left=7pt,right=7pt,top=4.5pt,bottom=4.5pt,
+  fonttitle=\bfseries\small,
+  title={#1}
+}
+
+\newtcolorbox{predictionbox}[1][]{
+  colback=PredBg,
+  colframe=PredFrame,
+  boxrule=0.85pt,
+  arc=3pt,
+  left=7pt,right=7pt,top=4.5pt,bottom=4.5pt,
+  fonttitle=\bfseries\small,
+  title={#1}
+}
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{1.1em}
+
+\begin{document}
+
+% ==============================================================================
+% TITLE BLOCK (PREPRINT / WORKING TECHNICAL REPORT FORMAT)
+% ==============================================================================
+\begin{center}
+  {\footnotesize\bfseries\color{AccentBlue} RESEARCH DISCUSSION NOTE \enspace\textbar\enspace DECEMBER~2026}\\[0.55em]
+  {\LARGE\bfseries\color{NavyBlue} Equivariant Probabilistic Neural Circuits: Bridging Algebraic Group Representations and Stochastic Bayesian Dynamics in Cortical and Hippocampal Networks}\\[0.75em]
+  {\normalsize\bfseries Andrew R.\ Jamieson}\\[0.22em]
+  {\small Independent synthesis and computational benchmark building on published neural-circuit models by Wen-Hao Zhang and colleagues}\\[0.22em]
+  {\small\itshape Lyda Hill Department of Bioinformatics, UT Southwestern Medical Center, Dallas, TX, USA}\\[0.65em]
+  \rule{0.96\textwidth}{0.6pt}
+\end{center}
+
+\vspace{-0.3em}
+\begin{abstract}
+\noindent
+Normative theories of brain computation have largely evolved along two tracks: (i) \textbf{stochastic Bayesian circuit models}, which ask how noisy recurrent microcircuits with diverse excitatory and inhibitory interneurons sample posterior distributions and evaluate model evidence; and (ii) \textbf{algebraic and geometric representation models}, which ask how neural manifolds encode group symmetries---from continuous Lie groups ($U(1)$ head direction, $\mathbb{T}^2$ hexagonal grid tori, and multi-scale heat-diffusion semigroups $e^{\tau\Delta}$) to finite non-abelian permutation groups ($S_n$ working-memory manipulation via Cayley graphs) and premotor reset monoids. Motivated by recent work from Zhang and collaborators across both tracks, this note explores how they connect through \textbf{$G$-equivariant stochastic dynamics and Peter--Weyl harmonic analysis on compact and finite groups}.
+
+We develop four bridge theorems alongside four extensions of the underlying circuit models: (1) Under quadratic Poisson rate coding $r_i(x)=R_0 v_i(x)^2$ on the positive unit sphere $\mathbb{S}^{N-1}_+$ over an $m$-dimensional manifold, the Euclidean pullback metric equals the conditional Fisher--Rao metric $I(x)=4R_0\Delta t\,J_v(x)^\top J_v(x)$, establishing pointwise isotropy under conformal embeddings $J_v^\top J_v = s(x)^2 I_m$, yielding a closed-form non-negative half-time factorization of symmetric random-walk place kernels with interior Fisher asymptote $I_\tau(x)=\frac{2R_0\Delta t}{\alpha\tau}g_x + O(1)$, and giving stationary densities proportional to $L(x)s(x)$ under Stratonovich dynamics vs.\ $L(x)s(x)^2$ under It\^o dynamics; (2) For any linear $G$-equivariant operator on a compact or finite group, Schur's lemma separates the trivial mode ($\hat{\tilde{p}}(\mathbf{1})=Z$ when activity encodes a calibrated unnormalized joint density) from non-trivial feature modes; (3) Coupled radial gain fluctuations $U_E(t)$ and feature diffusion satisfy the stationary harmonic-clock identity $p_{\mathrm{wall}}(z)\,\mathbb{E}[1/U_E\mid z]\propto \pi(z)$ at arbitrary gain-relaxation rates, alongside the linearized E--SOM Lyapunov covariance relation $C_{ES}=C_{SS}=\frac{b}{a+b}C_{EE}$ and $(p=2,q=1+\epsilon)$ contrast-calibrated normalization; and (4) Driving Cayley-graph working-memory swap motifs with local 2-slot logistic rates defines a reversible Glauber sampler on $\mathbb{T}^n\rtimes S_n$ whose neutral spectral gap matches the $n$-node motif Laplacian ($\lambda_2(\mathcal{L}_{\mathrm{IP}})=\lambda_2(\mathcal{L}_{H_G})$), whose neutral marginals obey $\dot{M}=-\mathcal{L}_{H_G}M$ with equilibrium two-slot logit slope $1$ vs.\ $1/2$ for unit-temperature Sinkhorn scaling, and whose single-slot lesion reachability reaches $(n-1)!$ iff the motif graph is 2-vertex-connected. Finally, we report exploratory analyses on three open recordings and execute a six-part \textbf{UTSW BioHPC computational validation suite} combining GPU/CPU circuit simulations with open-data reanalyses: (1) a 4-ring nonlinear working-memory lesion circuit ($4\times 128$ units + directional relays) achieving $100\%$ surviving recall on triangle lesions ($K_3$), collapsing to $16.7\%$ on Star hub lesions, and exposing an energetic saddle-barrier trap on path endpoint swaps; (2) an all-3-rat ($9$ module-days) uniform-prior periodic-torus replay audit of Gardner MEC recordings showing shared toroidal fluctuations above Poisson path replay, where constant diffusion predicted held-out foraging data better than inverse-gain ($1/u$) scaling on $8/9$ module-days (with the underlying mechanism open), paired with a $750$-neuron macaque pipeline benchmark showing late-delay non-identifiability ($41.7\%$) vs.\ pre-selection separation ($79.2\%$); (3) a $64$-maze hidden-horizon benchmark confirming the fixed- vs.\ geometric-horizon crossover alongside a $4.4\times$ sensitivity gain at $5\%$ FPR for trivial-irrep $-\log Z(y)$ over orientation entropy; (4) a 9-topology $\times$ 64-seed workspace-hub study showing that an uncued central hub (`Star4`) lifts endpoint-swap recall to $75.0\%$ vs.\ $6.2\%$ on 1D chains (`P4`); (5) exact boxcar $20$--$240\text{ ms}$ lag curves separating open-field MEC ($60\text{ ms}$ peak) from tracked-zero sleep ($100\text{ ms}$) while quantifying the finite-spike identifiability limit at Allen \texttt{VISp} spike counts; and (6) $100\times$-contrast nonlinear rings and five optotagged Allen \texttt{VISp} NWB sessions showing $48\%$ lower PV+ RMSE for linear vs.\ quadratic contrast fits and $0.926$--$0.986$ OOD AUROC for grating-subspace residuals vs.\ near-chance scalar E/PV.
+\end{abstract}
+\rule{\textwidth}{0.6pt}
+
+% ==============================================================================
+% SECTION 1: INTRODUCTION
+% ==============================================================================
+\section{Introduction: Two Tracks Toward One Circuit Theory}
+
+A central goal of theoretical neuroscience is to connect the microscopic anatomy and nonlinear stochastic dynamics of canonical neural circuits to macroscopic normative computations \citep{echeveste2020cortical,zhang2023sampling}. Recent studies by Zhang and collaborators have developed two complementary research programs:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Stochastic Bayesian inference in canonical cortical circuits (Track A):} Building on sampling in recurrent spiking networks \citep{zhang2023sampling}, continuous attractor networks (CANs) equipped with excitatory (E) neurons, globally pooling parvalbumin (PV) interneurons, and locally tuned somatostatin (SOM) interneurons implement Langevin and underdamped Hamiltonian posterior sampling, switching between static and dynamic tracking regimes via SOM gain modulation \citep{sale2024bayesian,sale2025unified}. Subsequent work characterizes emergent natural-gradient adaptation scaled by Fisher information alongside resting-to-evoked annealing \citep{chen2025natural}, concurrent posterior sampling and ELBO-like model evidence computation across the first two dominant CAN subspaces \citep{ren2026concurrent}, and heavy-tailed (Student-$t$) scale-mixture Langevin dynamics driven by Gamma-distributed population activity under divisive normalization \citep{chen2026scalemixture}.
+  \item \textbf{Algebraic symmetry, spectral diffusion, and group-structured circuits (Track B):} In spatial cognition, head-direction ensembles emerge from $U(1)$ Lie-algebra path integration \citep{zhao2025headdirection}, hexagonal entorhinal grid modules emerge from distance-preserving \emph{conformal isometric} embeddings of $(\mathbb{R}^2,+)$ onto flat tori \citep{xu2025conformal,schoyen2025conformal}, and multi-scale hippocampal place fields emerge as non-negative inner-product factorizations of fixed-horizon random-walk kernels $P_\tau = e^{\tau\Delta}$ \citep{zhao2025place}, complementing discounted successor representations \citep{stachenfeld2017hippocampus}. In higher cognition and motor sequencing, prefrontal working-memory (WM) sequence manipulation maps onto generating sets and Cayley graphs $C(S_n,G)$ of the symmetric group $S_n$ \citep{zuo2025mental,bien2026cayley}, while premotor HVC circuits in songbirds exhibit self-sustaining syllable sequences with optogenetic ``skipping-record'' resets \citep{trusel2026holistic}.
+\end{enumerate}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_unification_architecture.pdf}
+  \caption{\textbf{Proposed Connections Between Algebraic Representations and Bayesian Circuit Dynamics.} Track B (left: Lie-group spatial manifolds, multi-scale heat diffusion, and finite Cayley/monoid sequence circuits) and Track A (right: natural-gradient annealing, concurrent model evidence and Gamma scale-mixture Langevin dynamics, and E--PV--SOM--VIP Hamiltonian microcircuits) connect through four mathematical bridges (center, Theorems~1--4).}
+  \label{fig:arch}
+\end{figure}
+
+This note examines how Track A and Track B connect formally on group-structured latent spaces (Figure~\ref{fig:arch}). Section~\ref{sec:upgrades} first explores four extensions of the existing circuit models involving contrast calibration, gain-modulated sampling clocks, spatial priors, and memory-swap graph topology. Section~\ref{sec:bridge} states four bridge theorems linking both tracks, and Section~\ref{sec:experiments} reports initial exploratory pilots on three open recordings followed by six UTSW BioHPC computational studies (Waves~1 and~2) combining circuit simulations with open-data reanalyses.
+
+% ==============================================================================
+% SECTION 2: EXTENSIONS OF THE CIRCUIT MODELS
+% ==============================================================================
+\section{Extensions of the Canonical Circuit Models}
+\label{sec:upgrades}
+
+\subsection{Contrast Invariance, Persistence Phase Boundaries, and an Exact E--SOM Lyapunov Law}
+\label{sec:esom}
+
+In the canonical E--PV--SOM ring attractor of \citet{sale2024bayesian}, E-neuron synaptic inputs $u_E(\theta,t)$ evolve under translation-invariant Gaussian kernels $W_{YX}(\theta) = w_{YX}(\sqrt{2\pi}a)^{-1}e^{-\theta^2/2a^2}$, internal multiplicative Poisson noise $\sqrt{\tau F_E [u_E]_+}\,\xi(\theta,t)$, additive tuned SOM inhibition ($r_S = g_S [u_S]_+$), and PV-mediated divisive normalization:
+\begin{equation}
+  r_E(\theta,t) = \frac{[u_E(\theta,t)]_+^p}{1 + \rho k_1 \int [u_E(\theta',t)]_+ \, d\theta' + \rho \epsilon \int [u_E(\theta',t)]_+^2 \, d\theta'}, \qquad (p=2).
+  \label{eq:dn_general}
+\end{equation}
+Standard CAN models set $k_1 = 0, \epsilon = w_{EP} > 0$ (pure quadratic pooling, $q=2$). While the reduced E--PV Langevin sampler has stationary variance $\mathrm{Var}(z_E)=\sigma_E^2/(2g_{EF})$---in which the effective time constant $\tau_E = \tau U_E$ cancels identically across contrasts---the full E--PV--SOM mixed Langevin--Hamiltonian calibration manifold \citep[Eq.~21, with $w_{SF}=0$ so $U_S \propto R_E$ and $R_S = g_S U_S$]{sale2024bayesian} requires
+\begin{equation}
+  \left(g_S c_{SE} w_{SE} w_{ES}\right)\frac{R_E}{U_E} - (1 - \alpha_L)w_{EF}\frac{R_F}{U_E} = \frac{G(\alpha_L)}{c_{SE}} = \mathrm{const}.
+  \label{eq:mixed_calib}
+\end{equation}
+Under pure quadratic PV pooling ($k_1=0, \epsilon>0$), Eq.~\eqref{eq:dn_general} is \emph{degree-0 homogeneous} at large drive ($R_E$ saturates while $U_E \propto R_F$): across the plotted $1{,}000$-fold drive sweep ($R_F \in [0.5, 501]$), $R_E/R_F$ falls $739$-fold and $R_E/U_E$ falls $695$-fold (Figure~\ref{fig:can}A), confining fixed-weight mixed calibration to a crossover regime \citep[\S4.3]{sale2024bayesian}.
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_can_contrast_and_esom_lyapunov.pdf}
+  \caption{\textbf{Asymptotic Contrast Calibration and E--SOM Covariance Structure.} \textbf{(A)} Normalized gain ratio $(R_E/R_F)/\mathrm{ref}$ across a $1{,}000$-fold drive sweep: quadratic PV pooling ($p=2,q=2$) drops $739$-fold ($R_E/U_E$ drops $695$-fold), whereas linear PV pooling ($p=2,q=1$, analogous to linear inhibitory scaling in stabilized supralinear networks \citep{rubin2015stabilized}) keeps $U_E/R_F$ within $0.38\%$ across the sweep, and adding a small quadratic ceiling $\epsilon>0$ preserves $>2$ decades of near-linearity. \textbf{(B)} Scalar bump-amplitude phase map of Eq.~\eqref{eq:amp_ode} separating sensory-driven linear coding ($J<B$) from persistent working-memory attractors ($J>B+2\sqrt{C}$). \textbf{(C)} Linearized 2D Lyapunov covariances $C_{EE}$ and $C_{ES}=C_{SS}=\frac{b}{a+b}C_{EE}$ overlaid with 4,000-trial SDE ensembles alongside the slow relaxation rate $\mathrm{Re}(\lambda_-)$, which peaks at critical damping $h_c=(\sqrt{a}-\sqrt{b})^2$ ($\Delta=0$).}
+  \label{fig:can}
+\end{figure}
+
+Projecting onto a Gaussian bump profile $u_E = U\phi$ yields the deterministic amplitude equation
+\begin{equation}
+  \tau \dot{U} = -U + I_F + \frac{J U^2}{1 + B U + C U^2}, \qquad \left(J = \frac{\rho w_{EE}}{\sqrt{2}},\; B \propto k_1,\; C \propto \epsilon\right),
+  \label{eq:amp_ode}
+\end{equation}
+which exposes an exact architectural dichotomy (Figure~\ref{fig:can}B):
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Sensory-driven contrast invariance ($C=0$, $J < B$):} Pure linear PV summation ($q=1$) makes $r_E$ degree-1 homogeneous for $BU \gg 1$, locking $R_E/U_E \to 1/B$ and $U_E \propto R_F$ globally across arbitrarily high contrasts without weight retuning, while preserving exact Gaussian firing width $a$.
+  \item \textbf{Persistent working memory with a broad linear window ($C > 0$ small, $J > B + 2\sqrt{C}$):} At $I_F=0$, pure $C=0$ cannot stabilize a persistent bump (for $J>B$, $U^* = 1/(J-B)$ is an unstable threshold). Retaining a small quadratic saturation floor $C>0$ stabilizes an upper persistent WM state when $J > B + 2\sqrt{C}$, while creating a tunable multi-decade near-linear window $1/B \ll U \ll B/C$.
+\end{itemize}
+
+\paragraph{Exact 2D E--SOM covariance identity and damping control.}
+Let $a = g_{EF}/\tau_E > 0$, $b = g_{SE}/\tau_S > 0$, and $h = -g_{ES}/\tau_E \ge 0$ (noting inhibitory $g_{ES} < 0$). The projected E--SOM drift matrix in $\dot{\bm{z}} = -M\bm{z} + \dots$ \citep[Eqs.~11--12]{sale2024bayesian} is
+\begin{equation}
+  M = \begin{pmatrix} a - h & h \\ -b & b \end{pmatrix}, \qquad T = \mathrm{tr}(M) = a + b - h > 0, \qquad \det(M) = ab, \qquad \lambda_\pm = \frac{T \pm \sqrt{T^2 - 4ab}}{2},
+  \label{eq:eigs_corrected}
+\end{equation}
+which follow from the characteristic polynomial of the drift matrix in Eqs.~11--12 of \citet{sale2024bayesian}. At fixed $(a,b)$, the slow relaxation rate $\mathrm{Re}(\lambda_-)$ is maximized ($\sqrt{ab}$) at critical damping $h_c = (\sqrt{a}-\sqrt{b})^2$. With internal Poisson noise entering E alone and fixed linearized coefficients, solving the 2D continuous Lyapunov equation $MC + CM^\top = \mathrm{diag}(\sigma_E^2/\tau_E, 0)$ yields ($4\times 10^{-17}$ numerical residual; Figure~\ref{fig:can}C):
+\begin{equation}
+  C_{EE} = \frac{\sigma_E^2}{2g_{EF}}\,\frac{a+b}{a+b-h}, \qquad C_{ES} = C_{SS} = \frac{b}{a+b}\,C_{EE}.
+  \label{eq:lyapunov_law}
+\end{equation}
+Imposing posterior calibration ($C_{EE} = 1/\Lambda$ with $w_{EF} \propto 1/\alpha_L$) requires $h = (1-\alpha_L)(a+b)$; simultaneous critical damping ($T^2=4ab$) uniquely locks the Langevin mixing fraction to $\alpha_L^* = \frac{2\sqrt{ab}}{a+b}$. This frames VIP$\to$SOM disinhibition as a physiological damping controller toggling between near-critical static inference ($\Delta \ge 0$) and underdamped theta-oscillatory dynamic tracking ($\Delta < 0$). Finally, in coupled multi-area circuits, adding a probability-current-preserving skew drift $c_i = \pi^{-1}\partial_j(\pi Q_{ij})$ ($Q = -Q^\top$, giving $c = -Q\nabla V$ for constant $Q$, or linear cross-area coupling $A(z-m)$ when $A\Sigma + \Sigma A^\top = 0$) leaves $\pi$ strictly invariant while accelerating mixing across anisotropic modes \citep{ma2015complete,duncan2016variance}.
+
+\subsection{The All-Timescale Harmonic Clock Theorem \& Jarzynski Evidence Readout}
+\label{sec:clock}
+
+Two 2026 studies from the Zhang lab analyze the same two dominant CAN subspaces: radial total activity $U_E(t)$, which tracks an ELBO-like model evidence proxy \citep{ren2026concurrent} and obeys a Gamma distribution under divisive normalization \citep{chen2026scalemixture}, and feature position $z_E(t)$, whose effective Langevin time constant $\tau_E(t) = \tau U_E(t)$ is multiplicatively modulated by $U_E(t)$.
+
+First, projecting Eq.~(1)'s multiplicative Poisson noise $\sqrt{\tau F_E [u_E]_+}$ onto a fixed bump profile yields radial noise amplitude $\sigma_U\sqrt{U_E}$; paired with linearized restoring drift $-\kappa(U_E - \bar{U})$, radial fluctuations follow the \textbf{Cox--Ingersoll--Ross (CIR)} diffusion $dU_E = \kappa(\bar{U}-U_E)\,dt + \sigma_U\sqrt{U_E}\,dW_U$, whose exact stationary law is $\mathrm{Gamma}(\alpha,\beta)$ with shape $\alpha = 2\kappa\bar{U}/\sigma_U^2$ and rate $\beta = 2\kappa/\sigma_U^2$. By Feller's boundary classification, $U_E=0$ is inaccessible for $\alpha \ge 1$, while \textbf{$\alpha > 1$} is the exact threshold for a finite mean sampling clock $\mathbb{E}[1/U_E] = \beta/(\alpha-1) < \infty$ (generating Student-$t_{2\alpha}$ short-lag increments).
+
+Second, whenever sensory input is finite-contrast or multimodal---and \emph{necessarily} when $U_E$ encodes stimulus-dependent model evidence---$\bar{U}(z)$ varies with $z$. Consider the coupled 2D It\^o dynamics at \textbf{arbitrary} timescale ratio $\tau_U / \tau_z$ (with $m(u)=1/u$ and $\ell(z)=\log\pi(z)$):
+\begin{equation}
+  dz = m(U)\,\ell'(z)\,dt + \sqrt{2m(U)}\,dW_z, \qquad dU = H(z,U)\,dt + \nu(z,U)\,dW_U, \qquad d\langle W_z, W_U\rangle = \rho_c\,dt.
+  \label{eq:coupled_cir}
+\end{equation}
+
+\begin{theorembox}[Theorem 0 (All-Timescale Harmonic Clock Identity)]
+Let $P_{\mathrm{wall}}(z,u)$ be an ergodic stationary density of Eq.~\eqref{eq:coupled_cir} on $u>0$ with vanishing boundary probability currents and finite mean inverse gain $\mathbb{E}_{\mathrm{wall}}[1/U] < \infty$. Applying the backward generator to smooth test functions $\varphi(z)$ independent of $u$ annihilates the $u$-transport and cross-variation terms, yielding $\partial_z[\ell'(z)W(z) - \partial_z W(z)] = 0$ for $W(z) = \int_0^\infty u^{-1} P_{\mathrm{wall}}(z,u)\,du$ (zero marginal current under reflecting or periodic zero-flux conditions). Hence, for \emph{any} gain-relaxation rate $\kappa$ and noise correlation $\rho_c$:
+\begin{equation}
+  p_{\mathrm{wall}}(z)\,\mathbb{E}_{\mathrm{wall}}\!\left[\frac{1}{U} \;\middle|\; z\right] \;\propto\; \pi(z).
+  \label{eq:harmonic_clock}
+\end{equation}
+\end{theorembox}
+
+Equation~\eqref{eq:harmonic_clock} has two consequences (Figure~\ref{fig:clock}A--B): (i) unweighted wall-clock samples of $z_E(t)$ are weighted toward high-gain modes by the \emph{conditional harmonic mean} $\mathbb{E}[1/U\mid z]^{-1}$, while low-$U_E$ valleys increase local diffusivity across barriers; and (ii) weighting samples by $1/U_E(t)$ (changing clock to $ds = dt/U_E(t)$) recovers the target $\pi(z)$ even when $\tau_U \sim \tau_z$. Moreover, in the weak-modulation regime $R_F/\lambda_0 \ll 1$, a spontaneous afferent baseline $\lambda_F(\theta\mid z) = \lambda_0 + R_F e^{-(\theta-z)^2/2a^2}$ yields first-order log-rate $\log\lambda_F(\theta\mid z) \approx \log\lambda_0 + \frac{R_F}{\lambda_0}e^{-(\theta-z)^2/2a^2}$, providing a concrete low-contrast regime in which Gaussian feedforward convolution approximates a bimodal log-likelihood \citep[\S5]{sale2024bayesian}.
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_harmonic_clock_and_jeffreys_geometry.pdf}
+  \caption{\textbf{The All-Timescale Harmonic Clock Law and Dimension-Dependent Conformal Jeffreys Priors.} \textbf{(A)} Sample path and conditional harmonic clock profile $\mathbb{E}[1/U\mid z]^{-1}$ of the coupled 2D CIR--Langevin system~\eqref{eq:coupled_cir} at comparable timescales ($\kappa=1.5, \sigma_U=0.7$) in a bimodal potential: depressed bump height $U_E$ in the barrier valley ($z\approx 0$) accelerates inter-mode jumps. \textbf{(B)} Unweighted wall-clock occupancy matches the harmonic-mean distortion $\pi(z)/\mathbb{E}[1/U\mid z]$ (halving valley mass), whereas $1/U_E$-weighted readout recovers the exact target $\pi(z)$ without timescale separation. \textbf{(C)} Radial densities of 12,000-particle 2D ensembles on a reward-warped conformal grid $G(x)=s(x)^2 I_2$: raw 2D It\^o diffusion matches the exact 2D Jeffreys volume prior $L(x)s(x)^2$, whereas 2D Stratonovich diffusion yields $L(x)s(x)^1$.}
+  \label{fig:clock}
+\end{figure}
+
+Third, connecting the resting-to-evoked annealing transient \citep{chen2025natural} to model evidence \citep{ren2026concurrent}: for an externally ramped protocol $\beta(t): 0 \to 1$ with frozen invariant family $f_\beta(z) = p_0(z)L(z)^\beta$ (normalized resting prior $p_0$ and full Poisson likelihood $L(z)=p(r_F\mid z)$ retaining stimulus-dependent normalization terms), the Jarzynski/AIS path-work functional $W = -\int_0^T \dot{\beta}(t)\log L(z_E(t))\,dt$ satisfies $\mathbb{E}_F[e^{-W}] = p(r_F)$ and $\log p(r_F) = -\mathbb{E}_F[W] + D_{\mathrm{KL}}(\mathbb{P}_F \| \Theta_*\mathbb{P}_R)$ \citep{jarzynski1997nonequilibrium,neal2001annealed}. Appending a latent-independent cue $y$ with known $p_Y(y)$ leaves ideal posterior samples unchanged while shifting $\log p(r_F, y)$ by $\log[p_Y(y_1)/p_Y(y_2)]$, providing a clean dissociation test for absolute neural evidence coding.
+
+\subsection{Dimension-Dependent It\^o vs.\ Stratonovich Jeffreys Priors}
+\label{sec:jeffreys}
+
+Encoding a non-uniform prior in a CAN requires breaking translation invariance (e.g., heterogeneous tuning density $\rho(\theta)$ or reward-warped spatial scale $s(x)$ \citep{boccara2019entorhinal,wen2024rapid}), inducing a state-dependent Fisher metric $G(x)$ \citep{chen2025natural,xu2025conformal}. For an uncompensated natural-gradient diffusion $dx_i = A_{ij}(x)\partial_j\log L(x)\,dt + \sqrt{2}E_{ik}(x)\star dW_k$ with scalar conformal frame $G(x) = s(x)^2 I_d$ ($A = s^{-2}I_d, E = s^{-1}I_d$, smooth $s>0$), solving the zero-flux Fokker--Planck equation gives the stationary coordinate densities (Figure~\ref{fig:clock}C):
+\begin{equation}
+  p_{\mathrm{stat}}^{\mathrm{It\hat{o}}}(x) \propto L(x)\,s(x)^2, \qquad
+  p_{\mathrm{stat}}^{\mathrm{Strat}}(x) \propto L(x)\,s(x)^1, \qquad
+  L(x)\,p_{\mathrm{Jeffreys}}(x) = L(x)\sqrt{\det G(x)} = L(x)\,s(x)^d.
+  \label{eq:dim_jeffreys}
+\end{equation}
+Thus, in \textbf{1D cortical rings ($d=1$)}, physical colored synaptic noise (the Wong--Zakai Stratonovich limit) produces the 1D Jeffreys density $p(z)\propto L(z)s(z)$ without explicit prior-gradient synapses; whereas in \textbf{2D conformal grid modules ($d=2$)}, raw It\^o diffusion matches the 2D Jeffreys volume density $L(x)s(x)^2$.
+
+\subsection{Closed-Form Combinatorics, Biconnectivity, Schreier--Sims Control, and Parallel Depth in Cayley-Graph Working Memory}
+\label{sec:cayley_upgrades}
+
+In \citet{bien2026cayley}, $n$ CAN memory slots $M_1,\dots,M_n$ execute sequence permutations in $S_n$ via 2-item swaps $(i\,j)\in G$, each wired through two temporary relay motifs $T_{ij}, T_{ji}$. Four algebraic results sharpen and scale their framework (Figure~\ref{fig:cayley}A--B and Table~\ref{tab:cayley}):
+
+\begin{table}[t!]
+  \centering
+  \caption{\textbf{Algebraic, Spectral, Parallel-Routing, and Lesion Metrics for 6-Item ($S_6$, $6!=720$) Working-Memory Architectures.} Verified by exhaustive $S_6$ enumeration and Laplacian diagonalization.}
+  \label{tab:cayley}
+  \footnotesize
+  \setlength{\tabcolsep}{3.6pt}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    \textbf{Architecture ($n=6$)} & \textbf{Swaps (Relays)} & \textbf{Mean Swaps $\bar{d}$} & \textbf{Parallel Depth} & \textbf{Gap $\lambda_2(\mathcal{L}_{H_G})$} & \textbf{Surviving Orders $r$} \\
+    \midrule
+    Adjacent Chain $A$ & $5\;\;(10)$ & $7.500$ & $6\;\;(\nu=3)$ & $0.268$ & $12$ \\
+    Centralized Star $C$ & $5\;\;(10)$ & $4.783$ & $7\;\;(\nu=1)$ & $1.000$ & $1$ \\
+    \textbf{Community Tree \texttt{CS}} \citep{bien2026cayley} & $\mathbf{5\;\;(10)}$ & $\mathbf{5.772}$ & $\mathbf{7\;\;(\nu=2)}$ & $\mathbf{0.438}$ & $\mathbf{6}$ \\
+    Simple Cycle $C_6$ ($+1$ swap) & $6\;\;(12)$ & $5.167$ & $5\;\;(\nu=3)$ & $1.000$ & $\mathbf{120}$ \textit{(max)} \\
+    \textbf{2-Hub Double-Star \texttt{DH} ($K_2 \vee \bar{K}_4$)} & $\mathbf{9\;\;(18)}$ & $\mathbf{4.117}$ & $\mathbf{4\;\;(\nu=2)}$ & $\mathbf{2.000}$ & $\mathbf{120}$ \textit{(max)} \\
+    Complete Graph $F$ ($K_6$) & $15\;\;(30)$ & $3.550$ & $\mathbf{2\;\;(\nu=3)}$ & $6.000$ & $120$ \textit{(max)} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Exact closed-form serial swap lengths for all $n$:} Averaging over all $n!$ permutations (with $c(\sigma)$ counting all cycles including fixed points, $f(\sigma)$ counting fixed points, and $H_n = \sum_{k=1}^n k^{-1}$), brute-force $O(n!)$ BFS is replaced by exact closed forms: $\bar{d}(F,n) = n - H_n$ (Cayley's formula), $\bar{d}(A,n) = n(n-1)/4$ (expected Coxeter inversions), and for the centralized star $C = \{(1\,i)\}$ \citep{akers1989group},
+  \begin{equation}
+    d_C(\sigma,e) = n + c(\sigma) - 2f(\sigma) - 2\mathbf{1}_{\{\sigma(1)\neq 1\}} \quad\Longrightarrow\quad \bar{d}(C,n) = n + H_n - 4 + \frac{2}{n} \quad (n\ge 2),
+  \end{equation}
+  proving that $O(n)$-wired Star $C$ trails $O(n^2)$-wired Complete $F$ by only $2H_n - 4 + 2/n = O(\log n)$ swaps.
+  \item \textbf{Biconnectivity equivalence for lesion tolerance:} Because $\langle(i\,j): ij\in E(H)\rangle = \prod_{B\in\pi_0(H)} S_B$, worst-case reachability after inactivating one \emph{memory} motif $M_i$ \citep[Eq.~4]{bien2026cayley} is $r(G,n) = \min_i \prod_{B\in\pi_0(H_G-i)} |B|!$, which reaches the ceiling \textbf{$(n-1)!$ iff $H_G$ is 2-vertex-connected} ($n\ge 3$); similarly, full $n!$ reachability survives disabling any single swap edge iff $H_G$ is 2-edge-connected. At $n=8$, a single hub deletion leaves $24$ reachable orders on the balanced two-star community tree ($5{,}040/24 = 210\times$ below $(n-1)!$, or $6$ survivors / $840\times$ under an asymmetric $1{+}6$ split), whereas Cycle $C_8$ ($|G|=8$) and 2-Hub Double-Star \texttt{DH} ($|G|=13$, gap $\lambda_2=2$ for all $n\ge 4$) retain $7!=5{,}040$ (Figure~\ref{fig:cayley}B).
+  \item \textbf{Exponential controller compression ($n! \to O(n^2)$ units):} Assigning one root control neuron per $\sigma\in S_n$ requires $n!$ units. Factoring along the \textbf{Schreier--Sims stabilizer chain} $S_n \supset S_{n-1} \supset \dots \supset S_1$ ($\sigma = c_n c_{n-1}\cdots c_2$, where stage $k$ selects transposition $c_k = (k\; j_k)$) compresses control to $n-1$ sequential stages with $\binom{n}{2}$ non-identity coset selectors ($\binom{n}{2}+|G|$ selector+driver units under timed factored cues and re-arming conjugate inhibition, executing in $\le 3n-5$ swaps on $C$ and $\le 3n-7$ on \texttt{DH}).
+  \item \textbf{Parallel commuting swap layers:} Disjoint swaps commute. Replacing global tree inhibition with \emph{slot-conflict inhibition} allows matchings of size $\le \nu(H_G)$ to fire synchronously. Star $C$ has $\nu(C)=1$ (every swap uses $M_1$, permitting one swap per layer), whereas $K_n$ executes \emph{every} permutation in at most \textbf{2 parallel involution layers} ($n\ge 3$), \texttt{DH} ($\nu=2$) cuts $n=6$ worst-case depth from $7$ to $4$ (lower bound $\lceil(n-2)/2\rceil$), and sufficiently strong regular spectral expanders achieve $O(\log^2 n)$ to $O(\log n)$ parallel layers \citep{alon1994routing,nenadov2023routing}.
+\end{enumerate}
+
+% ==============================================================================
+% SECTION 3: THE ALGEBRAIC-BAYESIAN BRIDGE (THEOREMS 1-4)
+% ==============================================================================
+\section{The Algebraic--Bayesian Bridge: Four Theorems}
+\label{sec:bridge}
+
+\begin{theorembox}[Theorem 1 (Pullback--Fisher Equivalence \& Half-Time Heat-Kernel Place Factorization)]
+Let $v : \mathcal{M} \to \mathbb{S}^{N-1}_+$ ($\|v(x)\|_2=1, v_i(x)>0$) on an $m$-dimensional manifold $\mathcal{M}$ drive independent Poisson spike counts $n_i \sim \mathrm{Poisson}(r_i(x)\Delta t)$ with quadratic firing rates $r_i(x) = R_0 v_i(x)^2$ ($\sum_i r_i(x) = R_0$).
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Conformal Isometry $\equiv$ Pointwise Isotropic Fisher Metric:} $I_{ab}(x) = 4R_0\Delta t\,(J_v(x)^\top J_v(x))_{ab}$. Thus conformal embedding $J_v^\top J_v = s(x)^2 I_m$ \citep{xu2025conformal,schoyen2025conformal} holds iff the Fisher--Rao metric is pointwise isotropic ($I(x) = 4R_0\Delta t\,s(x)^2 I_m$, globally flat when $s$ is constant), while $\langle v(x),v(y)\rangle$ equals the single-spike categorical Bhattacharyya affinity (and $\exp[-\frac{1}{2}R_0\Delta t\|v(x)-v(y)\|^2]$ for the spike-count vector).
+  \item \textbf{Closed-Form Non-Negative Place Embeddings \& Precision Ladder:} For any symmetric Markov walk $P_1$, $P_{2k} = P_k P_k^\top$. Defining $q(x'\mid x,\tau) = p(x'\mid x,\tau)/\sqrt{p(x\mid x,\tau)p(x'\mid x',\tau)}$, every even scale $\tau = 2k$ \citep{zhao2025place} admits
+  \begin{equation}
+    h_y(x,\tau) = \frac{p(y\mid x,\tau/2)}{\sqrt{p(x\mid x,\tau)}} \ge 0 \quad\Longrightarrow\quad \langle h(x,\tau), h(x',\tau)\rangle \equiv q(x'\mid x,\tau),
+    \label{eq:halftime}
+  \end{equation}
+  yielding a non-negative fixed-horizon factorization without optimization (Figure~\ref{fig:master}A), distinct from discounted successor representations $(I-\gamma P_1)^{-1}$ \citep{stachenfeld2017hippocampus}. On smooth interiors with generator $\alpha\Delta$ where $q_\tau(x,\exp_x u) \simeq \exp(-|u|_g^2/4\alpha\tau)$, $J_h^\top J_h = -\nabla_y^2 q_\tau|_{y=x} = \frac{1}{2\alpha\tau}g_x + O(1)$, giving the short-time interior precision ladder (Figure~\ref{fig:master}B):
+  \begin{equation}
+    I_\tau(x) = \frac{2R_0\Delta t}{\alpha\tau}\,g_x + O(1).
+    \label{eq:fisher_ladder}
+  \end{equation}
+\end{enumerate}
+\end{theorembox}
+
+\begin{theorembox}[Theorem 2 (Peter--Weyl Subspace Splitting of Model Evidence vs.\ Feature Modes)]
+Let $G$ be a compact or finite group with normalized Haar measure $dg$. By the Peter--Weyl theorem, $L^2(G) \cong \mathbb{C}\cdot\mathbf{1} \oplus \bigoplus_{\lambda\neq\mathbf{1}}(V_\lambda\otimes V_\lambda^*)$. Under group Fourier transform $\hat{f}(\lambda) = \int_G f(g)\rho_\lambda(g)\,dg$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Linear Schur Decoupling:} For any $G$-equivariant linear operator (including linearization around a $G$-invariant state), a left-invariant synaptic kernel $W(g,g')=\kappa(g'^{-1}g)$ acts as $\hat{f}(\lambda)\hat{\kappa}(\lambda)$, a right-invariant kernel $\kappa(gg'^{-1})$ acts as $\hat{\kappa}(\lambda)\hat{f}(\lambda)$, and a bi-invariant class kernel acts as scalar $c_\lambda\hat{f}(\lambda)$, orthogonally separating the 1D \textbf{trivial irrep $\lambda=\mathbf{1}$} from all non-trivial feature irreps $\lambda\neq\mathbf{1}$.
+  \item \textbf{Trivial Irrep $=$ Model Evidence:} Whenever population activity represents a calibrated unnormalized joint density $\tilde{p}(g) = p(r_F\mid g)p(g)$ relative to Haar measure, its trivial projection equals model evidence $\hat{\tilde{p}}(\mathbf{1}) = \int_G p(r_F,g)\,dg = p(r_F) = Z$, connecting global CAN gain ($\lambda=0$) and feature harmonics ($\lambda=\pm 1$) \citep{ren2026concurrent}.
+  \item \textbf{Harmonic Exponential-Family Duality \citep{cohen2015harmonic}:} Finite $G$-invariant log-density spaces $\log\tilde{p}(g)=\langle\eta,T(g)\rangle$ close linearly under Bayes' rule ($\eta_{\mathrm{post}}=\eta_1+\eta_2$), whereas finite density Fourier blocks $\hat{p}(\lambda)$ close linearly under group convolution/diffusion and couple via Clebsch--Gordan tensor products under cue multiplication.
+\end{enumerate}
+\end{theorembox}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig4_cayley_bayesian_mental_programming.pdf}
+  \caption{\textbf{Bayesian Mental Programming on Cayley Graphs $C(S_n,G)$.} \textbf{(A)} Closed-form and enumerated mean serial swap distances across $S_3$--$S_8$. \textbf{(B)} Single-motif lesion reachability $r(G,n)$, comparing the biconnected $(n-1)!$ ceiling against the balanced community tree ($210\times$ ratio at $n=8$) alongside $n=6$ parallel matching depths. \textbf{(C)} Worst-case total-variation convergence of local 2-slot Glauber MCMC to $\pi(\sigma\mid L)$ on $S_5$ at equal total attempt budget: Cycle $C_5$ (+1 edge) has an $8.4\times$ larger spectral gap ($10.5\times$ at equal per-edge rate) and Double-Hub \texttt{DH} has a $2.9\times$ larger gap ($5.1\times$ per-edge) than Community Tree \texttt{CS}. \textbf{(D)} Two-slot equilibrium logit slope comparison between unit-temperature Bayesian sampling ($\mathrm{logistic}(d)$) and Sinkhorn scaling ($\mathrm{logistic}(d/2)$).}
+  \label{fig:cayley}
+\end{figure}
+
+\begin{theorembox}[Theorem 3 (Bayesian Mental Programming on $\mathbb{T}^n \rtimes S_n$, CLR Gap Collapse, \& Sinkhorn Slope Law)]
+Let $z\in\mathbb{T}^n$ denote continuous item memories with encoding prior $p_0(z,\sigma)$, $\sigma(i)$ the item in slot $M_i$, and $L_{ij}(z)=\log p(y_i\mid z_j)$ slot log-likelihoods, defining $\pi_\sigma(z) \propto p_0(z,\sigma)\exp(\sum_i L_{i,\sigma(i)}(z))$ on $\mathbb{T}^n\rtimes S_n$ (at fixed $z$ and uniform assignment prior, conditional normalizer $Z_{y\mid z} = \mathrm{perm}(e^L)/n!$).
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt,topsep=1pt]
+  \item \textbf{Hybrid Jump-Diffusion:} Driving each swap motif $e=(i\,j)\in G$ with symmetric attempt clock $a_e$ and logistic rate $\lambda_e(\sigma,z) = a_e[1+\exp(-\Delta_e(\sigma,z))]^{-1}$, where $\Delta_e = L_{i,\sigma(j)}+L_{j,\sigma(i)}-L_{i,\sigma(i)}-L_{j,\sigma(j)}+\log[p_0(z,\sigma e)/p_0(z,\sigma)]$ (purely 2-slot local whenever $p_0$ factorizes across slots), satisfies detailed balance on $C(S_n,G)$; paired with periodic Langevin diffusion preserving $\pi(z\mid\sigma)$, it leaves $\pi_\sigma(z)$ invariant.
+  \item \textbf{Neutral Spectral Gap Collapse \citep{caputo2010proof}:} Under neutral swap diffusion ($c_e = a_e/2$) on connected $H_G$, the $n!\times n!$ interchange Laplacian and $n\times n$ motif Laplacian satisfy $\lambda_2(\mathcal{L}_{\mathrm{IP}}) = \lambda_2(\mathcal{L}_{H_G})$ (Figure~\ref{fig:cayley}C illustrates mixing under informative $L$).
+  \item \textbf{Birkhoff Marginal ODE \& Two-Slot Sinkhorn Slope:} The assignment marginal $M_{ij}=\Pr[\sigma(i)=j]$ obeys $\dot{M} = -\mathcal{L}_{H_G}M$ under neutral diffusion ($4.4\times 10^{-16}$ numerical residual) and $M = \nabla_L\log\mathrm{perm}(e^L)$ at fixed-$z$ uniform-prior equilibrium. For $n=2$ slots at fixed likelihood scale $d = L_{11}+L_{22}-L_{12}-L_{21}$, cross-ratio invariance of unit-temperature Sinkhorn scaling gives (Figure~\ref{fig:cayley}D):
+  \begin{equation}
+    M_{11}^{\mathrm{Bayes}} = \mathrm{logistic}(d), \qquad M_{11}^{\mathrm{Sinkhorn}(e^L)} = \mathrm{logistic}(d/2).
+    \label{eq:sinkhorn_test}
+  \end{equation}
+\end{enumerate}
+\end{theorembox}
+
+\begin{theorembox}[Theorem 4 (Spatial vs.\ Body Lie-Group Kinetic Langevin Filtering on $T^*G$)]
+Let $p(g\mid r_F) \propto p_0(g)\exp(\langle v(g), r_F\rangle)$ be a smooth posterior relative to Haar measure on a unimodular Lie group $G$ embedded via orbit $v(g)=\rho(g)v_0$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Right-Trivialized (Spatial) Frame --- Linear Synaptic Likelihood Score:} With $\dot{g}g^{-1} = \omega_S = m^{-1}\mu_S$, dynamics $d\mu_S = [-\mathrm{ad}^\top_{\omega_S}\mu_S + d^R\log p - \gamma\omega_S]\,dt + \sqrt{2\gamma}\,dW_t$ has spatial likelihood score $(d^R\log L)_a = \langle B_a v(g), r_F\rangle$ computed by one fixed linear synaptic projection (recovering $\kappa\sin(\mu_z-z_E)$ on $U(1)$ under flat prior), while transverse CAN attraction avoids explicit path-integration re-encoding \citep{zhao2025headdirection}.
+  \item \textbf{Left-Trivialized (Egocentric Body) Frame --- Non-Abelian Cross-Axis Coupling:} With $g^{-1}\dot{g} = \omega_B = \mathbb{I}_B^{-1}\mu_B$, dynamics $d\mu_B = [\mathrm{ad}^\top_{\omega_B}\mu_B + d^L\log p - D\omega_B]\,dt + \sqrt{2D}\,dW_t$ preserves $p(g)\exp(-\frac{1}{2}\langle\mu_B,\mathbb{I}_B^{-1}\mu_B\rangle)\,dg\,d\mu_B$ \citep{kong2024lie}. The gyroscopic term $\mathrm{ad}^\top_{\omega_B}\mu_B$ vanishes on abelian $U(1),\mathbb{T}^2$, is generically non-zero on $SO(3)$ under anisotropic inertia ($\mu_B\times\mathbb{I}_B^{-1}\mu_B \neq 0$) and on $SE(2)$, predicting cross-axis velocity-interneuron coupling in 3D/egocentric navigation.
+\end{enumerate}
+\end{theorembox}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_place_halftime_and_master_unification.pdf}
+  \caption{\textbf{Half-Time Non-Negative Place Factorization and the 3-Way Split Test of the Master Covariance Prediction.} \textbf{(A)} Non-negative half-time place field $h_{y_0}(x,\tau=64)$ diffusing around a reflecting barrier wall ($\|HH^\top - Q_\tau\|_\infty = 3.1\times 10^{-15}$ without optimization). \textbf{(B)} Interior Poisson Fisher information across dyadic scales $\tau=2^k$, matching the leading-order asymptote $2R_0\Delta t/(\alpha\tau)$ of Eq.~\eqref{eq:fisher_ladder}. \textbf{(C)} Synthetic 3-way split-population recovery benchmark ($N=8{,}000$ trials/gain, 48 neurons per disjoint decoder B and C): single-decoder variance drops as $1/u$ even for a \emph{static} latent stimulus due to Poisson observation noise, whereas cross-decoder covariance $\mathrm{Cov}(\delta z_B,\delta z_C\mid u)$ vanishes for static Poisson noise and recovers an imposed $2Dh/u$ latent diffusion law.}
+  \label{fig:master}
+\end{figure}
+
+% ==============================================================================
+% SECTION 4: EXPLORATORY ANALYSES ON OPEN RECORDINGS & FOLLOW-UP DESIGNS
+% ==============================================================================
+\section{Exploratory Analyses on Open Recordings \& Follow-Up Designs}
+\label{sec:experiments}
+
+\subsection{Exploratory Pilot Across Three Open Multi-Species Recordings}
+\label{sec:real_teaser}
+
+To explore how these observables behave in real recordings and identify measurement controls needed for definitive tests, we ran cross-fitted pilot analyses on three public datasets (Figure~\ref{fig:real}):
+
+\begin{figure}[htbp!]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig6_real_neural_data_teaser.pdf}
+  \caption{\textbf{Exploratory Pilot Across Three Open Electrophysiology Recordings.} \textbf{(A)} Rat~R MEC grid modules \citep{gardner2022toroidal}: first-half composition pullback $4K\|J_v d\|^2$ (dashed) vs.\ held-out second-half finite-displacement spike KL proxy (solid) across four arena directions. \textbf{(B)} Disjoint 3-way split of $166$ simultaneous Module~1 grid units shows positive tracking-referenced 120-ms increment cross-moments relative to global permutation, with a shallow raw gain slope motivating speed-stratified Poisson path-replay controls. \textbf{(C)} Mouse \texttt{VISp} Neuropixels \citep{steinmetz2019distributed}: unilateral contralateral single-trial evoked population gain ($N=233$) yields shot-noise-debiased Gamma shape $\hat{\alpha}_{\mathrm{lat}}=6.21 > 1$; inset shows narrow- and broad-spiking contrast curves. \textbf{(D)} Macaque retro-cue WM \citep{alleman2024neural}: out-of-fold late-delay neural color scores (trained on correct trials) track conditional behavioral swap probability across $N=1{,}461$ trials ($11.3\%$ to $25.7\%$ across sextiles; $z=5.20$).}
+  \label{fig:real}
+\end{figure}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2.5pt,topsep=3pt]
+  \item \textbf{Rat entorhinal grid modules (\citet{gardner2022toroidal}; Rat~R Day~1 \texttt{open\_field\_1}, $483$ recorded grid-module units across Modules~1--3 with published spacings $\sim 61, 85, 121\text{ cm}$, $8{,}476\text{ s}$):} Fitting smooth rate maps ($\sigma=6.5\text{ cm}$) on the first half and comparing the composition pullback $4K\|J_v d\|^2$ against held-out finite-displacement Poisson KL discriminability (which additionally includes total-count gradient $(\nabla K)(\nabla K)^\top/K$) preserves the three-module hierarchy, yielding $2{,}508$ vs.\ $3{,}612\text{ m}^{-2}$ (Module~1, $166$ units), $1{,}924$ vs.\ $2{,}267\text{ m}^{-2}$ (Module~2, $168$ units), and $863$ vs.\ $867\text{ m}^{-2}$ (Module~3, $149$ units; training eigenvalue ratios $1.33\text{--}1.40$, Figure~\ref{fig:real}A), with fixed $6.5\text{-cm}$ smoothing attenuating finer Module~1 gradients ($4{,}220\text{ m}^{-2}$ at $\sigma=4.2\text{ cm}$). Across $N=11{,}536$ adjacent $120$-ms bin pairs, a disjoint 3-way split ($55$ gain units, $55$ Decoder~B, $56$ Decoder~C) yields positive tracking-referenced increment cross-moments in every gain quintile ($8.7\text{--}10.4\text{ cm}^2$ vs.\ $28.2\text{--}40.0\text{ cm}^2$ single-subset second moment and $\approx 0$ global shuffle; Figure~\ref{fig:real}B). Crucially, the raw cross-moment declines only modestly ($10.35\to 8.96\text{ cm}^2$) across a $2.8\times$ gain range ($u=0.54\to 1.52$): in free foraging, Module~1 count correlates positively with running speed ($r=0.484$), and both decoders share a $22\text{-cm}$ tracking-centered prior disk and physical tracking jitter---directly motivating speed-stratified independent-Poisson path-replay controls (Table~\ref{tab:experiments}, E1/C3).
+  \item \textbf{Mouse primary visual cortex Neuropixels (\citet{steinmetz2019distributed}; $502$ \texttt{VISp} and $151$ \texttt{LGd} units across $6$ sessions):} On unilateral contralateral trials (\texttt{contrast\_left}$=0$), narrow-spiking ($3.32\to 8.10\text{ Hz}$) and broad-spiking ($2.02\to 3.67\text{ Hz}$) \texttt{VISp} rates increase monotonically across $0\text{--}100\%$ contrast (Figure~\ref{fig:real}C inset). Across $N=233$ evoked unilateral trials, normalized \texttt{VISp} count variance yields raw Gamma shape $5.86$ and Poisson-shot-noise-debiased latent shape $\hat{\alpha}_{\mathrm{lat}}=6.21 > 1$, placing evoked cortical gain well inside the Feller finite-clock regime ($\alpha>1$; Figure~\ref{fig:real}C). Because static $300$-ms count residuals have conditional multinomial variance growing with spike count $N$, testing Student-$t_{2\alpha}$ tails requires short-lag disjoint-decoder trajectory increments rather than static-window count PCs. (A companion 128-neuron nonlinear ring benchmark ran in $10.1\text{ s}$ across 72 cores on a UTSW BioHPC CPU node.)
+  \item \textbf{Macaque two-item working-memory swap errors (\citet{alleman2024neural}; $1{,}461$ separated retro-cue trials across $5$ sessions, $774$ units):} Using 5-fold within-session training-fold standardization, 20-PC ridge color encoding, and fixed $25\%$ spherical covariance shrinkage fit strictly on high-confidence correct trials ($p_C > 0.70$), out-of-fold late-delay neural likelihood ratios track the behavioral mixture model's conditional swap probability $p_S/(p_C+p_S)$, rising from $11.3\%$ in the lowest sextile to $25.7\%$ in the highest (pooled logistic slope $\hat{\beta}_1 = 0.22\pm 0.04, z=5.20$; Figure~\ref{fig:real}D). Because this score contrasts single-color encodings on a recorded neural subset and Sinkhorn temperature $T$ scales equilibrium slope as $1/(2T)$, distinguishing Eq.~\eqref{eq:sinkhorn_test}'s $1.0$ vs.\ $0.5$ slopes requires passing full synthetic two-slot circuits through the identical subsampling and selection pipeline (Table~\ref{tab:experiments}, E3).
+\end{enumerate}
+
+\FloatBarrier
+\subsection{UTSW BioHPC Validation \& Falsification Suite: Three Stress Tests}
+\label{sec:biohpc_suite}
+
+To move beyond exploratory pilots and test directly where the algebraic--Bayesian predictions hold, fail, or hit measurement-identifiability limits, we executed three falsifiable compute experiments in parallel on UTSW BioHPC (Figure~\ref{fig:biohpc_setup}): a Blackwell GPU nonlinear 4-ring circuit simulation ($7\text{ min }01\text{ s}$), a concurrent 32-CPU all-rat MEC replay and 750-neuron macaque identifiability study ($41\text{ s}$), and a 16-CPU 64-maze hidden-horizon and radial-evidence benchmark ($7\text{ s}$).
+
+\begin{figure}[htbp!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/biohpc/fig_biohpc_0_setup_overview.pdf}
+  \caption{\textbf{UTSW BioHPC Validation Suite: Experimental Architecture and Control Designs Across Three Stress Tests.} \textbf{(A)} Experiment~1: four nonlinear 128-unit continuous attractor rings ($M_0$--$M_3$) with fast pooled PV inhibition ($\tau_P=2\text{ ms}$) and directional 128-unit relay populations executing physical copy--hold--overwrite swaps under local 2-slot logistic gating $\sigma(\Delta_{ij})$. \textbf{(B)} Experiment~2A/2B: all-3-rat Gardner uniform-prior periodic torus decoding ($\mathbb{T}^2$) benchmarked against position+speed Poisson path replay, injected $1/u$ diffusion, and zero-speed sleep replay (top); 750-neuron synthetic macaque identifiability harness comparing late-delay $d_{\mathrm{sel}}$ vs.\ pre-selection $d_{\mathrm{ev}}$ (bottom). \textbf{(C)} Experiment~3: $64$ reflecting $24\times 24$ 2-cell-wall mazes under unknown $C_4$ sensor rotations testing horizon crossover and distance-matched shortcut violations.}
+  \label{fig:biohpc_setup}
+\end{figure}
+
+\begin{figure}[htbp!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/biohpc/fig_biohpc_1_four_ring_lesion.pdf}
+  \caption{\textbf{Experiment~1 (Blackwell GPU): Four-Ring Nonlinear Cortical Working-Memory Lesion Repair and Saddle-Barrier Trapping.} \textbf{(A)} Real 128-unit continuous-rate ring rasters ($0$--$2\text{ s}$) and active directional relay ribbons (\texttt{copy}/\texttt{overwrite}/\texttt{settle}) during single-ring silencing on $C_4$ (completing an $M_2\!\leftrightarrow\! M_3$ swap at $54.5$--$124.5\text{ ms}$) vs.\ Star center lesion ($0$ swaps). \textbf{(B)} Connectivity-aligned lesion-by-target recall matrix ($\eta=0.05,\kappa_c=6$, $48$ paired seeds/target): surviving triangle $K_3$ (\texttt{DH} leaf lesion) reaches $100\%$ ($48/48$) across all six orders, Star hub lesion collapses to $16.7\%$ ($1/6$), and surviving paths $P_3$ expose an energetic saddle trap on endpoint swaps (gold box). \textbf{(C)} Recall trajectories closely track the instantaneous exact CTMC comparator. \textbf{(D)} Noise sensitivity ($\eta=0.05$ vs.\ $0.15$), intact vs.\ lesioned performance, blocked-proposal contention, pre-flight swap audit ($100/100$, median error $1.84^\circ$), and neutral dead-time check ($\mathrm{TV}=0.010$--$0.015$).}
+  \label{fig:biohpc_exp1}
+\end{figure}
+
+\paragraph{Experiment 1: Physical 4-Ring Lesion Repair and Discovery of an Energetic Saddle-Barrier Trap (Figure~\ref{fig:biohpc_exp1}).}
+Pre-flight validation confirmed $100\%$ 2-s bump stability ($1.71^\circ$ median drift) and $100/100$ ($100\%$) isolated physical rate-dynamics relay swaps ($1.84^\circ$ median error). Across all $35$ graph $\times$ lesion $\times$ noise $\times$ cue-strength conditions ($48$ paired seeds per target permutation), physical rate dynamics tracked the instantaneous exact CTMC within $1$--$4$ percentage points and neutral-cue ($\kappa_c=0$) relay dead time induced only $\mathrm{TV}(\text{wall},\text{proposal})=0.010$--$0.015$. After silencing a single ring at $\eta=0.05,\kappa_c=6$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Combinatorial extremes hold physically:} \texttt{Star} center lesion collapses cleanly to $16.7\%$ ($1/6$, zero leakage), whereas \texttt{DH} peripheral lesion (leaving a $K_3$ triangle) hits \textbf{$100.0\%$ ($48/48$ on all $6$ orders; $96.5\%$ even at $3\times$ noise $\eta=0.15$)}.
+  \item \textbf{Biophysical saddle-barrier trap on surviving paths ($P_3$):} Although $C_4$ any-lesion ($71.2\%$) and \texttt{DH} hub-lesion ($68.4\%$) jump $>4\times$ above Star hub collapse, aligning the three $P_3$ lesions by path connectivity reveals why they sit below $100\%$: the 3-swap endpoint exchange (\texttt{321} on path $1$--$2$--$3$) must move the already-correct middle slot away from its target cue ($\Delta < 0$), creating an energetic barrier. Raising greedy cue gain from $\kappa_c=2$ to $\kappa_c=6$ \emph{lowers} $C_4$ endpoint-swap recall from $47.9\%$ to $33.3\%$ (Figure~\ref{fig:biohpc_exp1}B). Thus biconnectivity guarantees algebraic reachability, while fast physical recall under local 2-slot triggers additionally requires either triangle redundancy or finite-temperature / Harmonic-Clock barrier crossing (Theorem~0).
+\end{itemize}
+
+\FloatBarrier
+\begin{figure}[htbp!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/biohpc/fig_biohpc_2_real_data_discovery.pdf}
+  \caption{\textbf{Experiment~2A/2B (32-CPU): All-Rat MEC Torus Replay Favors Constant Diffusion Over $1/u$ Scaling, and 750-Neuron Macaque Calibration Quantifies Identifiability Limits.} \textbf{(A)} Across all $9$ module-days ($3$ rats: Q, R Day~1--2, S; $1{,}330$ cells), prior-free periodic torus ($\mathbb{T}^2$) B--C cross-covariance exceeds position+speed independent-Poisson path replay and block-shift nulls on $8/9$ module-days (inset: local Poisson Fisher ellipses for Rat~R Day~1 Mod~1). \textbf{(B)} Gain-quintile profiles normalized to each module's observed mean: injected $1/u$ calibration plunges steeply ($Q_1/Q_5 = 1.55$--$3.40\times$, $52$--$98\%$ recovery), confirming decoder sensitivity to $1/u$ scaling, whereas both real open-field foraging ($n=9$) and zero-speed quiescent \texttt{sleep\_box} replay ($n=6$) rise monotonically with gain $u$, and held-out constant diffusion beats $1/u$ on $8/9$ module-days ($\mathrm{MSE}(1/u)/\mathrm{MSE}(\mathrm{const})=1.98$--$7.55\times$). \textbf{(C)} Alleman macaque late-delay $d_{\mathrm{sel}}$ predicts continuous reported-angle swaps across all $5$ sessions ($\Delta\mathrm{LL}=+43.6\text{ nats}, z=5.09$), yet all four matched-rate synthetic models overlap at late delay ($41.7\%$ blind Cayley vs.\ Sinkhorn accuracy). \textbf{(D)} Pre-selection cue-evidence decoding ($d_{\mathrm{ev}}$) separates Cayley ($T=1$) from Sinkhorn ($T=1$) ($79.2\%$ blind accuracy at real $N$) and nulls cue-selection error ($\approx 0$), while Sinkhorn ($T=1/2$) tracks Cayley identically.}
+  \label{fig:biohpc_exp2}
+\end{figure}
+
+\paragraph{Experiment 2A: All-Rat MEC Torus Replay Confirms Shared Attractor Excursions and Favors Constant Diffusion Over $1/u$ Scaling (Figure~\ref{fig:biohpc_exp2}A--B).}
+Extending the pilot to all $9$ module-days across Rats Q, R (Days~1--2), and S ($1{,}330$ grid cells) using module-adaptive smoothing ($\sigma_m/\lambda_m\in\{0.06,0.10\}$), training-only hexagonal lattices, and \textbf{uniform-prior periodic torus decoding} (eliminating the 22-cm physical arena prior) yields two decisive results:
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Shared toroidal fluctuations are strongly real:} On $8/9$ module-days (all Q and R modules), 120-ms B--C torus cross-covariance exceeds exact position+speed independent-Poisson path replay by $+2.8$ to $+104.1\text{ cm}^2$ (whitened $+0.53$ to $+5.73$ vs.\ $\approx 0$ block-shift null; Figure~\ref{fig:biohpc_exp2}A).
+  \item \textbf{Empirical boundary condition on inverse-gain ($1/u$) scaling:} Passing synthetic injected $2DhI/u$ trajectories through the exact same decoders recovers a crisp $1.55$--$3.40\times$ $Q_1/Q_5$ drop ($52$--$98\%$ variance recovery), confirming decoder sensitivity. In real MEC, however, whitened cross-covariance \emph{increases} with population gain $u$ from $Q_1$ to $Q_5$ both during active foraging ($0.65\to 1.30$) \emph{and} during quiescent zero-speed \texttt{sleep\_box} replay ($0.55\to 1.69$ across all $6/6$ modules with sleep epochs; Figure~\ref{fig:biohpc_exp2}B). Constant diffusion predicted held-out foraging data better than inverse-gain scaling on $8/9$ module-days ($\mathrm{MSE}(1/u)/\mathrm{MSE}(\mathrm{const})=1.98$--$7.55\times$); the mechanism behind the positive gain slope remains open, motivating sensory-clamped cortex (e.g., optotagged Allen \texttt{VISp}) as an alternative testbed for Eq.~\eqref{eq:master_test}.
+\end{itemize}
+
+\paragraph{Experiment 2B: Macaque Report-Angle Validation and Resolution Limit of Late-Delay Decoding (Figure~\ref{fig:biohpc_exp2}C--D).}
+On all five Alleman sessions individually, out-of-fold late-delay selected-color scores $d_{\mathrm{sel}}$ significantly improve continuous reported-angle von Mises mixture log-likelihood (pooled $\Delta\mathrm{LL}=+43.6\text{ nats}$, $2\Delta\mathrm{LL}=87.2$, $p<10^{-19}$; soft-label $z=5.09$; leave-one-session-out $\Delta\mathrm{LL}=+29.5$ to $+40.4$), whereas late-delay joint two-slot encoding is weak ($z=0.83,\Delta\mathrm{LL}=+2.45$). Passing four rate-matched ($\sim 12\%$ swap) 750-neuron synthetic circuits through the identical 5-fold pipeline exposes a sharp identifiability boundary: on post-selection late-delay activity ($d_{\mathrm{sel}}$), Cayley ($T=1$), Sinkhorn ($T=1$), Sinkhorn ($T=1/2$), and pure cue-selection error overlap (\textbf{$41.7\%$ blind Cayley vs.\ Sinkhorn classification}, Figure~\ref{fig:biohpc_exp2}C). By contrast, a pre-selection cue-evidence readout ($d_{\mathrm{ev}}$, Figure~\ref{fig:biohpc_exp2}D) raises blind $T=1$ accuracy to \textbf{$79.2\%$} at real session sizes and zeros cue-selection error ($0.008$), while Sinkhorn ($T=1/2$) tracks Cayley ($T=1$) identically across $N=20$--$750$---showing quantitatively why testing Eq.~\eqref{eq:sinkhorn_test} requires pre-selection two-slot recordings or $n\ge 3$ tasks at fixed evidence scale.
+
+\FloatBarrier
+\begin{figure}[htbp!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/biohpc/fig_biohpc_3_maze_and_evidence.pdf}
+  \caption{\textbf{Experiment~3 (16-CPU): Hidden-Horizon Crossover and Trivial-Irrep Map-Violation Detection Across 64 Reflecting Mazes.} \textbf{(A1--A4)} Hero test maze \#32 ($24\times 24$, two-cell walls): fixed-horizon half-time endpoint map $P^{32}$ (\textbf{A1}), mean-matched discounted SR $(1-\gamma)M_\gamma$ (\textbf{A2}), test-only opened shortcut density $P_{\mathrm{viol}}^{64}$ spilling into the forbidden room (\textbf{A3}: far-room mass jumps $0.003\%\to 3.96\%$), and trivial-irrep radial surprise $-\log Z(y)$ under unknown $C_4$ rotations (\textbf{A4}, spatial SD $0.87$ vs.\ entropy $0.16\text{ nats}$). \textbf{(B)} Paired test-maze log-likelihood difference $\Delta\mathrm{LL}(\mathrm{HT}-\mathrm{SR})$ across $32$ held-out mazes: Half-Time wins $97$--$100\%$ of fixed-horizon mazes (both full and 64-landmark), while SR wins $97$--$100\%$ of geometric-horizon full-state mazes (persisting at $\tau=32,128$ under 64-landmark compression). \textbf{(C)} Distance-matched shortcut violation detection under unknown $C_4$ orientation: trivial-irrep $-\log Z$ achieves $\mathrm{AUROC}=0.698$ and $27.7\%$ TPR at $5\%$ validation FPR ($27.0\%$ compressed)---a $4.4\times$ full-state ($4.3\times$ compressed) gain over orientation entropy ($6.4\%$) and $9.3\times$ over Euclidean distance ($3.0\%$), with exact $\mathrm{Energy}(T=1)=-\log Z-\log 4$ verified to $1.55\times 10^{-15}$.}
+  \label{fig:biohpc_exp3}
+\end{figure}
+
+\paragraph{Experiment 3: Hidden-Horizon Crossover and Radial Evidence OOD Advantage (Figure~\ref{fig:biohpc_exp3}).}
+Across $32$ held-out test mazes ($24\times 24$, two-cell reflecting partitions, exact half-time Gram error $\le 2.66\times 10^{-15}$), endpoint prediction confirms a sharp generative-horizon crossover that survives 64-landmark compression: fixed-horizon half-time place features outperform mean-matched discounted SR on $97$--$100\%$ of mazes across $\tau\in\{8,32,128\}$ (both full and 64-landmark, with $15\times$ lower L1 compression error at $\tau=32$: $0.024$ vs.\ $0.359$), whereas SR wins $97$--$100\%$ of full-state mazes under geometric stopping times and $75\%$--$100\%$ at $\tau=32,128$ under 64-landmark compression (Figure~\ref{fig:biohpc_exp3}B). On distance-matched shortcut-door violations under unknown $C_4$ sensor rotations, trivial-irrep radial evidence $-\log Z(y)$ achieves $\mathrm{AUROC}=0.698\pm 0.022$ and $27.7\%$ TPR at $5\%$ validation FPR ($27.0\%$ compressed), outperforming orientation entropy ($6.4\%$) by $4.4\times$, $1-\max_g p(g\mid y)$ ($3.4\%$) by $8.3\times$, and Euclidean distance ($3.0\%$) by $9.3\times$ (Figure~\ref{fig:biohpc_exp3}C).
+
+\FloatBarrier
+\subsection{Wave-2 Stress Tests: Workspace Hub Unjamming, 20--240\,ms Lag-Curve Resolution, and Optotagged Mouse V1 Resonance}
+\label{sec:biohpc_wave2}
+
+The Wave-1 BioHPC experiments immediately suggested three sharper, counterintuitive hypotheses: (i) whether an unbound free buffer ring ($K\le N-1$) cures the $P_3$ working-memory jamming inversion (`321` harder than 3-cycles); (ii) whether a full $20$--$240\text{ ms}$ split-decoder lag curve separates clock speed, precision scaling, and underdamped sweeps across sensory-clamped mouse \texttt{VISp} vs.\ rat MEC; and (iii) whether the scalar E/PV ratio $U_E/U_{\mathrm{PV}}$ provides contrast-invariant off-manifold OOD detection in nonlinear rings and optotagged mouse V1. We subjected all three to exact analytical audits and BioHPC execution across Blackwell GPU circuits and five optotagged Allen Visual Coding Neuropixels \texttt{functional\_connectivity} NWB sessions ($3\times$\texttt{Pvalb-Cre}, $1\times$\texttt{Sst-Cre}, $1\times$\texttt{Vip-Cre}; $489$ QC-passing \texttt{VISp} units including $32$ optotagged PV+, $11$ SOM+, and $3$ VIP+ cells; Figures~\ref{fig:biohpc_exp4}--\ref{fig:biohpc_exp6}).
+
+\begin{figure}[htbp!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/biohpc/fig_biohpc_4_wm_jamming_workspace.pdf}
+  \caption{\textbf{Experiment~4 (Blackwell GPU, 9 Topologies $\times$ 64 Paired Seeds): A Workspace Hub Unjams Non-Adjacent Working-Memory Swaps.} \textbf{(A)} Endpoint-swap (\texttt{321}) three-cue recall at $2\text{ s}$ ($\eta=0.05$): adding one uncued central hub ring (\texttt{Star4}, still only 3 edges) lifts recall $2.7\times$ over jammed $P_3$ ($28.1\%\to 75.0\%$, or $71.9\%$ with a dummy bump) and $12\times$ over 1D-chain buffers (\texttt{P4}, $6.2\%$, also 3 edges). \textbf{(B)} Jamming Inversion Index (mean 3-cycle recall minus \texttt{321} recall, paired 95\% CIs): jammed $P_3$ ($+23.4\text{ pp}$) and 1D-line $P_4$ ($+28.1\text{ pp}$) show strong inversion, whereas hub (\texttt{Star4}: $+0.8\text{ pp}$ / $-9.4\text{ pp}$) and cycle (\texttt{C4}: $-15.6\text{ pp}$) buffers eliminate or reverse it. \textbf{(C)} Physical 4-ring raster of \texttt{Star4} routing target \texttt{321} within $<1^\circ$ by $435\text{ ms}$ while supercritical ring $M_3$ spontaneously regrows a bump between relays ($0.055\to 0.168$), linking vacancy conservation to the subcritical bistable \texttt{OFF/BUMP} boundary of the linear-PV extension (Section~\ref{sec:esom}). \textbf{(D)} Neural vs.\ exact CTMC trajectories on target \texttt{321}.}
+  \label{fig:biohpc_exp4}
+\end{figure}
+
+\paragraph{Experiment 4: Working-Memory Jamming Inversion and Workspace Hub Unjamming (Figure~\ref{fig:biohpc_exp4}).}
+Across $64$ paired phase seeds at $\eta=0.05$, jammed $P_3$ ($\kappa_c=6$, $K=N=3$) confirmed a statistically significant jamming inversion: moving all three items (\texttt{231}/\texttt{312}, $51.6\%$) beat swapping just the two outer items (\texttt{321}, $28.1\%$) by $+23.4\text{ pp}$ ($95\%$ CI $[+7.0,+39.1]$). Dynamic evidence-gated heating on jammed $P_3$ lifted overall recall ($82.6\%$) but left the inversion intact ($+14.8\text{ pp}$). Reserving \textbf{one uncued central hub ring} (\texttt{Star4}, only $3$ edges) jumped \texttt{321} recall $2.7\times$ to $75.0\%$ ($71.9\%$ with an uncued dummy bump) and eliminated or reversed the inversion ($+0.8\text{ pp}$ and $-9.4\text{ pp}$; \texttt{C4} cycle buffer $-15.6\text{ pp}$). Critically, placing that same free buffer onto a \textbf{1D chain} (\texttt{P4}, also $3$ edges) dropped \texttt{321} to $6.2\%$ ($12\times$ lower, inversion $+28.1\text{ pp}$): across these tested 4-ring local-routing topologies, an uncued scratchpad buffer resolved jamming only when placed at a \textbf{degree-$\ge 3$ workspace hub or on a cycle}. Physical rasters further revealed that vacated supercritical rings ($J=12$) spontaneously regrow noise bumps within $100\text{ ms}$ ($0/64$ preserved an empty hub), linking strict vacancy conservation directly to the subcritical bistable \texttt{OFF/BUMP} regime ($J > B + 2\sqrt{C}$, Section~\ref{sec:esom}).
+
+\FloatBarrier
+\begin{figure}[htbp!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/biohpc/fig_biohpc_5_lag_curve_triad.pdf}
+  \caption{\textbf{Experiment~5 (Exact Boxcar Math + 9 Gardner MEC Modules + 5 Allen \texttt{VISp} Sessions): 20--240\,ms Lag-Curve Triad and Finite-Spike Resolution Limit.} \textbf{(A)} At high spike counts ($33.6$ spikes/split/$20\text{ ms}$), exact boxcar covariance (max quadrature error $7.8\times 10^{-16}$) and decoded quintiles cleanly separate pure time-change clock ($20/240$ fraction $0.34\to 0.18$), precision scaling ($0.42\times$ plateau), and underdamped sweep ($100\text{ ms}$ peak, $240/120=0.58$). \textbf{(B)} At Allen V1's realized $3.36$ spikes/split, nonlinear Poisson decoder attenuation misclassifies clock as sweep and induces a spurious $240/120=0.647$--$0.683$ dip under pure precision scaling. \textbf{(C)} Real Gardner MEC ($40$--$240\text{ ms}$): open-field excess above Poisson replay peaks sharply at $60\text{ ms}$ ($240/120=0.767$; $Q_5>Q_1$ in $9/9$ modules at $40\text{ ms}$ by $+12.04\text{ cm}^2$), whereas strict tracked-zero sleep peaks at $100\text{ ms}$ ($240/120=1.065$). \textbf{(D)} Stationary Allen \texttt{VISp} ($5$ sessions, \texttt{drifting\_gratings\_75\_repeats}) shows tiny, sign-varying $Q_5-Q_1$ ($+0.0036\text{ rad}^2$ at $40\text{ ms}$, $-0.0027\text{ rad}^2$ at $240\text{ ms}$), quantifying the $\sim 10\times$ spike-count requirement for definitive V1 model ID.}
+  \label{fig:biohpc_exp5}
+\end{figure}
+
+\paragraph{Experiment 5: Exact Boxcar Lag Curves, MEC Theta-vs-Sleep Separation, and V1 Count Limits (Figure~\ref{fig:biohpc_exp5}).}
+Deriving the exact boxcar-integrated covariance ($7.8\times 10^{-16}$ quadrature match) verified that disjoint B/C subsets cancel Poisson shot noise even at overlapping lags, yet revealed two crucial measurement laws: (1) finite-window averaging makes a pure clock's apparent long-lag asymptote rise slightly with $u$, and (2) while all three generators separate cleanly at $33.6$ spikes/split/$20\text{ ms}$, identification breaks down at Allen \texttt{VISp}'s realized $3.36$ spikes/split (where pure precision scaling produces a spurious $240/120=0.647$--$0.683$ dip). In real Gardner MEC across $40$--$240\text{ ms}$, $Q_5>Q_1$ holds even at $40\text{ ms}$ in $9/9$ module-days ($+12.04\text{ cm}^2$ above Poisson replay); open-field excursions peak at $60\text{ ms}$ ($240/120=0.767$), separating cleanly from strict tracked-zero sleep (zero physical displacement across $280\text{ ms}$), which peaks at $100\text{ ms}$ ($240/120=1.065$). In Allen \texttt{VISp} ($5$ sessions), stationary $Q_5-Q_1$ flips sign across sessions, establishing that definitive V1 clock-vs-precision separation requires $\sim 10\times$ higher simultaneous spike yield (e.g., multi-probe Neuropixels~2.0).
+
+\FloatBarrier
+\begin{figure}[htbp!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/biohpc/fig_biohpc_6_epv_manifold_ood.pdf}
+  \caption{\textbf{Experiment~6A/6B (100$\times$-Contrast Nonlinear Circuits + 5 Optotagged Allen \texttt{VISp} NWBs): Contrast Fits and Stimulus Discrimination---Scalar E/PV Fails OOD, Subspace Residual Dominates.} \textbf{(A)} Across $100\times$ contrast in nonlinear E--PV/SSN rings, naive scalar total E/PV fails ($5.55\%$ TPR at $5\%$ FPR), whereas first-harmonic E/PV ($73.4\%$) and E coherence ($75.1\%$) reach the $76.25\%$ four-class ceiling ($100\%$ on 3-class OOD under $k=1$-projected E afferents below the persistent-attractor threshold $J<J_c$). \textbf{(B)} Real optotagged Allen \texttt{VISp} 9-contrast scaling ($373$ Broad-E, $32$ optotagged PV+, $11$ SOM+, $3$ VIP+): linear PV fits reduce held-out RMSE by $48\%$ vs.\ quadratic PV ($0.78$ vs.\ $1.44\text{ Hz}$; $1.27$ vs.\ $2.54\text{ Hz}$), and subspace norm fraction has $5$--$8\times$ lower contrast drift ($0.020$). \textbf{(C)} Held-out cross-contrast OOD AUROC across $5$ stimulus classes: grating-subspace residual dominates dot motion ($0.926$; $0.986$ exact spike-matched), movies ($0.894$/$0.892$; $0.943$/$0.940$ matched), and spontaneous ($0.954$), whereas scalar tagged E/PV sits near chance ($0.35$--$0.53$; $0.27$--$0.37$ matched). \textbf{(D)} Contrast-stratified FPR of the subspace residual ($13.3\%$ at $c=0.08$ vs.\ $1.3\%$ at $c=1.0$; overall $5.01\%$), highlighting Poisson variance stabilization as the next calibration step.}
+  \label{fig:biohpc_exp6}
+\end{figure}
+
+\paragraph{Experiment 6A/6B: Qualitative Alignment Between 100$\times$-Contrast Circuits and Optotagged Mouse V1 (Figure~\ref{fig:biohpc_exp6}).}
+Nonlinear ring simulations (Exp~6A) and optotagged mouse \texttt{VISp} recordings (Exp~6B) aligned qualitatively on three key behaviors: (1) across all nine grating contrasts ($0.01\to 1.0$), \textbf{linear PV contrast fits outperformed quadratic PV by $48\%$ lower RMSE} in both measurable \texttt{Pvalb} sessions ($0.78$ vs.\ $1.44\text{ Hz}$ for $n=11$ and $1.27$ vs.\ $2.54\text{ Hz}$ for $n=21$), supporting the linear-PV branch of Section~\ref{sec:esom} (while full-field running increased tagged SOM+ firing by $+3.44\text{ Hz}, p=0.011$, consistent with size-dependent surround recruitment); (2) \textbf{naive scalar total E/PV failed as a contrast-blind OOD detector in both nonlinear circuits ($5.55\%$ TPR) and the five-session \texttt{VISp} analysis} ($\mathrm{AUROC}=0.528$ dot motion, $0.41$--$0.45$ movies, $0.27$--$0.37$ spike-matched); and (3) \textbf{manifold-projected structure---first-harmonic E/PV ($73.4\%$) in rings and grating-subspace residual $\|r-P_G r\|^2/\|r\|^2$ in \texttt{VISp}---dominated across contrasts}, achieving $\mathrm{AUROC}=0.926$ on dot motion ($0.986$ exact spike- and contrast-matched), $0.894$/$0.892$ on movies ($0.943$/$0.940$ matched), and $0.954$ on spontaneous blank trials with $5$--$8\times$ lower mean contrast drift ($0.020$), while exposing two concrete design constraints: sensory resonance in the ring circuit must remain below the persistent-attractor threshold ($J<J_c$, Exp~6A) and low-contrast V1 residuals require Poisson variance-stabilized thresholding ($13.3\%$ vs.\ $1.3\%$ FPR, Exp~6B).
+
+\FloatBarrier
+\subsection{Next-Stage Biological Analyses \& Extended BioHPC Designs}
+
+\begin{predictionbox}[Short-Lag Split-Population Covariance Prediction]
+Let $G_0(x) = 4R_0 \Delta t_{\mathrm{enc}}\,J_v(x)^\top J_v(x)$ be the local Fisher metric estimated at a fixed encoding window $\Delta t_{\mathrm{enc}}$, and split simultaneously recorded neurons into \textbf{three disjoint subsets}: Subset~A estimates normalized radial population gain $u(t)=U_E(t)/\bar{U}_E$, while Subsets~B and~C independently decode centered feature increments $\delta z_B, \delta z_C$ over short lag $h$ without a shared tracking prior. Combining natural-gradient geometry (Track~B) with inverse-gain time-rescaling (Track~A) predicts instantaneous-endpoint quadratic variation:
+\begin{equation}
+  G_0(x)^{1/2}\,\mathrm{Cov}\!\big(\delta z_B, \delta z_C \;\big|\; x, u\big)\,G_0(x)^{1/2} \;=\; \frac{2Dh}{u}\,I_m + o(h),
+  \label{eq:master_test}
+\end{equation}
+separating shared latent trajectory fluctuations from independent single-decoder Poisson noise (Figure~\ref{fig:master}C).
+\end{predictionbox}
+
+Table~\ref{tab:experiments} outlines four follow-up empirical analyses on open datasets (and potential UTSW O'Donnell Brain Institute discussions) alongside three compute-intensive simulation and model-recovery studies sized for UTSW BioHPC.
+
+\begin{table}[htbp!]
+  \centering
+  \caption{\textbf{Follow-Up Empirical Analyses and UTSW BioHPC Simulation Studies.}}
+  \label{tab:experiments}
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{8.55cm}@{}}
+    \toprule
+    \textbf{Study} & \textbf{Dataset or System} & \textbf{Compute} & \textbf{Prediction \& Falsifiable Readout} \\
+    \midrule
+    \textbf{E1. Directional Grid Metric \& Reward Prior} & Gardner MEC ($3$ rats) \citep{gardner2022toroidal}; Boccara / Wen reward arenas \citep{boccara2019entorhinal,wen2024rapid} & 1 GPU / CPU (3--5 h) & Test small-step composition KL $\lim_{\epsilon\to 0}2\epsilon^{-2}D_{\mathrm{KL}}(P_x\|P_{x+\epsilon d}) = 4R_0 \Delta t_{\mathrm{enc}}\|J_v d\|^2$ with scale-matched $\sigma_m\propto\lambda_m$, and test weak-cue decoding bias under 2D $s^2$ vs.\ 1D $s^1$ spatial warping. \\[3pt]
+    \textbf{E2. Optotagged V1 Gain, Increments \& VIP Poles} & Allen Visual Coding Neuropixels (\texttt{VISp} + \texttt{LGd}, optotagged PV/SST/VIP) & 1 GPU (4--7 h) & (i) Compare E/PV/SST contrast curves against SSN predictions; (ii) test short-lag disjoint-decoder increment covariance and Student-$t_{2\alpha}$ tails conditioned on Subset-A gain; (iii) test rest$\to$running VIP/SST damping shift. \\[3pt]
+    \textbf{E3. Primate WM Swap Recovery \& Parallel Latency} & Alleman 2-item PFC \citep{alleman2024neural}; Tian 4-item protocol \citep{tian2024mental} & CPU (2--4 h) & Calibrate synthetic 750-unit $\mathbb{T}^2\rtimes S_2$ Cayley--Glauber vs.\ Sinkhorn recovery curves across recorded unit counts; test 4-item commuting $(1\,2)(3\,4)$ vs.\ overlapping $(1\,2)(2\,3)$ latency ($\max(t_{12},t_{34})$ vs.\ $t_{12}+t_{23}$). \\[3pt]
+    \textbf{E4. HVC Reset Pulses \& W-Track Junctions} & Published HVC optogenetics \citep{trusel2026holistic}; Shin \& Jadhav W-track (\texttt{DANDI:000978}) & CPU / 1 GPU (2--4 h) & Test two-pulse partial reset operator $K=(1-\epsilon)I+\epsilon R$ ($K^2=(1-\epsilon)^2 I + (2\epsilon-\epsilon^2)R$) vs.\ $k^2$ phase diffusion across stimulation phases; test junction-localized arm switches in CA1 W-track replay. \\
+    \midrule
+    \textbf{C1. Four-Ring Lesion \& Spiking Survival} & Nonlinear 4-ring $\mathbb{T}^4\rtimes S_4$ relay circuit + Brian2 conductance LIF & BioHPC 16--32 workers + GPU & Test whether continuous rate/spiking rings with directional relays $T_{ij}$ physically recover all $6$ surviving 3-item permutations within $2\text{ s}$ after silencing one ring on $C_4$ and \texttt{DH} vs.\ Star hub collapse. \\[3pt]
+    \textbf{C2. Pareto Routing Search on $S_6$--$S_8$} & Finite-state CTMC spectral solver + noisy $\mathbb{T}^n\rtimes S_n$ ring simulators & BioHPC 24 workers + 2 GPUs & Optimize motif graphs $H_G$ under wiring cost, parallel matching latency $\max_{ij\in M}(t_0+d_{ij}/v)$, lesion survival, and posterior mixing under skewed task priors $p_{\mathrm{task}}(\sigma)$. \\[3pt]
+    \textbf{C3. Speed-Stratified Replay Audit of Eq.~\eqref{eq:master_test}} & All 3 Gardner rats (9 module-days) + Allen \texttt{VISp} cohorts & BioHPC 16--32 workers & Run position-and-speed-matched periodic-phase decoding alongside static independent-Poisson path replay to test whether shared grid-phase covariance follows $2Dh/u$ vs.\ constant diffusion. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\FloatBarrier
+% ==============================================================================
+% SECTION 5: OUTLOOK & REPRODUCIBILITY
+% ==============================================================================
+\section{Outlook \& Candidate Design Hypotheses}
+
+Taken together, the analytical derivations and six completed UTSW BioHPC computational studies (Figures~7--13) motivate three hypotheses about routing, stimulus discrimination, and readout timing---summarized as a \textbf{Resonant Lifted-Manifold Register}: (1) \textbf{Lift to Move:} direct local dynamics on a base space diffuse slowly or jam at $100\%$ occupancy; in our 4-ring simulations, reserving one uncued central hub or cycle buffer ($K\le N-1$) lifts endpoint-swap recall $2.7\times$ over jammed $P_3$ and $12\times$ over 1D-chain buffers, while in foraging Gardner MEC lag curves peak at $60\text{ ms}$ (whether underdamped $T^*G$ momentum accounts for that peak remains open); (2) \textbf{Resonate to Verify:} rather than relying on scalar total E/PV (which sits near chance across $100\times$-contrast rings and five optotagged mouse \texttt{VISp} sessions), contrast-robust stimulus discrimination lives in \textbf{manifold-projected subspace resonance} ($\|P_G r\|/\|r\|$, $\mathrm{AUROC}=0.986$ on spike-matched \texttt{VISp} dot motion), operating below persistent hallucination ($J<J_c$) in ring models; and (3) \textbf{Commit to Store:} algorithmic evidence ($d_{\mathrm{ev}}$, $79.2\%$ separability) and lag-curve mechanism separation exist in pre-commitment and higher-spike-yield windows before attractor commitment ($d_{\mathrm{sel}}$) or finite-count attenuation blurs them. All simulation, verification, BioHPC experiment, and figure-generation scripts reproducing Figures~1--13 and Tables~1--2 are organized in the companion repository for open inspection and critique.
+
+\begingroup
+\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\endgroup
+
+\end{document}

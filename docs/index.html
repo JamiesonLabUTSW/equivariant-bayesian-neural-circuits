@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equivariant Probabilistic Neural Circuits · Interactive Discussion Note · Jamieson Lab</title>
+  <meta name="description" content="Interactive research discussion note exploring connections between algebraic group representations and stochastic Bayesian microcircuits, with browser simulations, optotagged mouse V1 benchmarks, and UTSW BioHPC stress tests. Jamieson Lab (UT Southwestern), building on published work by Wen-Hao Zhang and colleagues.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-21 -21 42 42' fill='none' stroke='%230f766e' stroke-width='2.6'%3E%3Cellipse rx='17' ry='7.5' transform='rotate(-32)'/%3E%3Cellipse rx='17' ry='7.5' transform='rotate(32)'/%3E%3Ccircle r='3.6' fill='%230f766e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="living-paper.css">
+</head>
+<body class="mode-concept">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-group" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="-21 -21 42 42" fill="none" stroke="#0f766e" stroke-width="2.4">
+          <ellipse rx="17" ry="7.5" transform="rotate(-32)"/>
+          <ellipse rx="17" ry="7.5" transform="rotate(32)"/>
+          <circle r="3.6" fill="#0f766e"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-title">Equivariant Probabilistic Neural Circuits</span>
+        <span class="brand-sub">Jamieson Lab · UT Southwestern Medical Center</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="Primary links">
+      <a class="nav-link accent-pill" href="bench/index.html">Circuit Explorer</a>
+      <a class="nav-link accent-pill" href="bench/tasks.html">Task Lab 2.0</a>
+      <a class="nav-link" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf" target="_blank" rel="noopener">21-Page PDF</a>
+      <a class="nav-link" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf" target="_blank" rel="noopener">15 Slides</a>
+      <a class="nav-link" href="https://github.com/JamiesonLabUTSW/equivariant-bayesian-neural-circuits" target="_blank" rel="noopener">GitHub</a>
+      <div class="depth-switch" role="group" aria-label="Reading depth">
+        <button id="modeConcept" aria-pressed="true">Concept</button>
+        <button id="modeMath" aria-pressed="false">Full Math</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <div class="kicker">
+        <span class="tag-chip">Interactive Research Discussion Note · Dec 2026</span>
+        <span>Computational Neuroscience &amp; NeuroAI</span>
+      </div>
+      <h1>Equivariant Probabilistic Neural Circuits</h1>
+      <p class="hero-subtitle">
+        Exploring mathematical bridges between algebraic group representations and stochastic Bayesian microcircuits—tested interactively in your browser and across six UTSW BioHPC computational studies, multi-rat grid-cell tori, macaque prefrontal working memory, and optotagged mouse V1.
+      </p>
+      <div class="credit-callout">
+        <strong>Scientific Foundation &amp; Independence:</strong> Andrew R. Jamieson prepared this independent synthesis, simulation suite, and open-data reanalysis (<a href="https://labs.utsouthwestern.edu/jamieson-lab" target="_blank" rel="noopener">Jamieson Lab</a>, UT Southwestern). It builds on two published theoretical programs by <strong>Wen-Hao Zhang and colleagues</strong> (UT Southwestern Bioinformatics &amp; O’Donnell Brain Institute, with collaborators including Si Wu, Ying Nian Wu, and Todd Roberts):
+        <em>Track A</em> stochastic Bayesian sampling in E–PV–SOM canonical circuits
+        (<a href="#ref-zhang2023">Zhang et al. 2023</a>; <a href="#ref-sale2024">Sale &amp; Zhang 2024</a>, <a href="#ref-sale2025">2025</a>; <a href="#ref-chen2025">Chen et al. 2025</a>; <a href="#ref-ren2026">Ren et al. 2026</a>; <a href="#ref-chen2026">Chen et al. 2026</a>)
+        and <em>Track B</em> algebraic group-representation and diffusion models of head direction, grid cells, place cells, working memory, and motor sequences
+        (<a href="#ref-xu2025">Xu et al. 2025</a>; <a href="#ref-zhao2025hd">Zhao et al. 2025a</a>, <a href="#ref-zhao2025place">2025b</a>; <a href="#ref-zuo2025">Zuo et al. 2025</a>; <a href="#ref-bien2026">Bien, Zuo &amp; Zhang 2026</a>; <a href="#ref-trusel2026">Trusel et al. 2026</a>).
+        All analyses rely solely on publicly available papers, preprints, and open datasets; views and errors are solely those of the author.
+      </div>
+      <div class="byline">
+        <span><strong>Author:</strong> Andrew R. Jamieson, Ph.D.</span>
+        <span><strong>Affiliation:</strong> Lyda Hill Dept. of Bioinformatics, UT Southwestern Medical Center</span>
+        <span><strong>Data:</strong> Gardner MEC · Alleman PFC · 5 Optotagged Allen VISp NWBs · BioHPC Blackwell</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#ch1">Start Interactive Tour ↓</a>
+        <a class="btn teal" href="bench/tasks.html">Open Task Lab 2.0</a>
+        <a class="btn" href="bench/index.html">Open 16-Ring Explorer</a>
+        <a class="btn" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf" target="_blank" rel="noopener">Download 21-Page PDF</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-head">
+        <span>Interactive Ring Simulator · engine.js</span>
+        <b id="heroStatus">Subcritical Sensory (g &lt; gc)</b>
+      </div>
+      <canvas id="heroCanvas" aria-label="Live interactive ring attractor preview"></canvas>
+      <div class="hero-card-foot">
+        <span>180-unit SO(2) CAN ring · real-time Euler–Maruyama</span>
+        <div style="display:flex;gap:6px;flex:0 0 auto">
+          <button class="btn" id="heroPause" style="padding:5px 9px;font-size:.76rem" aria-label="Pause or play hero animation">⏸</button>
+          <button class="btn" id="heroToggleRegime" style="padding:5px 10px;font-size:.76rem">Flip g &lt; gc ↔ g &gt; gc</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="primitive-ribbon">
+    <a class="pillar" href="#ch1">
+      <div class="pillar-num">Hypothesis 1 · Lift to Move</div>
+      <h2>Workspace Hubs &amp; Momentum</h2>
+      <p>In 64-seed 4-ring simulations, reserving one uncued hub ring lifts endpoint-swap recall 2.7× over P3 and 12× over 1D chains (Exp 4).</p>
+    </a>
+    <a class="pillar" href="#ch2">
+      <div class="pillar-num">Hypothesis 2 · Resonate to Verify</div>
+      <h2>Subspace OOD Resonance</h2>
+      <p>Scalar E/PV fails across 100×-contrast rings (5.55% TPR) and Allen V1; grating-subspace residual hits 0.986 AUROC on matched dot motion (Exp 6).</p>
+    </a>
+    <a class="pillar" href="#ch3">
+      <div class="pillar-num">Hypothesis 3 · Commit to Store</div>
+      <h2>Irreps &amp; High-Yield Windows</h2>
+      <p>Spatial recurrence preserves k=1 and k=2 irreps (flat uniform drive degrades recall to 90.7°); V1 lag-curve ID succeeds at 10× tested yield (33.6 spk/split).</p>
+    </a>
+  </div>
+</section>
+
+<div class="shell">
+  <aside class="toc-rail" aria-label="Article chapters">
+    <div class="toc-label">Discussion Note</div>
+    <ul class="toc-list">
+      <li><a href="#ch0" class="active">0. Unification Overview</a></li>
+      <li><a href="#ch1">1. Workspace Hubs &amp; Jamming</a></li>
+      <li><a href="#ch2">2. Phase Regimes &amp; Mouse V1</a></li>
+      <li><a href="#ch3">3. Peter–Weyl Irreps &amp; Memory</a></li>
+      <li><a href="#ch4">4. Lag-Curve Triad &amp; Spike Floor</a></li>
+      <li><a href="#ch5">5. Hidden-Horizon Mazes &amp; −log Z</a></li>
+      <li><a href="#ch6">6. 15-Slide Deck &amp; Figures</a></li>
+      <li><a href="#refs">7. References &amp; Reproducibility</a></li>
+    </ul>
+    <div class="toc-meta">
+      <strong>Interactive Labs</strong>
+      <a href="bench/index.html">→ 16-Ring Circuit Explorer</a>
+      <a href="bench/tasks.html">→ Task Lab 2.0 (Recall &amp; Gate)</a>
+      <a href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf" target="_blank" rel="noopener">→ Full 21-Page PDF</a>
+      <div class="webmcp-badge" id="webmcpStatus"><i></i>WebMCP Agent API Ready</div>
+    </div>
+  </aside>
+
+  <main class="article">
+
+    <!-- CHAPTER 0: OVERVIEW -->
+    <section class="chapter" id="ch0">
+      <div class="ch-kicker">Chapter 0 · The Synthesis</div>
+      <h2>One Computational Primitive Across Two Tracks of Theoretical Neuroscience</h2>
+      <div class="prose">
+        <p>
+          Two foundational traditions in modern theoretical neuroscience—both advanced dramatically by
+          <strong>Wen-Hao Zhang’s laboratory</strong> and collaborators—describe cortical and hippocampal computation from complementary angles.
+          <strong>Track A</strong> treats canonical E–PV–SOM continuous attractor networks as stochastic Bayesian machines performing Langevin and Hamiltonian posterior sampling, Fisher natural-gradient adaptation, and concurrent radial model-evidence computation
+          <span class="cite-inline">(<a href="#ref-zhang2023">Zhang et al., 2023</a>; <a href="#ref-sale2024">Sale &amp; Zhang, 2024</a>; <a href="#ref-chen2025">Chen et al., 2025</a>; <a href="#ref-ren2026">Ren et al., 2026</a>)</span>.
+          <strong>Track B</strong> models spatial and cognitive circuits via algebraic group representations and diffusion semigroups: U(1) head-direction rings, conformal isometric T² grid tori, multi-scale heat-kernel place fields, and Cayley-graph working-memory permutation circuits
+          <span class="cite-inline">(<a href="#ref-xu2025">Xu et al., 2025</a>; <a href="#ref-zhao2025hd">Zhao et al., 2025a</a>, <a href="#ref-zhao2025place">2025b</a>; <a href="#ref-bien2026">Bien, Zuo &amp; Zhang, 2026</a>; <a href="#ref-trusel2026">Trusel et al., 2026</a>)</span>.
+        </p>
+        <p>
+          Rather than treating these as separate theories, this note explores how they connect through <strong>G-equivariant stochastic dynamics and Peter–Weyl harmonic analysis</strong>, then subjects the resulting predictions to six UTSW BioHPC computational studies across GPU circuits, three Gardner MEC rats, five Alleman macaque prefrontal sessions, and five optotagged Allen Visual Coding Neuropixels V1 recordings.
+          Every interactive widget below runs directly on archived BioHPC outputs or interactive browser simulations.
+        </p>
+      </div>
+      <div class="concept-note">
+        <strong>Reading Tip:</strong> You are currently in <strong>Concept View</strong> (intuitive prose + live interactive experiments). Toggle <strong>Full Math</strong> in the top-right bar at any time to reveal the exact theorems, SDEs, and harmonic identities inline.
+      </div>
+      <div class="math-block">
+        <div class="math-title">Five Core Theoretical Identities (Theorems 0–4, Full Math Mode)</div>
+        <div class="eq">
+          Thm 0 (Harmonic Clock):  At stationarity with vanishing boundary flux and finite E[1/U_E], p_wall(z)·E_wall[1/U_E|z] ∝ π(z); for U_E ~ Gamma(α,β), E[1/U_E] &lt; ∞ iff α &gt; 1<br>
+          Thm 1 (Pullback = Fisher):  For independent Poisson r_i = R₀v_i², I(x) = 4R₀Δt·J_v(x)ᵀJ_v(x); symmetric even-τ walk: h_y(x,τ) = p(y|x,τ/2)/√p(x|x,τ)<br>
+          Thm 2 (Peter–Weyl Split):   For a calibrated unnormalized joint density on G (Haar measure), trivial mode = Z = ∫p(r_F,g)dg ⊥ feature modes λ ≠ 1<br>
+          Thm 3 (Cayley WM Sampler):  Neutral swaps on connected motif H_G: λ₂(L_IP) = λ₂(L_{H_G}) on Tⁿ ⋊ S_n<br>
+          Thm 4 (Kinetic Lift G→T*G): Body-frame kinetic Langevin preserves π(g)·N(p;0,M) with generically nonzero non-Abelian cross-axis coupling
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1: WORKSPACE HUB & JAMMING (EXP 1 & EXP 4) -->
+    <section class="chapter" id="ch1">
+      <div class="ch-kicker">Chapter 1 · Lift to Move · Theorem 3, BioHPC Exp 1 &amp; Exp 4</div>
+      <h2>The Working-Memory Jamming Inversion &amp; Workspace Hub Unjamming</h2>
+      <div class="prose">
+        <p>
+          Building on the Cayley-graph working-memory permutation architecture of <a href="#ref-zuo2025">Zuo et al. (2025)</a> and <a href="#ref-bien2026">Bien, Zuo &amp; Zhang (2026)</a>, we tested physical 4-ring nonlinear cortical working-memory circuits with directional relay swaps T<sub>ij</sub> on a UTSW BioHPC RTX PRO 6000 Blackwell GPU.
+          When three memory rings are wired as a sparse path <code>P3</code> (1–2–3) at 100% occupancy (<em>K = N = 3</em>), an unexpected physical paradox appears: <strong>swapping just the two outer items (<code>321</code>, Hamming distance 2) becomes harder than cycling all three items (<code>231/312</code>, Hamming distance 3) by +23.4 percentage points</strong> (95% CI [+7.0, +39.1])—because any outer swap must pass through an energetically unfavorable saddle state that temporarily evicts the already-correct middle item.
+        </p>
+        <p>
+          Does adding one uncued "free scratchpad" ring (<em>K = N − 1</em>) resolve jamming? <strong>In these 4-ring simulations, buffer placement governs the outcome.</strong> At the tested low-noise setting across 64 paired seeds, reserving one uncued central hub ring (<code>Star4</code>, still only 3 edges) lifts <code>321</code> recall <strong>2.7×</strong> (28.1% → <strong>75.0%</strong>; 71.9% even with an uncued dummy bump) and eliminates the inversion (+0.8 pp). Putting that same uncued buffer onto a 1D chain (<code>P4</code>, also 3 edges) drops <code>321</code> recall to <strong>6.2%</strong>—a <strong>12× topological cliff</strong>.
+        </p>
+      </div>
+      <div class="math-block">
+        <div class="math-title">Buffer-Placement Effect &amp; Supercritical Vacancy Coupling (Exp 4)</div>
+        <div class="eq">
+          Jammed P₃ (K = N = 3, κ_c = 6):   Recall(321) = 28.1%  &lt;  Recall(231/312) = 51.6%   (Inversion = +23.4 pp)<br>
+          Star₄ Workspace Hub (deg ≥ 3, 3 edges): Recall(321) = 75.0%  (Inversion = +0.8 pp; C₄ cycle = −15.6 pp)<br>
+          P₄ 1D Chain Buffer (deg ≤ 2, 3 edges):  Recall(321) =  6.2%  (12× collapse; Inversion = +28.1 pp)
+        </div>
+        <p style="margin:6px 0 0;font-size:.86rem">
+          Physical continuous-rate rasters also revealed that vacated supercritical rings (<em>J = 12</em>, linear multiplier 1.025 &gt; 1) spontaneously regrow noise bumps within 100 ms (0/64 conserved empty hub)—linking strict vacancy conservation to the subcritical bistable <code>OFF/BUMP</code> regime of the linear-PV extension (Section 2.1; <em>J &gt; B + 2√C</em>).
+        </p>
+      </div>
+
+      <div class="instrument" id="widgetExp4">
+        <div class="inst-head">
+          <div class="inst-title">
+            <span>Archived BioHPC Benchmark · Exp 4 (64 Paired Seeds × 9 Topologies)</span>
+            <h3>Workspace Hub Unjamming &amp; Real 500 ms Blackwell 4-Ring Raster</h3>
+          </div>
+          <div class="inst-controls">
+            <div class="seg" role="group" aria-label="Noise level">
+              <button id="exp4Eta05" aria-pressed="true">Low Noise η = 0.05</button>
+              <button id="exp4Eta15" aria-pressed="false">High Noise η = 0.15</button>
+            </div>
+            <div class="seg" role="group" aria-label="Metric view">
+              <button id="exp4MetricRecall" aria-pressed="true" class="teal-active">321 Recall (%)</button>
+              <button id="exp4MetricInv" aria-pressed="false" class="verm-active">Jamming Inversion (pp)</button>
+            </div>
+          </div>
+        </div>
+        <div class="inst-grid">
+          <div class="inst-pane">
+            <div class="pane-head">
+              <h4 id="exp4LeftTitle">Endpoint-Swap Recall (3 Cued Rings Correct on 321 at 2 s)</h4>
+              <select id="exp4Select" class="topo-select" aria-label="Select topology to inspect"></select>
+            </div>
+            <canvas id="exp4BarCanvas" class="chart" height="305" aria-label="Experiment 4 endpoint-swap recall and jamming inversion bar chart"></canvas>
+            <div class="hover-readout" id="exp4Hover">Hover or click any topology bar for exact 95% CI, CTMC benchmark, and strict hub-vacant rate.</div>
+            <div class="kpi-strip" id="exp4Kpis"></div>
+          </div>
+          <div class="inst-pane">
+            <div class="pane-head">
+              <h4>Physical 4-Ring Raster · Star4 Empty Hub (η=0.05, Seed 0, Target 321)</h4>
+              <span id="exp4TimeLabel">t = 435 ms · All 3 cued rings &lt; 1°</span>
+            </div>
+            <canvas id="exp4RasterCanvas" class="chart" height="288" aria-label="Experiment 4 physical 4-ring firing-rate raster over 500 milliseconds"></canvas>
+            <div class="raster-bar">
+              <button id="exp4Play">▶ Play</button>
+              <input id="exp4Scrub" type="range" min="0" max="500" step="5" value="435" aria-label="Raster time in milliseconds">
+              <output id="exp4Out">435 ms</output>
+            </div>
+          </div>
+        </div>
+        <div class="inst-foot">
+          <span>Data: UTSW BioHPC RTX PRO 6000 Blackwell (<code>data/biohpc/exp4/</code>). Fixed hero raster shows Star4 (η=0.05, seed 0); dashed red lines = true targets (307.8°, 252.2°, 158.3°).</span>
+          <a href="bench/index.html#preset=hub" id="exp4ExploreLink">Open Star4 Hub Wiring Demo in 3D Explorer →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: PHASE REGIME & OPTOTAGGED MOUSE V1 (SECTION 2.1, EXP 6A/6B) -->
+    <section class="chapter" id="ch2">
+      <div class="ch-kicker">Chapter 2 · Resonate to Verify · Section 2.1, BioHPC Exp 6A &amp; Exp 6B</div>
+      <h2>Contrast Fits &amp; Stimulus Discrimination in Optotagged Mouse V1</h2>
+      <div class="prose">
+        <p>
+          In <a href="#ref-ren2026">Ren, Chen, Deans, Wu &amp; Zhang (2026)</a>, total population activity in a divisive-normalized E–PV ring acts as an ELBO-like proxy for Bayesian model evidence <em>Z(y)</em>. Our linear-PV analysis (Section 2.1) motivated two empirical tests: (1) replacing quadratic PV pooling with <strong>linear PV pooling</strong> (<em>q = 1</em>) stabilizes contrast scaling across decades of visual contrast, and (2) across 100× contrast shifts in nonlinear rings, <strong>scalar total E/PV ratios fail as contrast-blind out-of-distribution (OOD) detectors</strong> unless the circuit projects onto the stimulus manifold—operating below the persistent-attractor threshold (<em>J &lt; J<sub>c</sub></em> in the circuit model).
+        </p>
+        <p>
+          Evaluating both tests in 100×-contrast nonlinear E–PV/SSN circuits (Exp 6A) and <strong>five optotagged Allen Visual Coding Neuropixels <code>VISp</code> recordings</strong> (Exp 6B: 3× Pvalb-Cre, 1× Sst-Cre, 1× Vip-Cre; 489 QC units including 32 optotagged PV+, 11 SOM+, 3 VIP+) yielded qualitatively aligned results: <strong>linear PV fits had 48% lower held-out RMSE than quadratic PV</strong> across all 9 contrasts in both evaluable Pvalb-Cre sessions (<em>n = 11</em> and <em>n = 21</em> PV+ units), naive scalar E/PV failed OOD in both the ring simulation (5.55% TPR at 5% validation FPR in the linear 4-class joint control) and the five-session V1 benchmark (0.27–0.53 AUROC), and the <strong>grating-subspace residual ‖r − P<sub>G</sub>r‖² / ‖r‖² reached 0.926 / 0.986 AUROC on dot motion and 0.892–0.894 / 0.940–0.943 on natural movies</strong> (all contrasts c ≥ 0.08 vs. exact c=1 spike-matched; 0.980 vs. 0.337 on the identical 2 tagged-PV sessions).
+        </p>
+      </div>
+      <div class="math-block">
+        <div class="math-title">Subspace Resonance Condition &amp; Optotagged V1 Summary (Exp 6A / 6B)</div>
+        <div class="eq">
+          Linear PV (q = 1) vs Quadratic PV (q = 2):  Held-out V1 PV+ RMSE = 0.78 vs 1.44 Hz (n=11) &amp; 1.27 vs 2.54 Hz (n=21)  (−48%)<br>
+          Subspace Residual Score:  S_OOD(r) = ‖(I − P_G) r‖² / ‖r‖²   →   AUROC = 0.986 (spike-matched V1 dot motion) vs 0.27–0.37 (E/PV)<br>
+          Design Boundary:  Sensory resonance in rings requires J &lt; J_c (no persistent hallucination) + Poisson variance stabilization at low c
+        </div>
+      </div>
+
+      <div class="instrument" id="widgetExp6">
+        <div class="inst-head">
+          <div class="inst-title">
+            <span>Interactive Ring Simulator (engine.js) + Optotagged Mouse VISp (5 Allen NWB Sessions)</span>
+            <h3>Drag Recurrent Gain Across g<sub>c</sub> &amp; Inspect Optotagged V1 Stimulus Discrimination</h3>
+          </div>
+          <div class="inst-controls">
+            <span id="exp6RegimePill" class="regime-pill">Driven sensory (g &lt; gc)</span>
+            <div class="seg" role="group" aria-label="V1 view">
+              <button id="exp6ViewOod" aria-pressed="true" class="teal-active">6B V1 OOD AUROC</button>
+              <button id="exp6ViewContrast" aria-pressed="false">6B 9-Contrast PV+</button>
+              <button id="exp6View6AFpr" aria-pressed="false">6A Rings &amp; 6B FPR</button>
+            </div>
+          </div>
+        </div>
+        <div class="inst-grid">
+          <div class="inst-pane">
+            <div class="pane-head">
+              <h4>Live Ring Evidence Simulator (engine.js)</h4>
+              <label style="font-size:.76rem;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:5px">
+                <input type="checkbox" id="exp6Continuum"> Continuum Δθ=2°
+              </label>
+            </div>
+            <div class="slider-row">
+              <div class="slider-group">
+                <label for="exp6Gain">Recurrent gain g <output id="exp6GainOut">0.65</output></label>
+                <input id="exp6Gain" type="range" min="0.20" max="1.45" step="0.01" value="0.65">
+              </div>
+              <div class="slider-group">
+                <label for="exp6Angle">Cue conflict Δθ <output id="exp6AngleOut">150°</output></label>
+                <input id="exp6Angle" type="range" min="0" max="150" step="15" value="150">
+              </div>
+            </div>
+            <canvas id="exp6LiveCanvas" class="chart" height="215" aria-label="Live simulated ring firing rate under aligned versus conflicted cues"></canvas>
+            <div class="kpi-strip" id="exp6LiveKpis"></div>
+          </div>
+          <div class="inst-pane">
+            <div class="pane-head">
+              <h4 id="exp6RightTitle">Real Optotagged Mouse VISp · Cross-Contrast OOD</h4>
+              <div class="seg" id="exp6SubsetToggle" role="group" aria-label="V1 trial subset">
+                <button id="exp6SubAll" aria-pressed="true">All (c ≥ 0.08)</button>
+                <button id="exp6SubMatched" aria-pressed="false" class="teal-active">c=1 Spike-Matched</button>
+              </div>
+            </div>
+            <div id="exp6Legend" class="chart-legend"></div>
+            <canvas id="exp6RealCanvas" class="chart" height="238" aria-label="Optotagged mouse VISp OOD detection and contrast scaling chart"></canvas>
+            <div class="hover-readout" id="exp6Hover">Hover over any stimulus row or contrast point to inspect exact metrics and session counts.</div>
+            <div class="kpi-strip" id="exp6RealKpis"></div>
+          </div>
+        </div>
+        <div class="inst-foot">
+          <span>In discrete mode, dragging g from 0.65 → 1.28 collapses the 150° conflict mass drop from −41.1% to −2.6%, illustrating the subcritical-to-persistent transition analogous to Exp 6A’s J &lt; J<sub>c</sub> boundary (see <code>circuit-bench/METHODS.md</code>).</span>
+          <a href="bench/index.html#preset=sensory">Open Sensory Evidence Preset (g = 0.65) in Explorer →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: PETER-WEYL IRREPS & UNIFORM-DRIVE PARADOX (TASK LAB 2.0) -->
+    <section class="chapter" id="ch3">
+      <div class="ch-kicker">Chapter 3 · Commit to Store · Theorem 2 &amp; Task Lab 2.0</div>
+      <h2>Peter–Weyl Harmonics &amp; Why Firing Rate Alone Cannot Save Working Memory</h2>
+      <div class="prose">
+        <p>
+          How do linear downstream readouts extract both a continuous angle and a nonlinear action rule from a single ring snapshot after a cue vanishes? In our companion <strong>Task Lab 2.0</strong>, a 180-unit ring remembers a cue across a 6 τ silent delay and must perform two tasks simultaneously from its 12 τ firing rates: <strong>Recall Direction</strong> (a <em>k = 1</em> dipole readout) and <strong>Choose a Gate</strong>—where opposite quadrants share the same action (<em>sign(sin 2θ)</em>, an antipodal rule orthogonal to <em>k ≤ 1</em> that draws 63.1% of its learned weight energy from the <strong><em>k = 2</em> quadrupole irrep</strong> of SO(2)).
+        </p>
+        <p>
+          Cutting spatial recurrence at 6 τ demonstrates two clear effects in this single-ring model: (1) <strong><em>k = 2</em> quadrupole alignment suffers a 4.36× larger absolute drop than <em>k = 1</em> dipole alignment</strong> (0.978 → 0.318 [−0.660] vs. 0.996 → 0.844 [−0.151]), explaining why gate choice falls near chance (14/24 = 58.3% vs. 12/24 chance) while direction stays at 26°–30°; and (2) <strong>matching total firing rate with spatially flat uniform drive (+8, mass 1,714 vs. 1,720 intact) does not rescue memory—it degrades recall to near-chance (90.68°)</strong> by injecting state-dependent Fano noise across all 180 neurons and divisively normalizing the bump away. Meanwhile, constraining an interrupted-trial refit with a rotation-invariant <strong>SO(2)-equivariant Fourier ridge prior (modes <em>k = 0…4</em>)</strong> cuts error in half (<strong>56.99° → 28.99°</strong>).
+        </p>
+      </div>
+      <div class="math-block">
+        <div class="math-title">SO(2) Harmonic Decomposition &amp; Equivariant Ridge Regularization</div>
+        <div class="eq">
+          Direction readout energy: 62.2% in k = 1 (&lt;0.2% in k = 2)   |   Gate XOR readout energy: 63.1% in k = 2 (0.1% in k = 1)<br>
+          Equivariant Sobolev Ridge:  min_w  Σ_m (wᵀ r_m − y_m)² + λ Σ_k (1 + 0.5 k⁴) ‖ŵ_k‖²   →   56.99° → 28.99° on n = 24 cut trials
+        </div>
+      </div>
+
+      <div class="instrument" id="widgetTaskLab">
+        <div class="inst-head">
+          <div class="inst-title">
+            <span>Live Browser Simulation · readout.js &amp; engine.js (24 Held-Out Trials, Seed 1729053)</span>
+            <h3>Delayed Recall, Activity-Matched Uniform Drive &amp; SO(2) Irrep Fragility</h3>
+          </div>
+          <div class="inst-controls">
+            <div class="seg" role="group" aria-label="Delay arm">
+              <button id="tlArmIntact" aria-pressed="true" class="teal-active">Intact (4.42°)</button>
+              <button id="tlArmCut" aria-pressed="false">Feedback Off (30.35°)</button>
+              <button id="tlArmUniform" aria-pressed="false" class="verm-active">Uniform Drive (90.68°)</button>
+            </div>
+            <div class="seg" role="group" aria-label="Task display">
+              <button id="tlModeDir" aria-pressed="true">Direction (k=1)</button>
+              <button id="tlModeGate" aria-pressed="false">Gate XOR (k=2)</button>
+            </div>
+          </div>
+        </div>
+        <div class="inst-grid">
+          <div class="inst-pane">
+            <div class="pane-head">
+              <h4 id="tlRingTitle">12 τ Snapshot · Trial 1 · Cue +60°</h4>
+              <span id="tlRingMass">Mass = 1715.2 (shared log scale)</span>
+            </div>
+            <canvas id="tlPolarCanvas" class="chart" height="278" aria-label="Task Lab 2.0 live polar firing rate plot at 12 tau"></canvas>
+            <div class="raster-bar">
+              <button id="tlPrev">‹ Prev Trial</button>
+              <button id="tlNext">Next Trial ›</button>
+              <output id="tlTrialMeta" style="flex:1;text-align:right">Trial 1 / 24 · Error 6.2°</output>
+            </div>
+          </div>
+          <div class="inst-pane">
+            <div class="pane-head">
+              <h4>Held-Out Readout Comparison &amp; Irrep Alignment</h4>
+              <span>Disjoint 8 train / 8 test angles</span>
+            </div>
+            <canvas id="tlBarCanvas" class="chart" height="175" aria-label="Held-out readout comparison across intact, feedback-off, Fourier ridge, and uniform drive"></canvas>
+            <div class="irrep-cards" id="tlIrrepCards"></div>
+          </div>
+        </div>
+        <div class="inst-foot">
+          <span>Switching to <strong>Uniform Drive</strong> matches intact activity within 0.37% (1,714 vs 1,720) yet destroys both k=1 and k=2 irreps.</span>
+          <a href="bench/tasks.html">Launch Full Interactive Task Lab 2.0 (Live Training &amp; Replay) →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: LAG-CURVE TRIAD & SPIKE FLOOR (THEOREM 0, EXP 2A & EXP 5) -->
+    <section class="chapter" id="ch4">
+      <div class="ch-kicker">Chapter 4 · The Cortical Clock · Theorem 0, BioHPC Exp 2A &amp; Exp 5</div>
+      <h2>20–240 ms Split-Decoder Lag Curves: MEC Theta Overshoot &amp; V1 Spike-Yield Limits</h2>
+      <div class="prose">
+        <p>
+          In <a href="#ref-chen2026">Chen, Ren &amp; Zhang (2026)</a>, global firing-rate gain <em>u</em> modulates Langevin sampling dynamics, suggesting a falsifiable disjoint-decoder covariance test (Eq. 13). Across all three Gardner rats (9 MEC module-days, 1,330 grid cells; Exp 2A), uniform-prior periodic torus decoding revealed a clear empirical boundary condition: shared toroidal drift exceeds position-and-speed-matched Poisson replay on 8/9 modules and <strong>rises with gain <em>u</em> during both active foraging and strict tracked-zero sleep</strong>. Constant diffusion predicted held-out foraging data better than inverse-gain (<em>1/u</em>) scaling on eight of nine module-days; the underlying mechanism remains open.
+        </p>
+        <p>
+          In Wave-2 (Exp 5), we derived the exact boxcar-integrated lag covariance (agreeing with quadrature to 7.8 × 10<sup>−16</sup>) across 20–240 ms to separate three competing mechanisms—<strong>pure clock</strong> (<em>ds = dt/u</em>), <strong>precision scaling</strong> (<em>Σ ∝ 1/u</em>), and <strong>underdamped momentum sweeps</strong> (variance ∝ +<em>u</em>)—and identified a finite-spike identifiability limit: all three separate cleanly at <strong>33.6 spikes/split/20 ms</strong>, but nonlinear Poisson decoder attenuation breaks model identity at Allen V1’s actual <strong>3.36 spikes/split</strong> (inducing a spurious 240/120 dip under pure precision scaling). Meanwhile, real Gardner MEC separates <strong>active foraging (60 ms peak, 240/120 = 0.767)</strong> from <strong>strict zero-speed sleep (100 ms peak, 1.065)</strong>; whether underdamped dynamics account for the 60 ms foraging peak remains open.
+        </p>
+      </div>
+      <div class="math-block">
+        <div class="math-title">Short-Lag Endpoint Law (Eq. 13) &amp; Finite-Window Boxcar Resolution (Exp 5)</div>
+        <div class="eq">
+          Short-Lag Endpoint (Eq. 13):  G₀(x)¹/² Cov(δz_B, δz_C | x, u) G₀(x)¹/² = (2Dh / u) I_m + o(h)  (disjoint B/C cancels shot noise)<br>
+          MEC Foraging (excess above replay, 9 module-days): peak 60 ms, 240/120 = 0.767  |  Sleep (observed, 6 mod-days): 100 ms, 1.065<br>
+          Tested Spike Yields:  33.6 spk/split recovers 3/3 models  |  Allen VISp 3.36 spk/split blurs identity (Poisson 0.683 / pop-vec 0.647)
+        </div>
+      </div>
+
+      <div class="instrument" id="widgetExp5">
+        <div class="inst-head">
+          <div class="inst-title">
+            <span>Exact Boxcar Math + 9 Gardner MEC Module-Days + 5 Allen VISp NWB Sessions</span>
+            <h3>20–240 ms Lag-Curve Triad &amp; Finite-Spike Resolution Microscope</h3>
+          </div>
+          <div class="inst-controls">
+            <div class="seg" role="group" aria-label="Spike yield">
+              <button id="exp5High" aria-pressed="true" class="teal-active">33.6 spk/split (10× Yield)</button>
+              <button id="exp5Low" aria-pressed="false" class="verm-active">3.36 spk/split (Allen V1)</button>
+            </div>
+            <div class="seg" role="group" aria-label="Real brain dataset">
+              <button id="exp5Foraging" aria-pressed="true">MEC Foraging (60 ms)</button>
+              <button id="exp5Sleep" aria-pressed="false">MEC Sleep (100 ms)</button>
+              <button id="exp5Visp" aria-pressed="false">Allen VISp (c=0.8)</button>
+            </div>
+          </div>
+        </div>
+        <div class="inst-grid">
+          <div class="inst-pane">
+            <div class="pane-head">
+              <h4 id="exp5LeftTitle">Synthetic Triad · 33.6 spikes/split (Clean Separation)</h4>
+              <span>Split covariance (rad²) · Q5 Teal vs Q1 Vermilion</span>
+            </div>
+            <canvas id="exp5SynthCanvas" class="chart" height="255" aria-label="Experiment 5 synthetic clock, precision, and sweep lag curves"></canvas>
+            <div class="kpi-strip" id="exp5SynthKpis"></div>
+          </div>
+          <div class="inst-pane">
+            <div class="pane-head">
+              <h4 id="exp5RightTitle">Real Gardner MEC · Open-Field Foraging (Excess Above Replay)</h4>
+              <span id="exp5RightMeta">9 module-days · 3 rats weighted equally</span>
+            </div>
+            <div id="exp5Legend" class="chart-legend"></div>
+            <canvas id="exp5RealCanvas" class="chart" height="232" aria-label="Experiment 5 real Gardner MEC and Allen VISp lag curves"></canvas>
+            <div class="hover-readout" id="exp5Hover">Hover across lag points (20–240 ms) to inspect exact Q5 high-gain, Q1 low-gain, and baseline values.</div>
+            <div class="kpi-strip" id="exp5RealKpis"></div>
+          </div>
+        </div>
+        <div class="inst-foot">
+          <span>Flip <strong>33.6 ↔ 3.36 spk/split</strong> to watch nonlinear Poisson attenuation collapse clock/precision separability at V1 counts.</span>
+          <a href="#ch6">Inspect Full Manuscript Figure 5 ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: HIDDEN-HORIZON MAZES & TRIVIAL-IRREP -LOG Z (EXP 3) -->
+    <section class="chapter" id="ch5">
+      <div class="ch-kicker">Chapter 5 · Geometry Is Precision · Theorem 1, Theorem 2 &amp; BioHPC Exp 3</div>
+      <h2>Hidden-Horizon Place Codes &amp; Trivial-Irrep Map-Violation Detection</h2>
+      <div class="prose">
+        <p>
+          Connecting multi-scale heat-kernel place embeddings (<a href="#ref-zhao2025place">Zhao, Xu, Kong, Zhang &amp; Wu, 2025</a>) to predictive hippocampal maps (<a href="#ref-stachenfeld2017">Stachenfeld et al., 2017</a>), Theorem 1 shows that symmetric random-walk kernels factorize into exact non-negative <strong>half-time place embeddings</strong> whose Fisher pullback metric approaches inverse horizon precision. Across 32 held-out 24×24 connected mazes (Exp 3), <strong>Half-Time Place Codes win 97–100% of fixed-horizon mazes</strong> (with 15× lower L1 compression error at τ = 32 under 64 landmarks), while <strong>Discounted Successor Representations win 97–100% of full-state geometric-horizon mazes</strong> (and 6.25%, 75%, 100% at τ = 8, 32, 128 under 64-landmark compression).
+        </p>
+        <p>
+          Moreover, when a test-only shortcut door is secretly opened under unknown C<sub>4</sub> sensor rotations (matched to Euclidean distance), Theorem 2’s <strong>trivial-irrep radial evidence −log Z(y)</strong> (evaluated under the base map at τ = 64) detects structural map violations at <strong>27.7% TPR @ 5% FPR</strong>—a <strong>4.4× sensitivity gain</strong> over orientation entropy (6.4%) and <strong>9.3×</strong> over Euclidean distance (3.0%), verifying <code>Energy(T=1) = −log Z − log 4</code> to 1.55 × 10<sup>−15</sup>.
+        </p>
+      </div>
+      <div class="math-block">
+        <div class="math-title">Half-Time Factorization &amp; C₄ Trivial-Irrep Evidence Identity (Exp 3)</div>
+        <div class="eq">
+          h_y(x, τ) = p(y | x, τ/2) / √p(x | x, τ)  ⇒  ⟨h(x, τ), h(x′, τ)⟩ = p(x′ | x, τ) / √(p(x|x,τ)p(x′|x′,τ))  (err ≤ 2.7×10⁻¹⁵)<br>
+          C₄-Invariant Evidence (uniform prior):  Z(y) = (1/4) ∑_{g ∈ C₄} exp(−E(y, g))   |   TPR@5%FPR = 27.7% vs 6.4% Entropy (4.4×)
+        </div>
+      </div>
+
+      <div class="instrument" id="widgetExp3">
+        <div class="inst-head">
+          <div class="inst-title">
+            <span>Real 24×24 Maze Benchmark · 64 Connected Mazes (32 Held-Out Test)</span>
+            <h3>Half-Time Place vs. Successor Representation &amp; Opened-Door −log Z Detection</h3>
+          </div>
+          <div class="inst-controls">
+            <div class="seg" role="group" aria-label="Maze layer">
+              <button id="exp3LayerHT" aria-pressed="true" class="teal-active">Half-Time Place (τ=32)</button>
+              <button id="exp3LayerSR" aria-pressed="false">Discounted SR (τ=32)</button>
+              <button id="exp3LayerZ" aria-pressed="false" class="verm-active">Opened Door: −log Z</button>
+              <button id="exp3LayerEnt" aria-pressed="false">Opened Door: Entropy</button>
+            </div>
+            <div class="seg" role="group" aria-label="Compression">
+              <button id="exp3RepFull" aria-pressed="true">Full State</button>
+              <button id="exp3Rep64" aria-pressed="false">64 Landmarks</button>
+            </div>
+          </div>
+        </div>
+        <div class="inst-grid">
+          <div class="inst-pane">
+            <div class="pane-head">
+              <h4 id="exp3LeftTitle">24×24 Held-Out Test Maze · Half-Time Place Field (τ = 32)</h4>
+              <span id="exp3MazeNote">Gold border = test-only opened shortcut door</span>
+            </div>
+            <canvas id="exp3MazeCanvas" class="chart" height="296" aria-label="Experiment 3 24x24 maze place field and map-violation surprise heatmap"></canvas>
+            <div class="hover-readout" id="exp3Hover">Hover over any cell in the 24×24 maze to inspect coordinates, wall/door state, and exact value.</div>
+          </div>
+          <div class="inst-pane">
+            <div class="pane-head">
+              <h4>Horizon Crossover &amp; Map-Violation OOD Sensitivity</h4>
+              <span>32 held-out mazes · Exact C₄ rotations</span>
+            </div>
+            <canvas id="exp3StatsCanvas" class="chart" height="296" aria-label="Experiment 3 horizon crossover and OOD sensitivity bar charts"></canvas>
+          </div>
+        </div>
+        <div class="inst-foot">
+          <span>Switch between <strong>Opened Door: −log Z</strong> and <strong>Entropy</strong> to see how radial evidence localizes the broken wall (4.4× TPR gain).</span>
+          <a href="#ch6">View All Manuscript Figures ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: 15-SLIDE DECK & MANUSCRIPT FIGURES -->
+    <section class="chapter" id="ch6">
+      <div class="ch-kicker">Chapter 6 · Visual Deck &amp; Manuscript Figures</div>
+      <h2>15-Slide Conceptual Overview &amp; Complete BioHPC Figure Gallery</h2>
+      <div class="prose">
+        <p>
+          Browse the complete 15-slide conceptual deck inline (focus the viewer and use <code>←</code> / <code>→</code> keys or click any thumbnail below), or click any of the manuscript figures to inspect full-resolution plates.
+        </p>
+      </div>
+
+      <div class="slide-stage" id="slideStage" tabindex="0" aria-label="15-slide conceptual deck viewer. Focus and press left or right arrow keys to navigate slides.">
+        <div class="slide-frame">
+          <img id="slideImg" src="assets/slides/slide-01.png" alt="Slide 1 preview">
+        </div>
+        <div class="slide-controls">
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn" id="slidePrev" style="padding:7px 12px">← Previous</button>
+            <button class="btn" id="slideNext" style="padding:7px 12px">Next →</button>
+          </div>
+          <span id="slideCounter" style="font:600 .84rem var(--mono);color:var(--ink-2)">Slide 1 / 15</span>
+          <a class="btn" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf" target="_blank" rel="noopener" style="padding:7px 12px">Download 15-Slide PDF</a>
+        </div>
+        <div class="slide-thumbs" id="slideThumbs" aria-label="Slide thumbnails"></div>
+      </div>
+
+      <h3 style="font:600 1.05rem var(--sans);margin:26px 0 6px">Manuscript Figures (Click Any Plate to Zoom)</h3>
+      <div class="fig-grid" id="figGrid"></div>
+    </section>
+
+    <!-- CHAPTER 7: REFERENCES & REPRODUCIBILITY -->
+    <section class="chapter" id="refs">
+      <div class="ch-kicker">Chapter 7 · Attribution, References &amp; Reproducibility</div>
+      <h2>Key References &amp; Open-Science Artifacts</h2>
+      <div class="prose">
+        <p>
+          This independent research discussion note draws heavily on the mathematical foundations established by Wen-Hao Zhang and collaborators across both stochastic sampling circuits and algebraic group representations. All simulation code, BioHPC experiment scripts, archived outputs, and Circuit Bench v3.1 sources are open for inspection and critique.
+        </p>
+      </div>
+
+      <ol class="ref-list">
+        <li id="ref-zhang2023">Zhang, W.-H., Wu, S., Josić, K., &amp; Doiron, B. (2023). Sampling-based Bayesian inference in recurrent circuits of stochastic spiking neurons. <em>Nature Communications</em>, 14:7074. <a href="https://doi.org/10.1038/s41467-023-41743-3" target="_blank" rel="noopener">doi:10.1038/s41467-023-41743-3</a> <span class="zhang-ref">Track A</span></li>
+        <li id="ref-sale2024">Sale, E., &amp; Zhang, W.-H. (2024). The Bayesian sampling in a canonical recurrent circuit with a diversity of inhibitory interneurons. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 37. <span class="zhang-ref">Track A</span></li>
+        <li id="ref-sale2025">Sale, E., &amp; Zhang, W.-H. (2025). Canonical cortical circuits: A unified sampling machine for static and dynamic inference. <em>bioRxiv</em> (Cosyne 2026). <a href="https://doi.org/10.1101/2025.07.06.663395" target="_blank" rel="noopener">doi:10.1101/2025.07.06.663395</a> <span class="zhang-ref">Track A</span></li>
+        <li id="ref-chen2025">Chen, Z., Ren, Y., Sale, E., Wu, Y. N., &amp; Zhang, W.-H. (2025). Natural gradient Bayesian sampling automatically emerges in canonical cortical circuits. <em>bioRxiv</em>. <a href="https://doi.org/10.1101/2025.07.03.663069" target="_blank" rel="noopener">doi:10.1101/2025.07.03.663069</a> <span class="zhang-ref">Track A</span></li>
+        <li id="ref-ren2026">Ren, Y., Chen, Z., Deans, H., Wu, Y. N., &amp; Zhang, W.-H. (2026). Concurrent model evidence computation and posterior sampling in continuous attractor network subspaces. <em>bioRxiv</em>. <a href="https://doi.org/10.64898/2026.09.02.748767" target="_blank" rel="noopener">doi:10.64898/2026.09.02.748767</a> <span class="zhang-ref">Track A</span></li>
+        <li id="ref-chen2026">Chen, Z., Ren, Y., &amp; Zhang, W.-H. (2026). Scale-mixture Langevin sampling in the subspaces of recurrent cortical circuit dynamics. <em>NeurIPS</em>. <span class="zhang-ref">Track A</span></li>
+        <li id="ref-xu2025">Xu, D., Gao, R., Zhang, W.-H., Wei, X.-X., &amp; Wu, Y. N. (2025). On conformal isometry of grid cells: Learning distance-preserving position embedding. <em>ICLR</em> (Oral), <a href="https://arxiv.org/abs/2405.16865" target="_blank" rel="noopener">arXiv:2405.16865</a>. <span class="zhang-ref">Track B</span></li>
+        <li id="ref-zhao2025hd">Zhao, M., Xu, D., Kong, D., Zhang, W.-H., &amp; Wu, Y. N. (2025). A minimalistic representation model for head direction system. <em>CogSci 2025</em>, <a href="https://arxiv.org/abs/2411.10596" target="_blank" rel="noopener">arXiv:2411.10596</a>. <span class="zhang-ref">Track B</span></li>
+        <li id="ref-zhao2025place">Zhao, M., Xu, D., Kong, D., Zhang, W.-H., &amp; Wu, Y. N. (2025). Place cells as multi-scale position embeddings: Random walk transition kernels for path planning. <em>NeurIPS</em>, <a href="https://arxiv.org/abs/2505.14806" target="_blank" rel="noopener">arXiv:2505.14806</a>. <span class="zhang-ref">Track B</span></li>
+        <li id="ref-zuo2025">Zuo, J., Xue, C., Wu, S., &amp; Zhang, W.-H. (2025). Towards a mental programming neural circuit: Insights from working memory sequence manipulation. <em>bioRxiv</em>. <a href="https://doi.org/10.1101/2025.07.24.666222" target="_blank" rel="noopener">doi:10.1101/2025.07.24.666222</a> <span class="zhang-ref">Track B</span></li>
+        <li id="ref-bien2026">Bien, K., Zuo, J., &amp; Zhang, W.-H. (2026). On neural circuits of working memory sequence permutation: Optimizing circuit architectures via Cayley graphs. <em>PMLR</em>, 282:29–48. <span class="zhang-ref">Track B</span></li>
+        <li id="ref-trusel2026">Trusel, M., Zuo, J., Alam, D. H., Marks, E. S., Koch, T. M. I., Cao, J., Pancholi, H., Zhao, Z., Cooper, B. G., Zhang, W.-H., &amp; Roberts, T. F. (2026). Holistic motor control of zebra finch song syllable sequences. <em>Nature</em>, 652:157–166. <a href="https://doi.org/10.1038/s41586-025-10069-z" target="_blank" rel="noopener">doi:10.1038/s41586-025-10069-z</a> <span class="zhang-ref">Track B</span></li>
+        <li id="ref-stachenfeld2017">Stachenfeld, K. L., Botvinick, M. M., &amp; Gershman, S. J. (2017). The hippocampus as a predictive map. <em>Nature Neuroscience</em>, 20:1643–1653.</li>
+        <li>Gardner, R. J., et al. (2022). Toroidal topology of population activity in grid cells. <em>Nature</em>, 602:123–128. · Alleman, M., Panichello, M. F., Buschman, T. J., &amp; Johnston, W. J. (2024). The neural basis of swap errors in working memory. <em>PNAS</em>, 121(33):e2401032121 (<a href="https://doi.org/10.1073/pnas.2401032121" target="_blank" rel="noopener">doi:10.1073/pnas.2401032121</a>). · Siegle, J. H., et al. (2021). Survey of spiking in the mouse visual system reveals functional hierarchy (Allen Visual Coding Neuropixels). <em>Nature</em>, 592:86–92 (<a href="https://doi.org/10.1038/s41586-020-03171-x" target="_blank" rel="noopener">doi:10.1038/s41586-020-03171-x</a>).</li>
+      </ol>
+
+      <div class="bibtex-box">
+        <button class="copy-btn" id="copyBib">Copy BibTeX</button>
+<pre id="bibText">@misc{jamieson2026equivariant,
+  title  = {Equivariant Probabilistic Neural Circuits: Bridging Algebraic Group
+            Representations and Stochastic Bayesian Dynamics in Cortical and
+            Hippocampal Networks},
+  author = {Jamieson, Andrew R.},
+  year   = {2026},
+  month  = {December},
+  note   = {Research discussion note with accompanying code and exploratory analyses,
+            Jamieson Lab, UT Southwestern Medical Center},
+  url    = {https://github.com/JamiesonLabUTSW/equivariant-bayesian-neural-circuits}
+}</pre>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong><a href="https://labs.utsouthwestern.edu/jamieson-lab" target="_blank" rel="noopener">Jamieson Lab</a></strong> · Lyda Hill Department of Bioinformatics, UT Southwestern Medical Center
+    </div>
+    <div>
+      Independent open-science technical note building on published neural-circuit theory by <strong>Wen-Hao Zhang and colleagues</strong> (UT Southwestern) · Zero external CDNs · WebMCP enabled
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
+  <div class="lb-head">
+    <h3 id="lbTitle">Figure</h3>
+    <button id="lbClose" aria-label="Close figure viewer">✕ Close</button>
+  </div>
+  <div class="lb-body">
+    <img id="lbImg" src="" alt="Full resolution publication figure">
+  </div>
+</dialog>
+
+<script src="bench/engine.js"></script>
+<script src="bench/jobs.js"></script>
+<script src="bench/readout.js"></script>
+<script src="bench/reference-study.js"></script>
+<script src="data/paper-bundle.js"></script>
+<script src="living-paper.js"></script>
+</body>
+</html>

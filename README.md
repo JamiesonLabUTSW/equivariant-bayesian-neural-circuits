@@ -1,0 +1,145 @@
+# Equivariant Probabilistic Neural Circuits
+
+**Bridging Algebraic Group Representations and Stochastic Bayesian Dynamics in Cortical and Hippocampal Networks**
+
+*Andrew R. Jamieson · Jamieson Lab · December 2026*  
+*Lyda Hill Department of Bioinformatics, UT Southwestern Medical Center*  
+*Independent research discussion note & computational benchmark building on published work by Wen-Hao Zhang and colleagues*
+
+---
+
+## Quick Links
+
+- **Interactive Research Discussion Note (Self-Contained Web Site):** [`docs/index.html`](./docs/index.html) *(pure-light interactive site with Exp 1–6B data sandboxes, 15-slide theater, WebMCP API, and embedded 3D Circuit Bench; GitHub Pages ready at `https://jamiesonlabutsw.github.io/equivariant-bayesian-neural-circuits/`)*
+- **Discussion Note (21-Page PDF with Waves 1 & 2 BioHPC Suite):** [`Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf`](./Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf)
+- **15-Slide Conceptual & BioHPC Deck (16:9 PDF):** [`Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf`](./Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf)
+- **Interactive Browser Laboratory (`Circuit Bench v3.1` — 1–16 Rings + Task Lab):** [`circuit-bench/README.md`](./circuit-bench/README.md) · [`dist/tasks.html`](./circuit-bench/dist/tasks.html) · [`dist/index.html`](./circuit-bench/dist/index.html)
+- **Open Questions & Candidate Follow-Up Studies:** [`OPEN_QUESTIONS.md`](./OPEN_QUESTIONS.md)
+- **Numerical Identity Checks:** [`scripts/verify_hardened_math.py`](./scripts/verify_hardened_math.py)
+
+---
+
+## Overview
+
+Normative theories of neural circuit computation have largely evolved along two tracks:
+1. **Track A — Stochastic Bayesian Microcircuits:** E–PV–SOM canonical continuous attractor networks (CANs) implementing Langevin and Hamiltonian posterior sampling, Fisher natural-gradient adaptation, resting-to-evoked annealing, concurrent model evidence computation, and Gamma scale-mixture heavy-tailed sampling.
+2. **Track B — Algebraic Group & Diffusion Representations:** $U(1)$ head-direction Lie-algebra path integration, conformal isometric $\mathbb{T}^2$ hexagonal grid tori, multi-scale random-walk heat-kernel place fields ($P_\tau = e^{\tau\Delta}$), Cayley-graph working-memory sequence permutation ($C(S_n,G)$), and songbird premotor reset monoids ($R^2 = R$).
+
+This repository explores how **Track A and Track B connect through $G$-equivariant stochastic dynamics and harmonic analysis** on compact and finite groups, pairs four bridge theorems with four extensions of the existing circuit models, reports exploratory pilot analyses across **three open multi-species electrophysiology recordings** (plus six UTSW BioHPC computational studies), and outlines open questions across **Systems Neuroscience and NeuroAI** ([`OPEN_QUESTIONS.md`](./OPEN_QUESTIONS.md)).
+
+![Figure 1: The Algebraic-Bayesian Unification Architecture](./figures/fig1_unification_architecture.png)
+
+---
+
+## 15-Slide Conceptual & BioHPC Overview
+
+| Slide 1: Cover | Slide 2: Two Tracks, One Circuit |
+| :---: | :---: |
+| ![Slide 1](./figures/slides_preview/slide-01.png) | ![Slide 2](./figures/slides_preview/slide-02.png) |
+
+| Slide 3: Symmetry Splits Evidence & Posterior | Slide 4: A Self-Pacing Cortical Clock |
+| :---: | :---: |
+| ![Slide 3](./figures/slides_preview/slide-03.png) | ![Slide 4](./figures/slides_preview/slide-04.png) |
+
+| Slide 5: Geometry Is Statistical Precision | Slide 6: Bayesian Working Memory on Cayley Graphs |
+| :---: | :---: |
+| ![Slide 5](./figures/slides_preview/slide-05.png) | ![Slide 6](./figures/slides_preview/slide-06.png) |
+
+| Slide 7: Exploratory Analyses of Three Recordings | Slide 8: BioHPC Validation Suite Overview |
+| :---: | :---: |
+| ![Slide 7](./figures/slides_preview/slide-07.png) | ![Slide 8](./figures/slides_preview/slide-08.png) |
+
+| Slide 9: BioHPC Exp 1 — 4-Ring Lesion & Saddle Trap | Slide 10: BioHPC Exp 2 — MEC Torus Replay & WM Calibration |
+| :---: | :---: |
+| ![Slide 9](./figures/slides_preview/slide-09.png) | ![Slide 10](./figures/slides_preview/slide-10.png) |
+
+| Slide 11: BioHPC Exp 3 — Maze Crossover & Radial Evidence | Slide 12: BioHPC Exp 4 — Workspace Hub Unjamming |
+| :---: | :---: |
+| ![Slide 11](./figures/slides_preview/slide-11.png) | ![Slide 12](./figures/slides_preview/slide-12.png) |
+
+| Slide 13: BioHPC Exp 5 — 20–240 ms Lag Triad & V1 Limits | Slide 14: BioHPC Exp 6 — Optotagged V1 Subspace Resonance |
+| :---: | :---: |
+| ![Slide 13](./figures/slides_preview/slide-13.png) | ![Slide 14](./figures/slides_preview/slide-14.png) |
+
+| Slide 15: Emergent Primitive ("Lift, Resonate, Commit") | |
+| :---: | :---: |
+| ![Slide 15](./figures/slides_preview/slide-15.png) | |
+
+---
+
+## Summary of Core Theoretical & Empirical Results
+
+### 1. Extensions of the Canonical Circuit Models (Section 2)
+- **Asymptotic Contrast Calibration & WM Phase Boundary:** Across the plotted $1{,}000$-fold drive sweep, quadratic PV pooling ($p=2, q=2$) reduces $R_E/R_F$ $739$-fold ($R_E/U_E$ drops $695$-fold). **Linear PV pooling ($p=2, q=1$)** keeps $U_E/R_F$ within $0.38\%$, while adding a small quadratic ceiling $C>0$ with $J > B + 2\sqrt{C}$ supports persistent working-memory attractors alongside a multi-decade near-linear sensory window.
+- **2D E–SOM Lyapunov Covariance & Damping Rate:** With noise entering E alone, solving $MC + CM^\top = \mathrm{diag}(\sigma_E^2/\tau_E, 0)$ yields $C_{ES} = C_{SS} = \frac{b}{a+b}C_{EE}$ and critical-damping mixing fraction $\alpha_L^* = \frac{2\sqrt{ab}}{a+b}$.
+- **Theorem 0 (All-Timescale Harmonic Clock Law):** Radial multiplicative Poisson noise yields CIR gain fluctuations $U_E \sim \mathrm{Gamma}(\alpha,\beta)$ with finite mean inverse gain iff **$\alpha > 1$**. At stationarity with vanishing boundary flux, weighting samples by $1/U_E$ recovers the target distribution $\pi(z)$ for *any* gain-relaxation rate ($p_{\mathrm{wall}}(z)\,\mathbb{E}_{\mathrm{wall}}[1/U_E \mid z] \propto \pi(z)$).
+- **Dimension-Dependent Stationary Conformal Densities:** Under scalar conformal frame $G(x) = s(x)^2 I_d$, uncompensated Stratonovich dynamics give stationary density $\propto L(x)s(x)^1$ (1D Jeffreys), whereas Itô dynamics give $\propto L(x)s(x)^2$ (2D volume).
+- **Cayley Combinatorics & Biconnectivity Ceiling:** Closed-form serial swap means $\bar{d}(F)=n-H_n$, $\bar{d}(A)=n(n-1)/4$, and $\bar{d}(C)=n+H_n-4+2/n$; single-slot lesion reachability reaches $(n-1)!$ iff $H_G$ is **2-vertex-connected** ($5{,}040$ vs. $24$ orders on the plotted $n=8$ community tree, a $210\times$ ratio); stabilizer chains compress control from $n!$ to $\binom{n}{2}+|G|=O(n^2)$ units.
+
+### 2. Four Algebraic–Bayesian Bridge Theorems (Section 3)
+1. **Theorem 1 (Pullback = Fisher & Half-Time Place Factorization):** Under $r_i(x)=R_0 v_i(x)^2$ on $\mathbb{S}^{N-1}_+$, $I(x) = 4R_0\Delta t\,J_v(x)^\top J_v(x)$ (pointwise isotropy under $J_v^\top J_v = s(x)^2 I_m$), and symmetric even-step random walks admit a closed-form non-negative half-time embedding $h_y(x,\tau) = p(y\mid x,\tau/2)/\sqrt{p(x\mid x,\tau)}$ with short-time interior precision asymptote $I_\tau(x) = \frac{2R_0\Delta t}{\alpha\tau}g_x + O(1)$.
+2. **Theorem 2 (Peter–Weyl Subspace Splitting):** For any $G$-equivariant linear operator on a compact or finite group, Schur's lemma separates the trivial mode ($\hat{\tilde{p}}(\mathbf{1}) = \int_G p(r_F,g)\,dg = Z$ for calibrated unnormalized joint activity) from non-trivial feature modes $\lambda\neq\mathbf{1}$.
+3. **Theorem 3 (Bayesian Mental Programming on $\mathbb{T}^n \rtimes S_n$):** Local 2-slot logistic triggers define a reversible sampler on $C(S_n,G)$ and $\mathbb{T}^n\rtimes S_n$ whose neutral spectral gap equals the $n$-node motif gap ($\lambda_2(\mathcal{L}_{\mathrm{IP}})=\lambda_2(\mathcal{L}_{H_G})$), whose neutral marginals obey $\dot{M}=-\mathcal{L}_{H_G}M$, and whose fixed-scale 2-slot equilibrium logit slopes are $1$ vs. $1/2$ for unit-temperature Sinkhorn scaling.
+4. **Theorem 4 (Lie-Group Kinetic Langevin on $T^*G$):** Right-trivialized spatial dynamics evaluate the likelihood score via a single linear projection $\langle B_a v(g), r_F\rangle$, whereas left-trivialized egocentric dynamics on anisotropic $SO(3)$ and $SE(2)$ include non-abelian cross-axis velocity coupling.
+
+### 3. Exploratory Pilot & Completed UTSW BioHPC Validation Suite (Section 4)
+
+![BioHPC Experimental Architecture Overview](./figures/biohpc/fig_biohpc_0_setup_overview.png)
+
+- **Exp 1 (UTSW BioHPC Blackwell GPU, 7m 01s):** 4-ring nonlinear cortical WM lesion circuit ($4\times 128$ units + directional relays; $100/100$ isolated swaps). Surviving $K_3$ triangle (`DH` leaf lesion) hits **100.0%** ($6/6$) vs. Star hub collapse (**16.7%**), while surviving $P_3$ paths (`C4` $71.2\%$, `DH` hub $68.4\%$) uncover an **energetic saddle-barrier trap** on 3-swap endpoint exchanges ($47.9\% \to 33.3\%$ as $\kappa_c$ increases from $2$ to $6$).
+- **Exp 2A (UTSW BioHPC 32-CPU, 38s):** All 3 Gardner rats ($9$ module-days, $1{,}330$ grid cells) using prior-free periodic torus decoding + position/speed Poisson path replay + injected $1/u$ power control ($52\text{--}98\%$ recovery, $Q_1/Q_5=1.55\text{--}3.40\times$) + zero-speed `sleep_box` replay. Shared toroidal drift exceeds Poisson replay on **$8/9$ module-days** ($+3$ to $+104\text{ cm}^2$) and **rises with gain $u$ in both foraging and zero-speed sleep**; constant diffusion predicted held-out foraging data better than inverse-gain scaling on $8/9$ module-days (the mechanism remains open).
+- **Exp 2B (UTSW BioHPC 32-CPU, 17s):** All 5 Alleman macaque sessions individually improve continuous report-angle mixture likelihood (pooled $\Delta\mathrm{LL}=+43.6\text{ nats}, z=5.09$), while the 750-neuron synthetic observation pipeline shows late-delay $d_{\mathrm{sel}}$ cannot distinguish $T=1$ mechanisms ($41.7\%$ blind accuracy) whereas pre-selection cue evidence $d_{\mathrm{ev}}$ lifts blind accuracy to **79.2%** (nulling cue-selection error).
+- **Exp 3 (UTSW BioHPC 16-CPU, 7s):** 64 connected $24\times 24$ 2-cell-wall mazes confirm the **fixed- vs. geometric-horizon crossover** ($97\text{--}100\%$ full-state wins, persisting under 64-landmark compression), and trivial-irrep radial evidence $-\log Z(y)$ achieves **27.7% TPR @ 5% FPR** ($4.4\times$ higher than orientation entropy, $9.3\times$ over Euclidean distance) on distance-matched shortcut violations under unknown $C_4$ rotations.
+- **Exp 4 (Wave 2 — Blackwell GPU, 9 topologies $\times$ 64 seeds):** Confirms the **Working-Memory Jamming Inversion** (`+23.4 pp` on jammed $P_3$: moving all 3 items beats swapping 2 outer items) and identifies a **$12\times$ Workspace Hub cliff**: one uncued degree-$\ge 3$ hub buffer (`Star4`, 3 edges) lifts `321` recall from $28.1\%$ to **$75.0\%$** ($+0.8\text{ pp}$ inversion), whereas a 1D-chain buffer (`P4`, 3 edges) drops to **$6.2\%$**.
+- **Exp 5 (Wave 2 — 16-CPU, 47s):** Exact boxcar lag-curve math (agreeing with quadrature to $7.8\times 10^{-16}$) separates clock, precision, and sweeps at $33.6$ spikes/split/$20\text{ ms}$ but breaks down at Allen V1's $3.36$ spikes/split; real open-field Gardner MEC peaks at **$60\text{ ms}$** ($240/120=0.767$) vs. strict tracked-zero sleep at **$100\text{ ms}$** ($1.065$), illustrating the finite-spike identifiability limit for V1 model ID.
+- **Exp 6A/6B (Wave 2 — 100$\times$-contrast circuits + 5 optotagged Allen `VISp` NWB sessions):** Linear PV contrast fits cut optotagged PV+ RMSE by **$48\%$** vs. quadratic PV across both evaluable Pvalb sessions; naive scalar E/PV fails OOD in both circuits ($5.55\%$ TPR) and the 5-session V1 benchmark ($\mathrm{AUROC}=0.27\text{--}0.53$), whereas **manifold-subspace projection/coherence** dominates both ($73.4\text{--}75.1\%$ TPR in rings; **$\mathrm{AUROC}=0.926\text{--}0.986$** on V1 dot motion and movies).
+
+![Figure 6: Exploratory Pilot Across Three Open Recordings](./figures/fig6_real_neural_data_teaser.png)
+
+---
+
+## Repository Structure & Quick Reproduction
+
+```text
+├── Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf   # Compiled 21-page note (+ Waves 1 & 2 BioHPC)
+├── Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf           # Compiled 15-slide conceptual & BioHPC deck
+├── circuit-bench/                                                    # Interactive 1-16 ring browser lab + Task Lab 2.0 + WebMCP
+├── main.tex / main.bbl / references.bib / slides.tex                 # LaTeX manuscript & Beamer sources
+├── OPEN_QUESTIONS.md                                                 # Open neuroscience & NeuroAI follow-up questions
+├── LICENSE                                                           # MIT License
+├── docs/
+│   ├── index.html / living-paper.css / living-paper.js               # Pure-light Interactive Discussion Note (GitHub Pages ready)
+│   ├── bench/                                                        # Embedded Circuit Bench v3.1 3D Explorer & Task Lab 2.0
+│   ├── data/paper-bundle.js                                          # Pre-bundled verified BioHPC Exp 1-6B dataset (132 KB)
+│   └── assets/                                                       # Figures, 15 slide PNGs, & downloadable PDFs
+├── data/biohpc/                                                      # Complete BioHPC Exp 1-6B outputs
+├── scripts/biohpc/                                                   # BioHPC experiment, SLURM, & plotting scripts
+├── figures/                                                          # Vector PDFs + 300-DPI PNGs (Figs 1-6 + BioHPC 0-6)
+├── data/                                                             # All 18 CSV, JSON & NPZ datasets
+└── scripts/                                                          # Standalone NumPy + Matplotlib pipelines
+```
+
+### Reproduce Simulations, Verification & Figures (`numpy` + `matplotlib` only)
+
+```bash
+# 1. Run numerical checks of selected identities
+python3 scripts/verify_hardened_math.py
+
+# 2. Regenerate simulation and enumerated S_3..S_8 combinatorial datasets
+python3 scripts/generate_all_data.py
+
+# 3. Optional: Fetch the 3 public Figshare/OSF recordings (~310 MB) and re-run pilot analyses
+bash scripts/download_open_neural_data.sh
+python3 scripts/analyze_real_neural_data.py
+
+# 4. Re-render all manuscript and slide figures
+python3 scripts/generate_all_figures.py
+python3 scripts/generate_fig6_real_teaser.py
+python3 scripts/generate_clean_slide_visuals.py
+
+# 5. Compile the discussion note and 15-slide Beamer deck
+pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
+cp main.pdf Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf
+pdflatex slides.tex && pdflatex slides.tex
+cp slides.pdf Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf
+```

@@ -1,0 +1,301 @@
+{
+  "engine": 1,
+  "prediction": "Enabling the motor will reduce mean absolute target bearing relative to a stationary observer.",
+  "baseline": {
+    "world": "pursuit",
+    "count": 2,
+    "wiring": "chain",
+    "sensor": true,
+    "prior": false,
+    "split": 0.95,
+    "angle": 100,
+    "motor": 0,
+    "delay": 0.3,
+    "link": 1.1,
+    "recurrent": 0.95,
+    "noise": 0.5,
+    "drive": 0,
+    "freq": 0.55,
+    "lesion": 0,
+    "seed": 428
+  },
+  "change": {
+    "motor": 0.65
+  },
+  "seeds": [
+    428,
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435
+  ],
+  "rows": [
+    {
+      "seed": 428,
+      "baseline": {
+        "meanBearingError": 60.670494728619154,
+        "samples": 321,
+        "active": 314,
+        "meanMass": 1530.4695411664095,
+        "sdMass": 642.3308859655259,
+        "meanOrder": 0.6987173747334403,
+        "entropyNats": 4.440238837342684,
+        "phaseResultant": 0.6713857889399099,
+        "meanAbsoluteError": 72.59976287477608,
+        "phaseLock": 0.9507446976803218,
+        "msdHalfTau": 96.76909198531534
+      },
+      "treatment": {
+        "meanBearingError": 81.84304027792895,
+        "samples": 321,
+        "active": 314,
+        "meanMass": 1518.582442396857,
+        "sdMass": 637.5248002153074,
+        "meanOrder": 0.6832907273455772,
+        "entropyNats": 4.470912202026617,
+        "phaseResultant": 0.8997233776277129,
+        "meanAbsoluteError": 96.26285407548342,
+        "phaseLock": 0.9007954395143823,
+        "msdHalfTau": 96.23815544198642
+      },
+      "difference": {
+        "rms": 6.711462907852053,
+        "max": 32.18636512756348
+      }
+    },
+    {
+      "seed": 429,
+      "baseline": {
+        "meanBearingError": 60.670494728619154,
+        "samples": 321,
+        "active": 314,
+        "meanMass": 1513.7228097760267,
+        "sdMass": 654.4809840836921,
+        "meanOrder": 0.7086133899151287,
+        "entropyNats": 4.422161856300844,
+        "phaseResultant": 0.6621660118712758,
+        "meanAbsoluteError": 70.37803799106936,
+        "phaseLock": 0.9713550349507378,
+        "msdHalfTau": 44.202266844589836
+      },
+      "treatment": {
+        "meanBearingError": 72.09517005109625,
+        "samples": 321,
+        "active": 314,
+        "meanMass": 1500.6403118660844,
+        "sdMass": 649.1178116947309,
+        "meanOrder": 0.693815073524932,
+        "entropyNats": 4.4539811586398415,
+        "phaseResultant": 0.8907552920215667,
+        "meanAbsoluteError": 80.54197873640743,
+        "phaseLock": 0.9472786031069227,
+        "msdHalfTau": 37.742070054348595
+      },
+      "difference": {
+        "rms": 6.561564726253324,
+        "max": 33.48697471618652
+      }
+    },
+    {
+      "seed": 430,
+      "baseline": {
+        "meanBearingError": 60.670494728619154,
+        "samples": 321,
+        "active": 314,
+        "meanMass": 1532.2435958158944,
+        "sdMass": 639.5167141761343,
+        "meanOrder": 0.7117410275250486,
+        "entropyNats": 4.428788557405132,
+        "phaseResultant": 0.6606383541037207,
+        "meanAbsoluteError": 72.78349290313841,
+        "phaseLock": 0.9647560151430434,
+        "msdHalfTau": 41.25920170376315
+      },
+      "treatment": {
+        "meanBearingError": 82.03437660472487,
+        "samples": 321,
+        "active": 314,
+        "meanMass": 1518.0943097565644,
+        "sdMass": 633.702019816161,
+        "meanOrder": 0.6909427055196378,
+        "entropyNats": 4.469905394874123,
+        "phaseResultant": 0.8670363386161152,
+        "meanAbsoluteError": 93.69727581300083,
+        "phaseLock": 0.9120630049421665,
+        "msdHalfTau": 44.249439253017734
+      },
+      "difference": {
+        "rms": 6.202916082635107,
+        "max": 34.17045211791992
+      }
+    },
+    {
+      "seed": 431,
+      "baseline": {
+        "meanBearingError": 60.670494728619154,
+        "samples": 321,
+        "active": 314,
+        "meanMass": 1530.4738417663405,
+        "sdMass": 639.5630465635445,
+        "meanOrder": 0.6974601725700892,
+        "entropyNats": 4.441823269214287,
+        "phaseResultant": 0.6689488477195096,
+        "meanAbsoluteError": 75.61222945775725,
+        "phaseLock": 0.9550400618949506,
+        "msdHalfTau": 171.20216777153678
+      },
+      "treatment": {
+        "meanBearingError": 82.5115964214057,
+        "samples": 321,
+        "active": 314,
+        "meanMass": 1521.1365739372986,
+        "sdMass": 636.1151527362074,
+        "meanOrder": 0.6881531029215433,
+        "entropyNats": 4.460616170400977,
+        "phaseResultant": 0.8942324851169848,
+        "meanAbsoluteError": 98.82948783791667,
+        "phaseLock": 0.9011811860808534,
+        "msdHalfTau": 166.38506412787143
+      },
+      "difference": {
+        "rms": 6.4982607667234245,
+        "max": 37.823570251464844
+      }
+    },
+    {
+      "seed": 432,
+      "baseline": {
+        "meanBearingError": 60.670494728619154,
+        "samples": 321,
+        "active": 314,
+        "meanMass": 1521.820766613952,
+        "sdMass": 645.7738607226061,
+        "meanOrder": 0.7087226581343117,
+        "entropyNats": 4.4329426475582085,
+        "phaseResultant": 0.6076735060440949,
+        "meanAbsoluteError": 68.90226824348115,
+        "phaseLock": 0.9508406843102523,
+        "msdHalfTau": 60.28093938417877
+      },
+      "treatment": {
+        "meanBearingError": 82.01516931438734,
+        "samples": 321,
+        "active": 314,
+        "meanMass": 1498.4691393054259,
+        "sdMass": 635.1433760871374,
+        "meanOrder": 0.6551462484040749,
+        "entropyNats": 4.525851605756355,
+        "phaseResultant": 0.902876272336858,
+        "meanAbsoluteError": 98.89549149421396,
+        "phaseLock": 0.8406854745866349,
+        "msdHalfTau": 76.49975712608313
+      },
+      "difference": {
+        "rms": 8.01655660052025,
+        "max": 41.58518600463867
+      }
+    },
+    {
+      "seed": 433,
+      "baseline": {
+        "meanBearingError": 60.670494728619154,
+        "samples": 321,
+        "active": 314,
+        "meanMass": 1526.4958633082997,
+        "sdMass": 637.3758335435044,
+        "meanOrder": 0.6926877729039413,
+        "entropyNats": 4.456033757642517,
+        "phaseResultant": 0.7207856183951505,
+        "meanAbsoluteError": 76.78925741570772,
+        "phaseLock": 0.9405221556504461,
+        "msdHalfTau": 91.42605968655792
+      },
+      "treatment": {
+        "meanBearingError": 89.94499936491749,
+        "samples": 321,
+        "active": 314,
+        "meanMass": 1518.2019506222223,
+        "sdMass": 634.2223852199094,
+        "meanOrder": 0.6894742146597137,
+        "entropyNats": 4.464002806130185,
+        "phaseResultant": 0.9580383768209442,
+        "meanAbsoluteError": 111.28678335579947,
+        "phaseLock": 0.8449803739649258,
+        "msdHalfTau": 71.193049585815
+      },
+      "difference": {
+        "rms": 7.105259634533933,
+        "max": 39.326666831970215
+      }
+    },
+    {
+      "seed": 434,
+      "baseline": {
+        "meanBearingError": 60.670494728619154,
+        "samples": 321,
+        "active": 314,
+        "meanMass": 1531.1599273678369,
+        "sdMass": 643.5011843899902,
+        "meanOrder": 0.7102654810351349,
+        "entropyNats": 4.41106047864006,
+        "phaseResultant": 0.6626678050417405,
+        "meanAbsoluteError": 70.38024568129728,
+        "phaseLock": 0.9593405956813134,
+        "msdHalfTau": 77.05863822386983
+      },
+      "treatment": {
+        "meanBearingError": 72.01534896621419,
+        "samples": 321,
+        "active": 314,
+        "meanMass": 1520.0548443115426,
+        "sdMass": 638.5757192558686,
+        "meanOrder": 0.6956972577257217,
+        "entropyNats": 4.442772179566904,
+        "phaseResultant": 0.8450747548135463,
+        "meanAbsoluteError": 80.30527112002076,
+        "phaseLock": 0.9328034499127166,
+        "msdHalfTau": 84.8243070341141
+      },
+      "difference": {
+        "rms": 5.982456416248753,
+        "max": 32.70389175415039
+      }
+    },
+    {
+      "seed": 435,
+      "baseline": {
+        "meanBearingError": 60.670494728619154,
+        "samples": 321,
+        "active": 314,
+        "meanMass": 1529.4915977732044,
+        "sdMass": 635.9939993643884,
+        "meanOrder": 0.6986870295070237,
+        "entropyNats": 4.443065763125618,
+        "phaseResultant": 0.5954554447955455,
+        "meanAbsoluteError": 75.74896508305119,
+        "phaseLock": 0.9330996143863259,
+        "msdHalfTau": 73.12598874826661
+      },
+      "treatment": {
+        "meanBearingError": 88.05320801823163,
+        "samples": 321,
+        "active": 314,
+        "meanMass": 1510.8648212951846,
+        "sdMass": 628.1763547854449,
+        "meanOrder": 0.6469705361868741,
+        "entropyNats": 4.508378645824358,
+        "phaseResultant": 0.9048210529734206,
+        "meanAbsoluteError": 106.73883158700166,
+        "phaseLock": 0.7248099049137039,
+        "msdHalfTau": 231.2642768976557
+      },
+      "difference": {
+        "rms": 7.720633324654093,
+        "max": 41.39164733886719
+      }
+    }
+  ]
+}

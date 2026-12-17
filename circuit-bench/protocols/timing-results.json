@@ -1,0 +1,1780 @@
+{
+  "sha256": {
+    "./dist/engine.js": "8abf826065d0745c15e4f4c0e6b6ce49f984474859b18d79a10b49991cf5ad21",
+    "./dist/metrics.js": "f499d39ff8b6c24c2ba21ac262bbf8e19ef622fe1bf347d16f7506f29228b3f9",
+    "./dist/responses.js": "2e54c459f883457ef74f151c65b99adcc65014c013d68aa1854d25ff81d89975",
+    "./timing.cjs": "4d30c6987d549e511893a7f7ba050f838f094da8c8747e39d3ce5b6209d122b2"
+  },
+  "fixed": {
+    "world": "step",
+    "count": 6,
+    "wiring": "fork",
+    "sensor": true,
+    "prior": true,
+    "split": 0.9,
+    "motor": 0.45,
+    "delay": 0.3,
+    "link": 0.85,
+    "recurrent": 1.28,
+    "noise": 0.5,
+    "drive": 0,
+    "freq": 0.55,
+    "lesion": 0,
+    "connections": [],
+    "events": []
+  },
+  "strict": true,
+  "seeds": [
+    862475,
+    862476,
+    862477,
+    862478,
+    862479,
+    862480,
+    862481,
+    862482,
+    862483,
+    862484,
+    862485,
+    862486,
+    862487,
+    862488,
+    862489,
+    862490
+  ],
+  "angles": [
+    76,
+    -76
+  ],
+  "schedule": {
+    "before": [
+      3,
+      [
+        1
+      ]
+    ],
+    "at": [
+      5,
+      [
+        1
+      ]
+    ],
+    "after": [
+      7,
+      [
+        1
+      ]
+    ],
+    "sham": [
+      5,
+      [
+        1
+      ]
+    ],
+    "all": [
+      5,
+      [
+        1,
+        2,
+        3,
+        4
+      ]
+    ]
+  },
+  "duration": 2,
+  "windowTau": 8,
+  "threshold": 1,
+  "hold": 0.5,
+  "simulations": 192,
+  "clean": {
+    "loss": 76.75765142,
+    "coverage": 0.95940421
+  },
+  "conditions": {
+    "before": {
+      "rms": {
+        "mean": 0.2741183,
+        "lo": 0.26706782,
+        "hi": 0.28137612
+      },
+      "fullRms": 0.19740755,
+      "rmsByAngle": [
+        0.27494049,
+        0.2732961
+      ],
+      "deltaLoss": {
+        "mean": -0.0962786,
+        "lo": -0.1582727,
+        "hi": -0.02997137
+      },
+      "deltaByAngle": [
+        -0.10886393,
+        -0.08369328
+      ],
+      "coverage": 0.95940421,
+      "crossings": 0,
+      "noCrossing": 32,
+      "unresolved": 0,
+      "medianLatency": null,
+      "medianRecovery": null
+    },
+    "at": {
+      "rms": {
+        "mean": 0.2605421,
+        "lo": 0.2470856,
+        "hi": 0.2743818
+      },
+      "fullRms": 0.20866512,
+      "rmsByAngle": [
+        0.24966141,
+        0.27142278
+      ],
+      "deltaLoss": {
+        "mean": -0.42222667,
+        "lo": -0.4713124,
+        "hi": -0.36118866
+      },
+      "deltaByAngle": [
+        -0.38693142,
+        -0.45752192
+      ],
+      "coverage": 0.95940421,
+      "crossings": 0,
+      "noCrossing": 32,
+      "unresolved": 0,
+      "medianLatency": null,
+      "medianRecovery": null
+    },
+    "after": {
+      "rms": {
+        "mean": 0.34009567,
+        "lo": 0.32978936,
+        "hi": 0.35107541
+      },
+      "fullRms": 0.25905764,
+      "rmsByAngle": [
+        0.34006918,
+        0.34012216
+      ],
+      "deltaLoss": {
+        "mean": -0.41991705,
+        "lo": -0.45672403,
+        "hi": -0.38395169
+      },
+      "deltaByAngle": [
+        -0.40637717,
+        -0.43345694
+      ],
+      "coverage": 0.95940421,
+      "crossings": 0,
+      "noCrossing": 32,
+      "unresolved": 0,
+      "medianLatency": null,
+      "medianRecovery": null
+    },
+    "sham": {
+      "rms": {
+        "mean": 0,
+        "lo": 0,
+        "hi": 0
+      },
+      "fullRms": 0,
+      "rmsByAngle": [
+        0,
+        0
+      ],
+      "deltaLoss": {
+        "mean": 0,
+        "lo": 0,
+        "hi": 0
+      },
+      "deltaByAngle": [
+        0,
+        0
+      ],
+      "coverage": 0.95940421,
+      "crossings": 0,
+      "noCrossing": 32,
+      "unresolved": 0,
+      "medianLatency": null,
+      "medianRecovery": null
+    },
+    "all": {
+      "rms": {
+        "mean": 1.24331699,
+        "lo": 1.20255594,
+        "hi": 1.29023587
+      },
+      "fullRms": 0.96893821,
+      "rmsByAngle": [
+        1.21970862,
+        1.26692537
+      ],
+      "deltaLoss": {
+        "mean": -1.82357058,
+        "lo": -2.02527859,
+        "hi": -1.61308758
+      },
+      "deltaByAngle": [
+        -1.71431819,
+        -1.93282298
+      ],
+      "coverage": 0.95940421,
+      "crossings": 32,
+      "noCrossing": 0,
+      "unresolved": 29,
+      "medianLatency": 1.2,
+      "medianRecovery": 1.2
+    }
+  },
+  "atMinusFlanks": {
+    "rms": {
+      "mean": -0.04656489,
+      "lo": -0.06121915,
+      "hi": -0.03216797
+    },
+    "loss": {
+      "mean": -0.16412884,
+      "lo": -0.19602037,
+      "hi": -0.12982326
+    }
+  },
+  "rows": [
+    {
+      "seed": 862475,
+      "angle": 76,
+      "clean": {
+        "loss": 75.7193462,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.28492248,
+        "fullRms": 0.21145879,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.43453107,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.22351121,
+        "fullRms": 0.17988984,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.37555219,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.35772119,
+        "fullRms": 0.27338383,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.22770458,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.7193462,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.04475493,
+        "fullRms": 0.82095652,
+        "latency": 1.4,
+        "recovery": null,
+        "loss": 74.41030979,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862475,
+      "angle": -76,
+      "clean": {
+        "loss": 71.54840081,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.27955805,
+        "fullRms": 0.19982742,
+        "latency": null,
+        "recovery": null,
+        "loss": 71.44343849,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.26480215,
+        "fullRms": 0.21157405,
+        "latency": null,
+        "recovery": null,
+        "loss": 71.07214745,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.26286524,
+        "fullRms": 0.20126239,
+        "latency": null,
+        "recovery": null,
+        "loss": 71.28794863,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 71.54840081,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.25577913,
+        "fullRms": 0.98546086,
+        "latency": 1.15,
+        "recovery": null,
+        "loss": 69.57438953,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862476,
+      "angle": 76,
+      "clean": {
+        "loss": 75.1137662,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.29616411,
+        "fullRms": 0.21028347,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.32229996,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.20754537,
+        "fullRms": 0.15404304,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.14279727,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.23198459,
+        "fullRms": 0.17457263,
+        "latency": null,
+        "recovery": null,
+        "loss": 74.96832121,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.1137662,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 0.99884072,
+        "fullRms": 0.73787843,
+        "latency": 1.1,
+        "recovery": 1.7,
+        "loss": 75.11707692,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862476,
+      "angle": -76,
+      "clean": {
+        "loss": 74.43511603,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.28054845,
+        "fullRms": 0.20148723,
+        "latency": null,
+        "recovery": null,
+        "loss": 74.49575948,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.23366851,
+        "fullRms": 0.18566524,
+        "latency": null,
+        "recovery": null,
+        "loss": 74.28991416,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.41389282,
+        "fullRms": 0.3151732,
+        "latency": null,
+        "recovery": null,
+        "loss": 73.97541504,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 74.43511603,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.26071171,
+        "fullRms": 0.99428656,
+        "latency": 1.1,
+        "recovery": null,
+        "loss": 73.20348293,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862477,
+      "angle": 76,
+      "clean": {
+        "loss": 73.69381343,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.28806493,
+        "fullRms": 0.21203872,
+        "latency": null,
+        "recovery": null,
+        "loss": 73.40550771,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.32690884,
+        "fullRms": 0.25820925,
+        "latency": null,
+        "recovery": null,
+        "loss": 73.10324253,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.39088696,
+        "fullRms": 0.29602579,
+        "latency": null,
+        "recovery": null,
+        "loss": 73.1777662,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 73.69381343,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.39712556,
+        "fullRms": 1.07956988,
+        "latency": 1.2,
+        "recovery": null,
+        "loss": 71.35921043,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862477,
+      "angle": -76,
+      "clean": {
+        "loss": 75.43314501,
+        "coverage": 0.95638629
+      },
+      "before": {
+        "rms": 0.23109855,
+        "fullRms": 0.16383492,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.46545155,
+        "coverage": 0.95638629
+      },
+      "at": {
+        "rms": 0.21000053,
+        "fullRms": 0.16784943,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.12738386,
+        "coverage": 0.95638629
+      },
+      "after": {
+        "rms": 0.25697458,
+        "fullRms": 0.19588831,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.19502855,
+        "coverage": 0.95638629
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.43314501,
+        "coverage": 0.95638629
+      },
+      "all": {
+        "rms": 1.15753952,
+        "fullRms": 0.89441131,
+        "latency": 1.25,
+        "recovery": null,
+        "loss": 73.59643836,
+        "coverage": 0.95638629
+      }
+    },
+    {
+      "seed": 862478,
+      "angle": 76,
+      "clean": {
+        "loss": 79.75274466,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.23497994,
+        "fullRms": 0.16754209,
+        "latency": null,
+        "recovery": null,
+        "loss": 79.66039463,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.23445802,
+        "fullRms": 0.18392534,
+        "latency": null,
+        "recovery": null,
+        "loss": 79.36424397,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.29958539,
+        "fullRms": 0.22696891,
+        "latency": null,
+        "recovery": null,
+        "loss": 79.38035894,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 79.75274466,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 0.99381927,
+        "fullRms": 0.75614378,
+        "latency": 1.15,
+        "recovery": 1.2,
+        "loss": 78.57385536,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862478,
+      "angle": -76,
+      "clean": {
+        "loss": 72.67747073,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.2817326,
+        "fullRms": 0.2079193,
+        "latency": null,
+        "recovery": null,
+        "loss": 72.38484282,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.31476606,
+        "fullRms": 0.25596252,
+        "latency": null,
+        "recovery": null,
+        "loss": 72.09678878,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.39124504,
+        "fullRms": 0.29624436,
+        "latency": null,
+        "recovery": null,
+        "loss": 72.20995158,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 72.67747073,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.3252734,
+        "fullRms": 1.05341639,
+        "latency": 1.3,
+        "recovery": null,
+        "loss": 70.74611619,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862479,
+      "angle": 76,
+      "clean": {
+        "loss": 76.28891425,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.24708597,
+        "fullRms": 0.1767427,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.18182097,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.2592546,
+        "fullRms": 0.2075058,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.83083122,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.33255195,
+        "fullRms": 0.25116376,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.8936609,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.28891425,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.47278465,
+        "fullRms": 1.13595916,
+        "latency": 1.2,
+        "recovery": null,
+        "loss": 73.78070046,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862479,
+      "angle": -76,
+      "clean": {
+        "loss": 79.9492663,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.25281353,
+        "fullRms": 0.18037156,
+        "latency": null,
+        "recovery": null,
+        "loss": 79.82649896,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.21579923,
+        "fullRms": 0.16714842,
+        "latency": null,
+        "recovery": null,
+        "loss": 79.5779412,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.28807774,
+        "fullRms": 0.21920673,
+        "latency": null,
+        "recovery": null,
+        "loss": 79.59591789,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 79.9492663,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.15945601,
+        "fullRms": 0.8770981,
+        "latency": 1.15,
+        "recovery": null,
+        "loss": 78.04877199,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862480,
+      "angle": 76,
+      "clean": {
+        "loss": 80.90404556,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.28467901,
+        "fullRms": 0.20195894,
+        "latency": null,
+        "recovery": null,
+        "loss": 81.04509704,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.22390989,
+        "fullRms": 0.17876084,
+        "latency": null,
+        "recovery": null,
+        "loss": 80.65154144,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.3442158,
+        "fullRms": 0.26344983,
+        "latency": null,
+        "recovery": null,
+        "loss": 80.46660471,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 80.90404556,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.08314349,
+        "fullRms": 0.83695262,
+        "latency": 1.2,
+        "recovery": null,
+        "loss": 79.92902557,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862480,
+      "angle": -76,
+      "clean": {
+        "loss": 75.89591858,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.28879318,
+        "fullRms": 0.20474797,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.92175529,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.27516632,
+        "fullRms": 0.22499426,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.44467561,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.37495821,
+        "fullRms": 0.28471174,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.39893142,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.89591858,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.40119815,
+        "fullRms": 1.09747788,
+        "latency": 1.25,
+        "recovery": null,
+        "loss": 73.53765662,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862481,
+      "angle": 76,
+      "clean": {
+        "loss": 79.94513094,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.29794539,
+        "fullRms": 0.21712958,
+        "latency": null,
+        "recovery": null,
+        "loss": 79.65248065,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.21987004,
+        "fullRms": 0.17258192,
+        "latency": null,
+        "recovery": null,
+        "loss": 79.5905675,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.26782844,
+        "fullRms": 0.20162379,
+        "latency": null,
+        "recovery": null,
+        "loss": 79.73759832,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 79.94513094,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.12761057,
+        "fullRms": 0.87064471,
+        "latency": 1.25,
+        "recovery": null,
+        "loss": 78.31971347,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862481,
+      "angle": -76,
+      "clean": {
+        "loss": 75.09960073,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.23432046,
+        "fullRms": 0.16969015,
+        "latency": null,
+        "recovery": null,
+        "loss": 74.98294799,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.28842473,
+        "fullRms": 0.2310352,
+        "latency": null,
+        "recovery": null,
+        "loss": 74.59899733,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.35766751,
+        "fullRms": 0.27067937,
+        "latency": null,
+        "recovery": null,
+        "loss": 74.67969189,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.09960073,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.44284267,
+        "fullRms": 1.12987886,
+        "latency": 1.35,
+        "recovery": null,
+        "loss": 72.75559257,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862482,
+      "angle": 76,
+      "clean": {
+        "loss": 74.99274031,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.25095737,
+        "fullRms": 0.18133051,
+        "latency": null,
+        "recovery": null,
+        "loss": 74.84997345,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.27813558,
+        "fullRms": 0.22038861,
+        "latency": null,
+        "recovery": null,
+        "loss": 74.53504066,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.35734919,
+        "fullRms": 0.2726066,
+        "latency": null,
+        "recovery": null,
+        "loss": 74.4961103,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 74.99274031,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.3054894,
+        "fullRms": 1.01347219,
+        "latency": 1.25,
+        "recovery": null,
+        "loss": 72.95556776,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862482,
+      "angle": -76,
+      "clean": {
+        "loss": 77.30715103,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.26155146,
+        "fullRms": 0.18528204,
+        "latency": null,
+        "recovery": null,
+        "loss": 77.29971795,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.31375513,
+        "fullRms": 0.24735509,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.73092984,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.37368235,
+        "fullRms": 0.28115578,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.69088623,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 77.30715103,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.25415698,
+        "fullRms": 0.95984831,
+        "latency": 1.35,
+        "recovery": null,
+        "loss": 75.18422779,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862483,
+      "angle": 76,
+      "clean": {
+        "loss": 75.52827951,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.26620692,
+        "fullRms": 0.19416989,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.29513807,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.30103136,
+        "fullRms": 0.24075636,
+        "latency": null,
+        "recovery": null,
+        "loss": 74.95390508,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.403307,
+        "fullRms": 0.30745663,
+        "latency": null,
+        "recovery": null,
+        "loss": 74.93717238,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.52827951,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.33112104,
+        "fullRms": 1.04318973,
+        "latency": 1.45,
+        "recovery": null,
+        "loss": 73.2306993,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862483,
+      "angle": -76,
+      "clean": {
+        "loss": 76.14489112,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.25453735,
+        "fullRms": 0.18546546,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.98225981,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.28067462,
+        "fullRms": 0.22790515,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.62896425,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.36668434,
+        "fullRms": 0.27921638,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.59695028,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.14489112,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.11504621,
+        "fullRms": 0.88749184,
+        "latency": 1.35,
+        "recovery": null,
+        "loss": 74.4021095,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862484,
+      "angle": 76,
+      "clean": {
+        "loss": 79.07456946,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.28851237,
+        "fullRms": 0.20482467,
+        "latency": null,
+        "recovery": null,
+        "loss": 79.06769643,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.21207326,
+        "fullRms": 0.17103635,
+        "latency": null,
+        "recovery": null,
+        "loss": 78.75154819,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.36598016,
+        "fullRms": 0.28222222,
+        "latency": null,
+        "recovery": null,
+        "loss": 78.57513241,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 79.07456946,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.11266756,
+        "fullRms": 0.86118416,
+        "latency": 1.15,
+        "recovery": null,
+        "loss": 77.38490506,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862484,
+      "angle": -76,
+      "clean": {
+        "loss": 78.40862367,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.28656531,
+        "fullRms": 0.20306512,
+        "latency": null,
+        "recovery": null,
+        "loss": 78.53682431,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.25476595,
+        "fullRms": 0.20638371,
+        "latency": null,
+        "recovery": null,
+        "loss": 77.97566709,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.26827896,
+        "fullRms": 0.20620524,
+        "latency": null,
+        "recovery": null,
+        "loss": 78.08093792,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 78.40862367,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.24191929,
+        "fullRms": 0.98264052,
+        "latency": 1.4,
+        "recovery": null,
+        "loss": 76.40396769,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862485,
+      "angle": 76,
+      "clean": {
+        "loss": 77.05535787,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.30102086,
+        "fullRms": 0.21341782,
+        "latency": null,
+        "recovery": null,
+        "loss": 77.12534711,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.22951003,
+        "fullRms": 0.18527332,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.72359459,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.31670863,
+        "fullRms": 0.24156043,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.78483462,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 77.05535787,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.13979569,
+        "fullRms": 0.89644977,
+        "latency": 1.1,
+        "recovery": null,
+        "loss": 75.61371774,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862485,
+      "angle": -76,
+      "clean": {
+        "loss": 76.192333,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.26299505,
+        "fullRms": 0.1900714,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.13332701,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.36330159,
+        "fullRms": 0.29243355,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.59520636,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.34718066,
+        "fullRms": 0.26426216,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.79628756,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.192333,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.43851019,
+        "fullRms": 1.13743715,
+        "latency": 1.1,
+        "recovery": null,
+        "loss": 74.34094881,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862486,
+      "angle": 76,
+      "clean": {
+        "loss": 76.87100237,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.26118719,
+        "fullRms": 0.18523954,
+        "latency": null,
+        "recovery": null,
+        "loss": 77.03422983,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.23698918,
+        "fullRms": 0.19400328,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.54389035,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.29536914,
+        "fullRms": 0.22527517,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.63728617,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.87100237,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.26484084,
+        "fullRms": 0.99494086,
+        "latency": 1.25,
+        "recovery": null,
+        "loss": 75.09176446,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862486,
+      "angle": -76,
+      "clean": {
+        "loss": 76.45607619,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.29902396,
+        "fullRms": 0.21190239,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.54854148,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.19936107,
+        "fullRms": 0.16111302,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.16728851,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.40661157,
+        "fullRms": 0.30932261,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.86560908,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.45607619,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.04007034,
+        "fullRms": 0.80833113,
+        "latency": 1.15,
+        "recovery": null,
+        "loss": 75.07109583,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862487,
+      "angle": 76,
+      "clean": {
+        "loss": 72.72446009,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.27870134,
+        "fullRms": 0.20592473,
+        "latency": null,
+        "recovery": null,
+        "loss": 72.48579625,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.36917091,
+        "fullRms": 0.30142947,
+        "latency": null,
+        "recovery": null,
+        "loss": 72.04155478,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.39958485,
+        "fullRms": 0.30490492,
+        "latency": null,
+        "recovery": null,
+        "loss": 72.27956979,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 72.72446009,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.64171962,
+        "fullRms": 1.3137778,
+        "latency": 1.15,
+        "recovery": null,
+        "loss": 70.00890093,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862487,
+      "angle": -76,
+      "clean": {
+        "loss": 76.27329659,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.2577686,
+        "fullRms": 0.1875582,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.10200667,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.25558772,
+        "fullRms": 0.20117983,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.82577773,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.29925135,
+        "fullRms": 0.22799179,
+        "latency": null,
+        "recovery": null,
+        "loss": 75.88065516,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.27329659,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 0.90788381,
+        "fullRms": 0.6919606,
+        "latency": 1.25,
+        "recovery": 1.2,
+        "loss": 75.39045413,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862488,
+      "angle": 76,
+      "clean": {
+        "loss": 77.50265309,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.2737277,
+        "fullRms": 0.1989812,
+        "latency": null,
+        "recovery": null,
+        "loss": 77.2891568,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.24834327,
+        "fullRms": 0.20139807,
+        "latency": null,
+        "recovery": null,
+        "loss": 77.0416411,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.33373454,
+        "fullRms": 0.25590879,
+        "latency": null,
+        "recovery": null,
+        "loss": 77.11495585,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 77.50265309,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.46421629,
+        "fullRms": 1.13407909,
+        "latency": 1.3,
+        "recovery": null,
+        "loss": 74.83666147,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862488,
+      "angle": -76,
+      "clean": {
+        "loss": 76.70867769,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.33530063,
+        "fullRms": 0.24317765,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.4296975,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.24976577,
+        "fullRms": 0.20604965,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.23656464,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.37422508,
+        "fullRms": 0.28831085,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.22219146,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 76.70867769,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.52338241,
+        "fullRms": 1.19549195,
+        "latency": 1.05,
+        "recovery": null,
+        "loss": 73.89892497,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862489,
+      "angle": 76,
+      "clean": {
+        "loss": 85.40639746,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.28529371,
+        "fullRms": 0.20597861,
+        "latency": null,
+        "recovery": null,
+        "loss": 85.22356751,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.18701338,
+        "fullRms": 0.1514196,
+        "latency": null,
+        "recovery": null,
+        "loss": 85.15390202,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.31864078,
+        "fullRms": 0.24271087,
+        "latency": null,
+        "recovery": null,
+        "loss": 85.01821665,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 85.40639746,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.05658914,
+        "fullRms": 0.82995864,
+        "latency": 1.2,
+        "recovery": null,
+        "loss": 84.07245329,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862489,
+      "angle": -76,
+      "clean": {
+        "loss": 74.68574823,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.29140759,
+        "fullRms": 0.20841594,
+        "latency": null,
+        "recovery": null,
+        "loss": 74.58014229,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.31452649,
+        "fullRms": 0.25362524,
+        "latency": null,
+        "recovery": null,
+        "loss": 74.10754025,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.4053255,
+        "fullRms": 0.30940155,
+        "latency": null,
+        "recovery": null,
+        "loss": 74.11707692,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 74.68574823,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.53616001,
+        "fullRms": 1.1972426,
+        "latency": 1.05,
+        "recovery": null,
+        "loss": 72.07877399,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862490,
+      "angle": 76,
+      "clean": {
+        "loss": 80.6738718,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.25959861,
+        "fullRms": 0.18701339,
+        "latency": null,
+        "recovery": null,
+        "loss": 80.43223283,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.23685767,
+        "fullRms": 0.19181599,
+        "latency": null,
+        "recovery": null,
+        "loss": 80.25233752,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.42565836,
+        "fullRms": 0.32536116,
+        "latency": null,
+        "recovery": null,
+        "loss": 80.0497654,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 80.6738718,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.08081911,
+        "fullRms": 0.85001136,
+        "latency": 1.15,
+        "recovery": null,
+        "loss": 79.1334402,
+        "coverage": 0.95950156
+      }
+    },
+    {
+      "seed": 862490,
+      "angle": -76,
+      "clean": {
+        "loss": 77.78203641,
+        "coverage": 0.95950156
+      },
+      "before": {
+        "rms": 0.27472287,
+        "fullRms": 0.20019032,
+        "latency": null,
+        "recovery": null,
+        "loss": 77.52544805,
+        "coverage": 0.95950156
+      },
+      "at": {
+        "rms": 0.30839864,
+        "fullRms": 0.24457238,
+        "latency": null,
+        "recovery": null,
+        "loss": 77.2016144,
+        "coverage": 0.95950156
+      },
+      "after": {
+        "rms": 0.25503363,
+        "fullRms": 0.19561665,
+        "latency": null,
+        "recovery": null,
+        "loss": 77.46896156,
+        "coverage": 0.95950156
+      },
+      "sham": {
+        "rms": 0,
+        "fullRms": 0,
+        "latency": null,
+        "recovery": null,
+        "loss": 77.78203641,
+        "coverage": 0.95950156
+      },
+      "all": {
+        "rms": 1.21087607,
+        "fullRms": 0.93838006,
+        "latency": 1.15,
+        "recovery": null,
+        "loss": 75.8396335,
+        "coverage": 0.95950156
+      }
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+\documentclass[aspectratio=169,9pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\hypersetup{pdftitle={Equivariant Probabilistic Neural Circuits (15-Slide Deck)},pdfauthor={Andrew R. Jamieson}}
+
+\definecolor{Navy}{HTML}{1B365D}
+\definecolor{AccentBlue}{HTML}{0072B2}
+\definecolor{Teal}{HTML}{008B6B}
+\definecolor{WarmOrange}{HTML}{D95F02}
+\definecolor{Ink}{HTML}{1E293B}
+\definecolor{Muted}{HTML}{64748B}
+\definecolor{SoftBg}{HTML}{F8FAFC}
+\definecolor{SoftTeal}{HTML}{F0FDF4}
+\definecolor{SoftBlue}{HTML}{EFF6FF}
+\definecolor{SoftOrange}{HTML}{FFF7ED}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{frametitle}{fg=Navy,bg=white}
+\setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+
+% Editorial frame header
+\setbeamertemplate{frametitle}{%
+  \vspace{0.22cm}%
+  {\Large\bfseries\color{Navy}\insertframetitle}\\[1.5pt]%
+  {\small\color{Muted}\insertframesubtitle}\\[4pt]%
+  {\color{Navy!20}\hrule height 0.75pt}%
+  \vspace{0.08cm}%
+}
+
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{%
+    \hspace{0.85cm}{\scriptsize\color{Muted}Andrew R.\ Jamieson \enspace\textbar\enspace Research Discussion Note (Jamieson Lab, UT Southwestern)}\hfill%
+    {\scriptsize\bfseries\color{Navy}\insertframenumber{} / \inserttotalframenumber}\hspace{0.85cm}%
+  }%
+  \vspace{0.25cm}%
+}
+
+\newtcolorbox{callout}[2][Navy]{
+  colback=SoftBg,
+  colframe=#1,
+  boxrule=0pt,
+  leftrule=3pt,
+  arc=1.5pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=5pt,after skip=5pt,
+  before upper=\raggedright,
+  title={}
+}
+
+\newtcolorbox{pillcard}[2][Navy]{
+  colback=SoftBg,
+  colframe=#1!35,
+  boxrule=0.6pt,
+  leftrule=3pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=4pt,after skip=4pt,
+  before upper=\raggedright,
+  fonttitle=\bfseries\small,
+  coltitle=#1,
+  colbacktitle=SoftBg,
+  attach title to upper={\\[2pt]},
+  title={#2}
+}
+
+\begin{document}
+
+% ==============================================================================
+% SLIDE 1: CLEAN MINIMALIST COVER
+% ==============================================================================
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[Navy] (current page.north west) rectangle ([yshift=-0.28cm]current page.north east);
+    \fill[Teal] (current page.south west) rectangle ([yshift=0.18cm]current page.south east);
+  \end{tikzpicture}
+  \vspace*{0.75cm}
+  {\footnotesize\bfseries\color{Teal} WORKING DISCUSSION DECK \enspace|\enspace DECEMBER 2026}\\[0.45cm]
+  {\fontsize{24}{29}\selectfont\bfseries\color{Navy} Equivariant Probabilistic Neural Circuits}\\[0.38cm]
+  {\large\color{Ink!85} Bridging Algebraic Group Representations and Stochastic Bayesian Dynamics\\in Cortical and Hippocampal Networks}\\[0.95cm]
+  {\color{Navy!25}\rule{0.42\textwidth}{1pt}}\\[0.45cm]
+  {\normalsize\bfseries\color{Navy} Andrew R.\ Jamieson}\\[0.15cm]
+  {\small\color{Ink!85} Independent synthesis \& BioHPC benchmark building on published work by Wen-Hao Zhang and colleagues}\\[0.12cm]
+  {\small\color{Muted} Jamieson Lab, Lyda Hill Department of Bioinformatics, UT Southwestern Medical Center}
+\end{frame}
+}
+
+% ==============================================================================
+% SLIDE 2: THE BIG IDEA — CONNECTING TWO COMPLEMENTARY TRACKS
+% ==============================================================================
+\begin{frame}{The Spark: Connecting Two Complementary Circuit Tracks}{Connections across recent algebraic and Bayesian papers by Zhang and collaborators}
+  \vspace{0.15cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \begin{pillcard}[AccentBlue]{Track B: Algebraic Symmetry \& Geometry}
+        \small
+        How neural manifolds encode structure:
+        \begin{itemize}\setlength{\itemsep}{5pt}
+          \item \textbf{Head direction \& grid tori:} distance-preserving group embeddings
+          \item \textbf{Place cells:} multi-scale random-walk heat kernels around obstacles
+          \item \textbf{Working memory \& song:} permutation Cayley graphs and motor resets
+        \end{itemize}
+      \end{pillcard}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{pillcard}[WarmOrange]{Track A: Stochastic Bayesian Microcircuits}
+        \small
+        How noisy E--PV--SOM circuits infer uncertainty:
+        \begin{itemize}\setlength{\itemsep}{5pt}
+          \item \textbf{Posterior sampling:} Langevin \& Hamiltonian dynamics in canonical rings
+          \item \textbf{Natural gradients:} geometry-adapted exploration and annealing
+          \item \textbf{Evidence \& heavy tails:} radial activity tracks evidence and speeds mixing
+        \end{itemize}
+      \end{pillcard}
+    \end{column}
+  \end{columns}
+  \vspace{0.35cm}
+  \begin{callout}[Teal]
+    \normalsize
+    \textbf{\color{Teal}Core Question:} On a compact or finite symmetry group, how tightly do \emph{equivariant geometric structure} and \emph{stochastic Bayesian inference} couple inside one recurrent circuit?
+  \end{callout}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 3: CONCEPT 1 — SYMMETRY SEPARATES "WHAT" FROM "HOW CONFIDENT"
+% ==============================================================================
+\begin{frame}{Symmetry Splits ``What'' From ``How Confident''}{Why model evidence and posterior sampling emerge side-by-side}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.45\textwidth}
+      \small
+      Any recurrent circuit built around a symmetry (angles, 2D space, or slot permutations) naturally splits its activity into \textbf{two orthogonal channels}:
+      \vspace{0.35cm}
+      \begin{pillcard}[Teal]{1. Integrated Activity $\rightarrow$ Model Evidence}
+        \small For a calibrated joint representation, the uniform mode integrates activity to track \emph{``does this input fit my model?''}
+      \end{pillcard}
+      \begin{pillcard}[AccentBlue]{2. Pattern Shape $\rightarrow$ Posterior Belief}
+        \small Under linear equivariant coupling, structured feature modes evolve orthogonally to the uniform mode.
+      \end{pillcard}
+      \vspace{0.15cm}
+      {\footnotesize\color{Muted} \textbf{Connection:} Links Ren et al.'s (2026) CAN evidence subspace to Peter--Weyl harmonic analysis on compact and finite groups.}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figures/clean_slides/hero_ring_split.pdf}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 4: CONCEPT 2 — A SELF-PACING BRAIN CLOCK
+% ==============================================================================
+\begin{frame}{A Self-Pacing Cortical Clock}{Contrast invariance, inhibitory damping, and barrier crossing}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \begin{pillcard}[Teal]{1. Contrast-Invariant Normalization}
+        \small Linear PV pooling keeps mixed E--PV--SOM circuits calibrated across \textbf{3 decades of contrast}, where quadratic PV saturates.
+      \end{pillcard}
+      \begin{pillcard}[Navy]{2. VIP $\rightarrow$ SOM as a Damping Knob}
+        \small Exact 2D E--SOM covariance shows VIP disinhibition tunes the circuit between fast static settling and oscillatory tracking.
+      \end{pillcard}
+      \begin{pillcard}[WarmOrange]{3. The All-Timescale Harmonic Clock}
+        \small Lower gain increases local diffusivity across barriers; at stationarity, weighting samples by $1/U_E$ recovers the target distribution at \emph{any} gain-relaxation rate.
+      \end{pillcard}
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figures/clean_slides/hero_harmonic_clock.pdf}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 5: CONCEPT 3 — GEOMETRY IS STATISTICAL PRECISION
+% ==============================================================================
+\begin{frame}{Geometry \emph{Is} Statistical Precision}{Grid-cell conformal maps, dimension-specific priors, and place fields}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{pillcard}[Navy]{Grid Cells: Conformal Metric $=$ Isotropic Precision}
+        \small Under quadratic Poisson rates, conformal embeddings yield pointwise isotropic Fisher precision (uniform when scale $s$ is constant).
+      \end{pillcard}
+      \begin{pillcard}[WarmOrange]{Noise Structure Shapes Stationary Priors}
+        \small Uncompensated Stratonovich noise yields stationary density $\propto L(x)s(x)$ (1D Jeffreys), whereas It\^o noise yields $\propto L(x)s(x)^2$ (2D volume).
+      \end{pillcard}
+      \begin{pillcard}[Teal]{Place Fields From a Half-Time Kernel}
+        \small Taking a \textbf{half-time symmetric walk} gives a closed-form non-negative place map around walls, distinct from discounted successor maps.
+      \end{pillcard}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=0.96\textwidth]{figures/clean_slides/hero_place_wall.pdf}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 6: CONCEPT 4 — BAYESIAN WORKING MEMORY ON CAYLEY GRAPHS
+% ==============================================================================
+\begin{frame}{From Mental Programs to Bayesian Working Memory}{Turning deterministic Cayley swap circuits into stochastic samplers}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \small
+      Driving the Cayley-graph swap motifs studied by Zuo et al.\ (2025) and Bien, Zuo \& Zhang (2026) with simple \textbf{local 2-slot noisy triggers} turns sequence manipulation into an \textbf{exact Bayesian sampler} over item bindings.
+      \vspace{0.25cm}
+      \begin{pillcard}[WarmOrange]{Lesion Reachability Ceiling}
+        \small At $n=8$, $5{,}040$ orders remain reachable after one slot loss on cycle and 2-hub graphs, vs.\ $24$ on the balanced community tree ($210\times$).
+      \end{pillcard}
+      \begin{pillcard}[Navy]{Scalable Control \& Equilibrium Slopes}
+        \small Stabilizer chains compress control from $n!$ to $O(n^2)$ units; on a fixed 2-slot log-likelihood scale, predicted logit slopes are $1$ vs.\ $1/2$ for Sinkhorn.
+      \end{pillcard}
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figures/clean_slides/hero_sinkhorn.pdf}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 7: EXPLORATORY ANALYSES OF THREE OPEN RECORDINGS
+% ==============================================================================
+\begin{frame}{Exploratory Analyses of Three Open Recordings}{Initial pilot checks and measurement controls motivated by each dataset}
+  \vspace{-0.12cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\textwidth}
+      \begin{pillcard}[Teal]{Rat Grid Modules (483 units)}
+        \footnotesize \emph{Gardner 2022:} Module~3 pullback vs.\ held-out KL: $863$ vs.\ $867\text{ m}^{-2}$; disjoint decoders show positive residual cross-moments (speed confound $r=0.48$).
+      \end{pillcard}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{pillcard}[AccentBlue]{Mouse VISp (502 units)}
+        \footnotesize \emph{Steinmetz 2019:} Unilateral evoked gain yields shot-noise-debiased Gamma shape $\hat{\alpha}=6.21 > 1$ (inside the finite-clock regime).
+      \end{pillcard}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{pillcard}[WarmOrange]{Macaque WM (1,461 trials)}
+        \footnotesize \emph{Alleman 2024:} Out-of-fold late-delay neural scores track conditional swap probability (\textbf{11.3\% to 25.7\%} across sextiles, $z=5.20$).
+      \end{pillcard}
+    \end{column}
+  \end{columns}
+  \vspace{0.02cm}
+  \centering
+  \includegraphics[width=0.84\textwidth]{figures/clean_slides/hero_real_data.pdf}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 8: BIOHPC STRESS-TEST SUITE — THREE FALSIFIABLE EXPERIMENTS
+% ==============================================================================
+\begin{frame}{BioHPC Validation Suite: Three Falsifiable Stress Tests}{Moving from exploratory pilots to controlled GPU and multi-CPU benchmarks}
+  \vspace{-0.12cm}
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.68\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_0_setup_overview.pdf}\\[3pt]
+  {\footnotesize\color{Muted} Executed on UTSW BioHPC (RTX PRO 6000 Blackwell GPU and 512\,GB multi-CPU compute nodes).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 9: BIOHPC EXP 1 — FOUR-RING LESION REPAIR & SADDLE TRAP
+% ==============================================================================
+\begin{frame}{BioHPC Exp 1: Physical 4-Ring Lesion Repair \& Saddle Barriers}{Real 128-unit continuous-rate circuits closely track the exact CTMC}
+  \vspace{-0.14cm}
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.66\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_1_four_ring_lesion.pdf}\\[3pt]
+  {\scriptsize\color{Ink!90} \textbf{Key Finding:} Surviving $K_3$ triangle hits \textbf{100\%} ($6/6$) vs.\ Star hub collapse (\textbf{16.7\%}); surviving $P_3$ paths reveal an \textbf{energetic saddle trap} on endpoint swaps ($47.9\% \to 33.3\%$ as $\kappa_c$ rises from $2$ to $6$).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 10: BIOHPC EXP 2A/2B — MEC REFUTATION & MACAQUE IDENTIFIABILITY
+% ==============================================================================
+\begin{frame}{BioHPC Exp 2: All-Rat MEC Torus Replay \& Macaque Calibration}{Two sharp empirical boundary conditions surfaced by full controls}
+  \vspace{-0.14cm}
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.65\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_2_real_data_discovery.pdf}\\[3pt]
+  {\scriptsize\color{Ink!90} \textbf{Key Findings:} \textbf{(2A)} Shared MEC torus drift exceeds Poisson replay ($8/9$ modules) and rises with gain $u$ in foraging \& sleep; constant diffusion predicted held-out foraging better than $1/u$ on $8/9$ module-days (mechanism open). \textbf{(2B)} Late-delay $d_{\mathrm{sel}}$ cannot separate $T=1$ models ($41.7\%$); pre-selection $d_{\mathrm{ev}}$ lifts blind accuracy to \textbf{79.2\%}.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 11: BIOHPC EXP 3 — HORIZON CROSSOVER & RADIAL EVIDENCE OOD
+% ==============================================================================
+\begin{frame}{BioHPC Exp 3: Hidden-Horizon Maze \& Trivial-Irrep Evidence}{Horizon crossover survives 64-landmark compression; $-\log Z$ beats entropy $4.4\times$}
+  \vspace{-0.14cm}
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.66\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_3_maze_and_evidence.pdf}\\[3pt]
+  {\scriptsize\color{Ink!90} \textbf{Key Findings:} Fixed-horizon half-time wins \textbf{97--100\%} of fixed-time mazes while SR wins \textbf{97--100\%} of geometric mazes; on distance-matched shortcut violations under unknown $C_4$ rotations, trivial-irrep $-\log Z$ yields \textbf{27.7\% TPR @ 5\% FPR} vs.\ \textbf{6.4\%} for entropy.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 12: WAVE-2 EXP 4 — WORKSPACE HUB UNJAMMING
+% ==============================================================================
+\begin{frame}{BioHPC Exp 4: A Workspace Hub Unjams Working Memory}{One uncued degree-$\ge 3$ hub buffer rescues endpoint swaps $2.7\times$ vs.\ jammed $P_3$ and $12\times$ vs.\ 1D chains}
+  \vspace{-0.14cm}
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.66\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_4_wm_jamming_workspace.pdf}\\[3pt]
+  {\scriptsize\color{Ink!90} \textbf{Key Finding:} Jammed $P_3$ shows a \textbf{+23.4 pp jamming inversion} (\texttt{321} harder than 3-cycles); across 64 paired seeds at $\eta=0.05$, endpoint-swap recall was \textbf{75.0\%} on the four-ring star (\texttt{Star4}, $+0.8\text{ pp}$) vs.\ \textbf{6.2\%} on the four-ring chain (\texttt{P4}).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 13: WAVE-2 EXP 5 — 20–240 MS LAG-CURVE TRIAD & SPIKE-COUNT LIMIT
+% ==============================================================================
+\begin{frame}{BioHPC Exp 5: 20--240\,ms Lag-Curve Triad \& V1 Count Limits}{Exact boxcar math separates clock, precision, and sweeps—and quantifies the V1 spike-yield floor}
+  \vspace{-0.14cm}
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.66\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_5_lag_curve_triad.pdf}\\[3pt]
+  {\scriptsize\color{Ink!90} \textbf{Key Finding:} Open-field MEC peaks at \textbf{60 ms} ($240/120=0.767$) vs.\ tracked-zero sleep at \textbf{100 ms} ($1.065$); Allen \texttt{VISp} ($3.36$ spikes/split) blurs clock vs.\ precision identity, whereas $10\times$ higher tested yield ($33.6$ spikes/split) cleanly separates all three.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 14: WAVE-2 EXP 6A/6B — CONTRAST FITS & DISCRIMINATION IN MOUSE V1
+% ==============================================================================
+\begin{frame}{BioHPC Exp 6: Contrast Fits \& Discrimination in Allen Mouse V1}{Linear PV cuts held-out RMSE 48\%; scalar E/PV fails OOD while subspace residuals hit 0.986 AUROC}
+  \vspace{-0.14cm}
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.66\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_6_epv_manifold_ood.pdf}\\[3pt]
+  {\scriptsize\color{Ink!90} \textbf{Key Finding:} Across $100\times$-contrast rings and $5$ optotagged Allen \texttt{VISp} sessions ($32$ PV+, $11$ SOM+, $3$ VIP+), linear PV fits reduce RMSE $48\%$ in both evaluable Pvalb sessions, and \textbf{grating-subspace residual} reaches \textbf{0.926--0.986 AUROC} ($J<J_c$ in rings; variance stabilization at low contrast).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 15: EMERGENT PRIMITIVE & OPEN DIRECTIONS
+% ==============================================================================
+\begin{frame}{Emergent Primitive: ``Lift to Move, Resonate to Verify, Commit to Store''}{What all six BioHPC stress tests suggest for neuroscience and NeuroAI}
+  \vspace{-0.14cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \begin{pillcard}[Navy]{Three Hypotheses From the Analyses}
+        \footnotesize
+        \begin{itemize}\setlength{\itemsep}{2.5pt}
+          \item \textbf{Lift to Move:} Foraging MEC lag curves peak at $60\text{ ms}$ (momentum cause open); an uncued \textbf{hub/cycle buffer} ($K\le N-1$) lifts simulated endpoint swaps $12\times$ over 1D lines
+          \item \textbf{Resonate to Verify:} Contrast-robust stimulus discrimination lives in \textbf{manifold-subspace projection} ($\mathrm{AUROC}=0.986$ in V1), operating below persistence ($J<J_c$) in rings
+          \item \textbf{Commit to Store:} Algorithmic evidence ($d_{\mathrm{ev}}$) and lag-curve separation live in pre-commitment and higher-yield windows ($33.6$ vs.\ $3.36$ spikes/split)
+        \end{itemize}
+      \end{pillcard}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{pillcard}[Teal]{Candidate Follow-Up Experiments}
+        \footnotesize
+        \begin{itemize}\setlength{\itemsep}{2.5pt}
+          \item \textbf{Human / Primate Jamming Test:} Test Hamming-2 endpoint swaps vs.\ 3-cycles at $K=N$ vs.\ $K=N-1$ (Tian et al.\ \emph{Science} 2024)
+          \item \textbf{Multi-Probe V1 \& Bistable Relays:} Test Neuropixels 2.0 V1 lag curves ($\ge 30$ spikes/split) and subcritical bistable rings for vacancy conservation
+          \item \textbf{Post-Transformer NeuroAI:} Variance-stabilized subspace-resonance abstention gates in local clinical VLMs \& hub-buffered 3D tool tracking
+        \end{itemize}
+      \end{pillcard}
+    \end{column}
+  \end{columns}
+  \vspace{0.02cm}
+  \begin{center}
+    {\footnotesize\color{Ink!85}\emph{Open question: does the endpoint-swap disadvantage persist in a primate task when one memory slot is left uncued?}}\\[2pt]
+    {\scriptsize\color{Muted} Full 21-page note, 6 BioHPC experiments, data \& scripts: \textbf{\color{Navy}\texttt{github.com/JamiesonLabUTSW/equivariant-bayesian-neural-circuits}}}
+  \end{center}
+\end{frame}
+
+\end{document}

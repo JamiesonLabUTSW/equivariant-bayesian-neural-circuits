@@ -1,0 +1,1780 @@
+{
+  "version": 2,
+  "strict": false,
+  "node": "v24.24.0",
+  "sha256": {
+    "protocol": "383e8dc27e28977198287a4dfb1781b6f894067ce223c46810f2dbe5b4196083",
+    "./dist/engine.js": "8abf826065d0745c15e4f4c0e6b6ce49f984474859b18d79a10b49991cf5ad21",
+    "./dist/metrics.js": "f499d39ff8b6c24c2ba21ac262bbf8e19ef622fe1bf347d16f7506f29228b3f9",
+    "./sweep.cjs": "6df6b32d9b0fb8aaea910d479c3cc743fd18712fccf48753f09b93db5fc9ad9a"
+  },
+  "simulations": 88,
+  "protocol": {
+    "prediction": "A bypass will reduce the final ring's error during a transient loss of the second relay. The advantage may shrink in the matched undisturbed control.",
+    "baseline": {
+      "world": "step",
+      "count": 4,
+      "wiring": "chain",
+      "delay": 0.3,
+      "split": 0.9,
+      "drive": 0,
+      "events": [
+        {
+          "kind": "silence",
+          "ring": 1,
+          "start": 5,
+          "duration": 2,
+          "strength": 1,
+          "angle": 0
+        }
+      ]
+    },
+    "sham": true,
+    "candidates": [
+      {
+        "name": "diverge and rejoin",
+        "change": {
+          "wiring": "fork"
+        }
+      },
+      {
+        "name": "direct fan",
+        "change": {
+          "wiring": "fan"
+        }
+      }
+    ],
+    "screen": {
+      "seeds": [
+        1351,
+        1352,
+        1353,
+        1354
+      ],
+      "angles": [
+        60
+      ]
+    },
+    "holdout": {
+      "seeds": [
+        2871,
+        2872,
+        2873,
+        2874,
+        2875,
+        2876,
+        2877,
+        2878
+      ],
+      "angles": [
+        -85,
+        100
+      ]
+    }
+  },
+  "baselineDefaultsApplied": {
+    "world": "step",
+    "count": 4,
+    "wiring": "chain",
+    "sensor": true,
+    "prior": true,
+    "split": 0.9,
+    "angle": 76,
+    "motor": 0.45,
+    "delay": 0.3,
+    "link": 0.85,
+    "recurrent": 1.28,
+    "noise": 0.5,
+    "drive": 0,
+    "freq": 0.55,
+    "lesion": 0,
+    "connections": [],
+    "events": [
+      {
+        "kind": "silence",
+        "ring": 1,
+        "start": 5,
+        "duration": 2,
+        "strength": 1,
+        "angle": 0
+      }
+    ]
+  },
+  "selected": "direct fan",
+  "screen": {
+    "scores": [
+      {
+        "name": "diverge and rejoin",
+        "paths": [
+          {
+            "angle": 60,
+            "controlMean": 71.16834416003485,
+            "candidateMean": 59.51068026371748,
+            "coverage": 0.9595015576323987,
+            "activityIncrease": 203.54456117949303,
+            "failed": []
+          }
+        ],
+        "meetsLimits": true,
+        "loss": {
+          "controlMean": 71.16834416003485,
+          "candidateMean": 59.51068026371748,
+          "n": 4,
+          "mean": -11.657663896317366,
+          "lo": -17.054939869916097,
+          "hi": -7.349012521420482,
+          "wins": 4,
+          "ties": 0,
+          "sd": 5.681992360734615,
+          "median": -10.569039297615518,
+          "p": 0.125,
+          "coverageDelta": 0.025700934579439255,
+          "activityDelta": 203.54456117949144
+        },
+        "excess": {
+          "controlMean": -1.1197062469118322,
+          "candidateMean": -0.8078518762356133,
+          "n": 4,
+          "mean": 0.3118543706762189,
+          "lo": 0.17728666110329883,
+          "hi": 0.5268695011162166,
+          "wins": 0,
+          "ties": 0,
+          "sd": 0.22326370624629902,
+          "median": 0.21463659749955255,
+          "p": 0.125,
+          "coverageDelta": 0,
+          "activityDelta": 15.237215253686372
+        }
+      },
+      {
+        "name": "direct fan",
+        "paths": [
+          {
+            "angle": 60,
+            "controlMean": 71.16834416003485,
+            "candidateMean": 48.4358561360184,
+            "coverage": 0.9781931464174455,
+            "activityIncrease": 301.1584420748313,
+            "failed": []
+          }
+        ],
+        "meetsLimits": true,
+        "loss": {
+          "controlMean": 71.16834416003485,
+          "candidateMean": 48.4358561360184,
+          "n": 4,
+          "mean": -22.732488024016448,
+          "lo": -27.345001353167603,
+          "hi": -20.30991205224062,
+          "wins": 4,
+          "ties": 0,
+          "sd": 4.615143846282582,
+          "median": -20.542550666641123,
+          "p": 0.125,
+          "coverageDelta": 0.044392523364485986,
+          "activityDelta": 301.1584420748302
+        },
+        "excess": {
+          "controlMean": -1.1197062469118322,
+          "candidateMean": 0,
+          "n": 4,
+          "mean": 1.1197062469118322,
+          "lo": 0.9225677913159274,
+          "hi": 1.316844702507737,
+          "wins": 0,
+          "ties": 0,
+          "sd": 0.23064505931599807,
+          "median": 1.1019334816739246,
+          "p": 0.125,
+          "coverageDelta": 0,
+          "activityDelta": 23.714043167069576
+        }
+      }
+    ],
+    "rows": [
+      {
+        "seed": 1351,
+        "conditions": [
+          {
+            "angle": 60,
+            "baseline": {
+              "loss": 75.70039280016468,
+              "coverage": 0.9376947040498442,
+              "error": 74.75025278688659,
+              "decodingLoss": 75.70039280016468,
+              "bearingError": null,
+              "order": 0.739450764033864,
+              "energy": 1425.7518289974419,
+              "totalActivity": 5703.007315989767,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.7988847262578036,
+              "syncCoverage": 0.9376947040498442,
+              "sham": {
+                "loss": 76.97266146000021,
+                "coverage": 0.9376947040498442,
+                "error": 76.10705757029923,
+                "decodingLoss": 76.97266146000021,
+                "bearingError": null,
+                "order": 0.7397525859609907,
+                "energy": 1511.993289117567,
+                "totalActivity": 6047.973156470268,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.7946682243646191,
+                "syncCoverage": 0.9376947040498442
+              },
+              "excess": -1.2722686598355324
+            },
+            "treatments": [
+              {
+                "loss": 56.21537914277566,
+                "coverage": 0.9595015576323987,
+                "error": 54.789404885814896,
+                "decodingLoss": 56.21537914277566,
+                "bearingError": null,
+                "order": 0.7306547084995172,
+                "energy": 1476.5368503683924,
+                "totalActivity": 5906.1474014735695,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9517040118043442,
+                "syncCoverage": 0.9595015576323987,
+                "sham": {
+                  "loss": 57.237565884603924,
+                  "coverage": 0.9595015576323987,
+                  "error": 55.85473587323981,
+                  "decodingLoss": 57.237565884603924,
+                  "bearingError": null,
+                  "order": 0.7307402968714779,
+                  "energy": 1558.8135830882159,
+                  "totalActivity": 6235.2543323528635,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9481117894161278,
+                  "syncCoverage": 0.9595015576323987
+                },
+                "excess": -1.0221867418282642
+              },
+              {
+                "loss": 46.05088170133636,
+                "coverage": 0.9781931464174455,
+                "error": 45.07112428703494,
+                "decodingLoss": 46.05088170133636,
+                "bearingError": null,
+                "order": 0.747095446513349,
+                "energy": 1500.1655750348896,
+                "totalActivity": 6000.662300139558,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9874484136175904,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 46.05088170133636,
+                  "coverage": 0.9781931464174455,
+                  "error": 45.07112428703494,
+                  "decodingLoss": 46.05088170133636,
+                  "bearingError": null,
+                  "order": 0.747095446513349,
+                  "energy": 1580.4184529082731,
+                  "totalActivity": 6321.673811633093,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9874484136175904,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "seed": 1352,
+        "conditions": [
+          {
+            "angle": 60,
+            "baseline": {
+              "loss": 70.50515854212182,
+              "coverage": 0.9283489096573209,
+              "error": 69.0005231275876,
+              "decodingLoss": 70.50515854212182,
+              "bearingError": null,
+              "order": 0.7280765057054299,
+              "energy": 1427.3540750285536,
+              "totalActivity": 5709.416300114214,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.8915339848753004,
+              "syncCoverage": 0.9283489096573209,
+              "sham": {
+                "loss": 71.43675684563414,
+                "coverage": 0.9283489096573209,
+                "error": 70.00402331358576,
+                "decodingLoss": 71.43675684563414,
+                "bearingError": null,
+                "order": 0.7284157774898131,
+                "energy": 1513.2340822320657,
+                "totalActivity": 6052.936328928263,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.8876265230477143,
+                "syncCoverage": 0.9283489096573209
+              },
+              "excess": -0.9315983035123168
+            },
+            "treatments": [
+              {
+                "loss": 64.49759520947241,
+                "coverage": 0.9595015576323987,
+                "error": 63.42119500727482,
+                "decodingLoss": 64.49759520947241,
+                "bearingError": null,
+                "order": 0.7292453436959221,
+                "energy": 1478.8824201635603,
+                "totalActivity": 5915.529680654241,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.8798001574841882,
+                "syncCoverage": 0.9595015576323987,
+                "sham": {
+                  "loss": 65.25381146776996,
+                  "coverage": 0.9595015576323987,
+                  "error": 64.20932948426675,
+                  "decodingLoss": 65.25381146776996,
+                  "bearingError": null,
+                  "order": 0.7300385643998267,
+                  "energy": 1561.070086087851,
+                  "totalActivity": 6244.280344351404,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.8774003815635546,
+                  "syncCoverage": 0.9595015576323987
+                },
+                "excess": -0.756216258297556
+              },
+              {
+                "loss": 49.85152932502502,
+                "coverage": 0.9781931464174455,
+                "error": 48.95649972399055,
+                "decodingLoss": 49.85152932502502,
+                "bearingError": null,
+                "order": 0.7438325693791128,
+                "energy": 1503.6709650773796,
+                "totalActivity": 6014.683860309518,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9827968797356187,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 49.85152932502502,
+                  "coverage": 0.9781931464174455,
+                  "error": 48.95649972399055,
+                  "decodingLoss": 49.85152932502502,
+                  "bearingError": null,
+                  "order": 0.7438325693791128,
+                  "energy": 1583.661502975663,
+                  "totalActivity": 6334.646011902652,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9827968797356187,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "seed": 1353,
+        "conditions": [
+          {
+            "angle": 60,
+            "baseline": {
+              "loss": 69.23794352087513,
+              "coverage": 0.9376947040498442,
+              "error": 67.85840488438843,
+              "decodingLoss": 69.23794352087513,
+              "bearingError": null,
+              "order": 0.7339826745680175,
+              "energy": 1424.4763215904106,
+              "totalActivity": 5697.9052863616425,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.8461015637740156,
+              "syncCoverage": 0.9376947040498442,
+              "sham": {
+                "loss": 70.59936426605508,
+                "coverage": 0.9376947040498442,
+                "error": 69.31028547974644,
+                "decodingLoss": 70.59936426605508,
+                "bearingError": null,
+                "order": 0.7346384191290476,
+                "energy": 1511.1027619304127,
+                "totalActivity": 6044.411047721651,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.838931354159063,
+                "syncCoverage": 0.9376947040498442
+              },
+              "excess": -1.3614207451799416
+            },
+            "treatments": [
+              {
+                "loss": 59.47322501337779,
+                "coverage": 0.9595015576323987,
+                "error": 58.18475723796842,
+                "decodingLoss": 59.47322501337779,
+                "bearingError": null,
+                "order": 0.7335750702585863,
+                "energy": 1475.9686185018245,
+                "totalActivity": 5903.874474007298,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9267560008982773,
+                "syncCoverage": 0.9595015576323987,
+                "sham": {
+                  "loss": 60.191883516066724,
+                  "coverage": 0.9595015576323987,
+                  "error": 58.933748729407206,
+                  "decodingLoss": 60.191883516066724,
+                  "bearingError": null,
+                  "order": 0.7339577731493855,
+                  "energy": 1558.7785537942962,
+                  "totalActivity": 6235.114215177185,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9240474253078929,
+                  "syncCoverage": 0.9595015576323987
+                },
+                "excess": -0.7186585026889318
+              },
+              {
+                "loss": 48.80647140468969,
+                "coverage": 0.9781931464174455,
+                "error": 47.888144334093596,
+                "decodingLoss": 48.80647140468969,
+                "bearingError": null,
+                "order": 0.7317928234991216,
+                "energy": 1500.9455959548893,
+                "totalActivity": 6003.782383819557,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.979528863738262,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 48.80647140468969,
+                  "coverage": 0.9781931464174455,
+                  "error": 47.888144334093596,
+                  "decodingLoss": 48.80647140468969,
+                  "bearingError": null,
+                  "order": 0.7317928234991216,
+                  "energy": 1581.5806055930116,
+                  "totalActivity": 6326.322422372046,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.979528863738262,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "seed": 1354,
+        "conditions": [
+          {
+            "angle": 60,
+            "baseline": {
+              "loss": 69.22988177697776,
+              "coverage": 0.9314641744548287,
+              "error": 67.70164565354469,
+              "decodingLoss": 69.22988177697776,
+              "bearingError": null,
+              "order": 0.7348970452449788,
+              "energy": 1428.508605871371,
+              "totalActivity": 5714.034423485484,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.8659353694098411,
+              "syncCoverage": 0.9314641744548287,
+              "sham": {
+                "loss": 70.1434190560973,
+                "coverage": 0.9314641744548287,
+                "error": 68.68239972243222,
+                "decodingLoss": 70.1434190560973,
+                "bearingError": null,
+                "order": 0.7349831472362849,
+                "energy": 1514.7965336652585,
+                "totalActivity": 6059.186134661034,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.8596457272001448,
+                "syncCoverage": 0.9314641744548287
+              },
+              "excess": -0.913537279119538
+            },
+            "treatments": [
+              {
+                "loss": 57.85652168924407,
+                "coverage": 0.9595015576323987,
+                "error": 56.499816435868006,
+                "decodingLoss": 57.85652168924407,
+                "bearingError": null,
+                "order": 0.7403243159564635,
+                "energy": 1478.2475036334913,
+                "totalActivity": 5912.990014533965,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9549634263589921,
+                "syncCoverage": 0.9595015576323987,
+                "sham": {
+                  "loss": 58.59086769137177,
+                  "coverage": 0.9595015576323987,
+                  "error": 57.26515756146214,
+                  "decodingLoss": 58.59086769137177,
+                  "bearingError": null,
+                  "order": 0.7399345649701312,
+                  "energy": 1560.771789900746,
+                  "totalActivity": 6243.087159602984,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9520252182559222,
+                  "syncCoverage": 0.9595015576323987
+                },
+                "excess": -0.7343460021277011
+              },
+              {
+                "loss": 49.03454211302254,
+                "coverage": 0.9781931464174455,
+                "error": 48.121299421274635,
+                "decodingLoss": 49.03454211302254,
+                "bearingError": null,
+                "order": 0.7489508255972486,
+                "energy": 1502.4671374954487,
+                "totalActivity": 6009.868549981795,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9869126065472099,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 49.03454211302254,
+                  "coverage": 0.9781931464174455,
+                  "error": 48.121299421274635,
+                  "decodingLoss": 49.03454211302254,
+                  "bearingError": null,
+                  "order": 0.7489508255972486,
+                  "energy": 1582.9105043761167,
+                  "totalActivity": 6331.642017504467,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9869126065472099,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "holdout": {
+    "scores": [
+      {
+        "name": "direct fan",
+        "paths": [
+          {
+            "angle": -85,
+            "controlMean": 96.36168331375937,
+            "candidateMean": 74.18680282196198,
+            "coverage": 0.9781931464174455,
+            "activityIncrease": 293.4332784736371,
+            "failed": []
+          },
+          {
+            "angle": 100,
+            "controlMean": 110.9523598930644,
+            "candidateMean": 92.89358357509562,
+            "coverage": 0.9781931464174455,
+            "activityIncrease": 292.39080906401796,
+            "failed": []
+          }
+        ],
+        "meetsLimits": true,
+        "loss": {
+          "controlMean": 103.65702160341188,
+          "candidateMean": 83.54019319852881,
+          "n": 8,
+          "mean": -20.11682840488308,
+          "lo": -21.446129122449037,
+          "hi": -18.756588443393774,
+          "wins": 8,
+          "ties": 0,
+          "sd": 2.068771498855698,
+          "median": -20.346705868442143,
+          "p": 0.007812500000000002,
+          "coverageDelta": 0.0440031152647975,
+          "activityDelta": 292.91204376882774
+        },
+        "excess": {
+          "controlMean": -1.0668268570913373,
+          "candidateMean": 0,
+          "n": 8,
+          "mean": 1.0668268570913373,
+          "lo": 0.8384264448179035,
+          "hi": 1.3057815233346481,
+          "wins": 0,
+          "ties": 0,
+          "sd": 0.35745903648650107,
+          "median": 1.0472487076326082,
+          "p": 0.007812500000000002,
+          "coverageDelta": 0,
+          "activityDelta": 24.152788320260015
+        }
+      }
+    ],
+    "rows": [
+      {
+        "seed": 2871,
+        "conditions": [
+          {
+            "angle": -85,
+            "baseline": {
+              "loss": 95.15455849545462,
+              "coverage": 0.9345794392523364,
+              "error": 95.51537759013645,
+              "decodingLoss": 95.15455849545462,
+              "bearingError": null,
+              "order": 0.7333751823965988,
+              "energy": 1426.6055380761752,
+              "totalActivity": 5706.422152304701,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.8265215211650115,
+              "syncCoverage": 0.9345794392523364,
+              "sham": {
+                "loss": 96.89192311522315,
+                "coverage": 0.9345794392523364,
+                "error": 97.37435773328876,
+                "decodingLoss": 96.89192311522315,
+                "bearingError": null,
+                "order": 0.7339135945257647,
+                "energy": 1513.5837067325888,
+                "totalActivity": 6054.334826930355,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.8137826181960937,
+                "syncCoverage": 0.9345794392523364
+              },
+              "excess": -1.7373646197685275
+            },
+            "treatments": [
+              {
+                "loss": 73.88494373838489,
+                "coverage": 0.9781931464174455,
+                "error": 73.52569089178837,
+                "decodingLoss": 73.88494373838489,
+                "bearingError": null,
+                "order": 0.7400594908423974,
+                "energy": 1501.2756403515066,
+                "totalActivity": 6005.102561406026,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.967140795104556,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 73.88494373838489,
+                  "coverage": 0.9781931464174455,
+                  "error": 73.52569089178837,
+                  "decodingLoss": 73.88494373838489,
+                  "bearingError": null,
+                  "order": 0.7400594908423974,
+                  "energy": 1582.1605780971554,
+                  "totalActivity": 6328.642312388622,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.967140795104556,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          },
+          {
+            "angle": 100,
+            "baseline": {
+              "loss": 113.33609344604145,
+              "coverage": 0.9283489096573209,
+              "error": 115.13720132946075,
+              "decodingLoss": 113.33609344604145,
+              "bearingError": null,
+              "order": 0.7347732517804095,
+              "energy": 1421.4834615624068,
+              "totalActivity": 5685.933846249627,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.8691253051877089,
+              "syncCoverage": 0.9283489096573209,
+              "sham": {
+                "loss": 114.69359773947204,
+                "coverage": 0.9283489096573209,
+                "error": 116.59947944419639,
+                "decodingLoss": 114.69359773947204,
+                "bearingError": null,
+                "order": 0.7349493353517574,
+                "energy": 1508.354486859708,
+                "totalActivity": 6033.417947438832,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.8630022790157973,
+                "syncCoverage": 0.9283489096573209
+              },
+              "excess": -1.357504293430594
+            },
+            "treatments": [
+              {
+                "loss": 91.37303969650608,
+                "coverage": 0.9781931464174455,
+                "error": 91.40364886171481,
+                "decodingLoss": 91.37303969650608,
+                "bearingError": null,
+                "order": 0.7320037618105868,
+                "energy": 1493.3190863256116,
+                "totalActivity": 5973.276345302446,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9861853239076013,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 91.37303969650608,
+                  "coverage": 0.9781931464174455,
+                  "error": 91.40364886171481,
+                  "decodingLoss": 91.37303969650608,
+                  "bearingError": null,
+                  "order": 0.7320037618105868,
+                  "energy": 1574.436870857002,
+                  "totalActivity": 6297.747483428008,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9861853239076013,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "seed": 2872,
+        "conditions": [
+          {
+            "angle": -85,
+            "baseline": {
+              "loss": 94.66166098943137,
+              "coverage": 0.9345794392523364,
+              "error": 94.98797725869157,
+              "decodingLoss": 94.66166098943137,
+              "bearingError": null,
+              "order": 0.7309539911313353,
+              "energy": 1424.3708039042262,
+              "totalActivity": 5697.483215616905,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.8247774795149752,
+              "syncCoverage": 0.9345794392523364,
+              "sham": {
+                "loss": 95.84701988198142,
+                "coverage": 0.9345794392523364,
+                "error": 96.25631127372012,
+                "decodingLoss": 95.84701988198142,
+                "bearingError": null,
+                "order": 0.7312566189004315,
+                "energy": 1511.2610816001484,
+                "totalActivity": 6045.0443264005935,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.8144923544600675,
+                "syncCoverage": 0.9345794392523364
+              },
+              "excess": -1.185358892550056
+            },
+            "treatments": [
+              {
+                "loss": 74.0975859973656,
+                "coverage": 0.9781931464174455,
+                "error": 73.74307358329412,
+                "decodingLoss": 74.0975859973656,
+                "bearingError": null,
+                "order": 0.7361949632588788,
+                "energy": 1498.561131236605,
+                "totalActivity": 5994.24452494642,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.970755775511645,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 74.0975859973656,
+                  "coverage": 0.9781931464174455,
+                  "error": 73.74307358329412,
+                  "decodingLoss": 74.0975859973656,
+                  "bearingError": null,
+                  "order": 0.7361949632588788,
+                  "energy": 1579.496359390567,
+                  "totalActivity": 6317.985437562268,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.970755775511645,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          },
+          {
+            "angle": 100,
+            "baseline": {
+              "loss": 110.45065187033187,
+              "coverage": 0.9376947040498442,
+              "error": 111.80949917068614,
+              "decodingLoss": 110.45065187033187,
+              "bearingError": null,
+              "order": 0.7274342604004437,
+              "energy": 1421.7577275365284,
+              "totalActivity": 5687.0309101461135,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.843452539175498,
+              "syncCoverage": 0.9376947040498442,
+              "sham": {
+                "loss": 110.83261398077994,
+                "coverage": 0.9376947040498442,
+                "error": 112.21684082335669,
+                "decodingLoss": 110.83261398077994,
+                "bearingError": null,
+                "order": 0.7277525075089439,
+                "energy": 1508.69885508101,
+                "totalActivity": 6034.79542032404,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.8387806205049159,
+                "syncCoverage": 0.9376947040498442
+              },
+              "excess": -0.3819621104480717
+            },
+            "treatments": [
+              {
+                "loss": 92.09172840845397,
+                "coverage": 0.9781931464174455,
+                "error": 92.13835929654053,
+                "decodingLoss": 92.09172840845397,
+                "bearingError": null,
+                "order": 0.7268787791577812,
+                "energy": 1495.0477279820234,
+                "totalActivity": 5980.190911928094,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9667000741734555,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 92.09172840845397,
+                  "coverage": 0.9781931464174455,
+                  "error": 92.13835929654053,
+                  "decodingLoss": 92.09172840845397,
+                  "bearingError": null,
+                  "order": 0.7268787791577812,
+                  "energy": 1576.001909381917,
+                  "totalActivity": 6304.007637527668,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9667000741734555,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "seed": 2873,
+        "conditions": [
+          {
+            "angle": -85,
+            "baseline": {
+              "loss": 94.58960479761149,
+              "coverage": 0.9376947040498442,
+              "error": 94.89456192702089,
+              "decodingLoss": 94.58960479761149,
+              "bearingError": null,
+              "order": 0.7279573214391883,
+              "energy": 1423.844257895024,
+              "totalActivity": 5695.377031580096,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.8584309656327354,
+              "syncCoverage": 0.9376947040498442,
+              "sham": {
+                "loss": 95.73105657649981,
+                "coverage": 0.9376947040498442,
+                "error": 96.11185767792837,
+                "decodingLoss": 95.73105657649981,
+                "bearingError": null,
+                "order": 0.7287306394131156,
+                "energy": 1511.2397049247727,
+                "totalActivity": 6044.958819699091,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.8493547030817102,
+                "syncCoverage": 0.9376947040498442
+              },
+              "excess": -1.1414517788883245
+            },
+            "treatments": [
+              {
+                "loss": 72.93771057872175,
+                "coverage": 0.9781931464174455,
+                "error": 72.55734106933019,
+                "decodingLoss": 72.93771057872175,
+                "bearingError": null,
+                "order": 0.7332773135808541,
+                "energy": 1495.8877436038404,
+                "totalActivity": 5983.550974415361,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9714419018786128,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 72.93771057872175,
+                  "coverage": 0.9781931464174455,
+                  "error": 72.55734106933019,
+                  "decodingLoss": 72.93771057872175,
+                  "bearingError": null,
+                  "order": 0.7332773135808541,
+                  "energy": 1577.04432570602,
+                  "totalActivity": 6308.17730282408,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9714419018786128,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          },
+          {
+            "angle": 100,
+            "baseline": {
+              "loss": 109.46421863290526,
+              "coverage": 0.9376947040498442,
+              "error": 110.75752219655345,
+              "decodingLoss": 109.46421863290526,
+              "bearingError": null,
+              "order": 0.7352914543077599,
+              "energy": 1416.9765035962862,
+              "totalActivity": 5667.906014385145,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.8691878277407133,
+              "syncCoverage": 0.9376947040498442,
+              "sham": {
+                "loss": 110.05836368030563,
+                "coverage": 0.9376947040498442,
+                "error": 111.39114532019306,
+                "decodingLoss": 110.05836368030563,
+                "bearingError": null,
+                "order": 0.7353276589099568,
+                "energy": 1503.3598334649366,
+                "totalActivity": 6013.4393338597465,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.8650672586362783,
+                "syncCoverage": 0.9376947040498442
+              },
+              "excess": -0.5941450474003744
+            },
+            "treatments": [
+              {
+                "loss": 91.86908030288707,
+                "coverage": 0.9781931464174455,
+                "error": 91.91074769817436,
+                "decodingLoss": 91.86908030288707,
+                "bearingError": null,
+                "order": 0.7413552979670387,
+                "energy": 1492.8802631693993,
+                "totalActivity": 5971.521052677597,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9772096615558523,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 91.86908030288707,
+                  "coverage": 0.9781931464174455,
+                  "error": 91.91074769817436,
+                  "decodingLoss": 91.86908030288707,
+                  "bearingError": null,
+                  "order": 0.7413552979670387,
+                  "energy": 1573.3073920450609,
+                  "totalActivity": 6293.229568180243,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9772096615558523,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "seed": 2874,
+        "conditions": [
+          {
+            "angle": -85,
+            "baseline": {
+              "loss": 95.51068275827949,
+              "coverage": 0.9376947040498442,
+              "error": 95.87684108108876,
+              "decodingLoss": 95.51068275827949,
+              "bearingError": null,
+              "order": 0.7311369479661949,
+              "energy": 1425.0288300054233,
+              "totalActivity": 5700.115320021693,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.7740522310483522,
+              "syncCoverage": 0.9376947040498442,
+              "sham": {
+                "loss": 97.23327481141003,
+                "coverage": 0.9376947040498442,
+                "error": 97.7138910779489,
+                "decodingLoss": 97.23327481141003,
+                "bearingError": null,
+                "order": 0.7313992137929723,
+                "energy": 1511.9650971785802,
+                "totalActivity": 6047.860388714321,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.7622642928783865,
+                "syncCoverage": 0.9376947040498442
+              },
+              "excess": -1.7225920531305405
+            },
+            "treatments": [
+              {
+                "loss": 73.43357687436335,
+                "coverage": 0.9781931464174455,
+                "error": 73.06426170914216,
+                "decodingLoss": 73.43357687436335,
+                "bearingError": null,
+                "order": 0.7274790134296241,
+                "energy": 1499.6244887382002,
+                "totalActivity": 5998.497954952801,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9546681100462836,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 73.43357687436335,
+                  "coverage": 0.9781931464174455,
+                  "error": 73.06426170914216,
+                  "decodingLoss": 73.43357687436335,
+                  "bearingError": null,
+                  "order": 0.7274790134296241,
+                  "energy": 1580.544128244699,
+                  "totalActivity": 6322.176512978796,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9546681100462836,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          },
+          {
+            "angle": 100,
+            "baseline": {
+              "loss": 114.7459728131498,
+              "coverage": 0.9376947040498442,
+              "error": 116.39022349840893,
+              "decodingLoss": 114.7459728131498,
+              "bearingError": null,
+              "order": 0.7169667399516494,
+              "energy": 1423.9113886646996,
+              "totalActivity": 5695.645554658799,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.7556259437423665,
+              "syncCoverage": 0.9376947040498442,
+              "sham": {
+                "loss": 115.71662802343111,
+                "coverage": 0.9376947040498442,
+                "error": 117.42537407149963,
+                "decodingLoss": 115.71662802343111,
+                "bearingError": null,
+                "order": 0.7169441522362968,
+                "energy": 1510.861435264718,
+                "totalActivity": 6043.445741058872,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.749548059266911,
+                "syncCoverage": 0.9376947040498442
+              },
+              "excess": -0.9706552102813077
+            },
+            "treatments": [
+              {
+                "loss": 94.40479244691072,
+                "coverage": 0.9781931464174455,
+                "error": 94.5029884568737,
+                "decodingLoss": 94.40479244691072,
+                "bearingError": null,
+                "order": 0.7350486879186706,
+                "energy": 1497.189301040462,
+                "totalActivity": 5988.757204161848,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9658938483943834,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 94.40479244691072,
+                  "coverage": 0.9781931464174455,
+                  "error": 94.5029884568737,
+                  "decodingLoss": 94.40479244691072,
+                  "bearingError": null,
+                  "order": 0.7350486879186706,
+                  "energy": 1578.2678321543513,
+                  "totalActivity": 6313.071328617405,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9658938483943834,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "seed": 2875,
+        "conditions": [
+          {
+            "angle": -85,
+            "baseline": {
+              "loss": 94.70519668615914,
+              "coverage": 0.9376947040498442,
+              "error": 95.01783433972453,
+              "decodingLoss": 94.70519668615914,
+              "bearingError": null,
+              "order": 0.7321971442434939,
+              "energy": 1417.34046565383,
+              "totalActivity": 5669.36186261532,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.9019906816588551,
+              "syncCoverage": 0.9376947040498442,
+              "sham": {
+                "loss": 95.24185285812925,
+                "coverage": 0.9376947040498442,
+                "error": 95.59014872910129,
+                "decodingLoss": 95.24185285812925,
+                "bearingError": null,
+                "order": 0.7325749633465829,
+                "energy": 1503.7192293655123,
+                "totalActivity": 6014.876917462049,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.8952287545910367,
+                "syncCoverage": 0.9376947040498442
+              },
+              "excess": -0.5366561719701082
+            },
+            "treatments": [
+              {
+                "loss": 75.20396635631353,
+                "coverage": 0.9781931464174455,
+                "error": 74.87411847253708,
+                "decodingLoss": 75.20396635631353,
+                "bearingError": null,
+                "order": 0.7253550112174535,
+                "energy": 1489.1352827644341,
+                "totalActivity": 5956.5411310577365,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9691062036824539,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 75.20396635631353,
+                  "coverage": 0.9781931464174455,
+                  "error": 74.87411847253708,
+                  "decodingLoss": 75.20396635631353,
+                  "bearingError": null,
+                  "order": 0.7253550112174535,
+                  "energy": 1569.6000812428488,
+                  "totalActivity": 6278.400324971395,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9691062036824539,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          },
+          {
+            "angle": 100,
+            "baseline": {
+              "loss": 113.10677729274217,
+              "coverage": 0.9034267912772586,
+              "error": 115.57681210679391,
+              "decodingLoss": 113.10677729274217,
+              "bearingError": null,
+              "order": 0.7250652677006099,
+              "energy": 1409.732857254171,
+              "totalActivity": 5638.931429016684,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.8623169204731219,
+              "syncCoverage": 0.9034267912772586,
+              "sham": {
+                "loss": 113.83030070105161,
+                "coverage": 0.9034267912772586,
+                "error": 116.37767767254333,
+                "decodingLoss": 113.83030070105161,
+                "bearingError": null,
+                "order": 0.7255872217414592,
+                "energy": 1496.775132448163,
+                "totalActivity": 5987.100529792652,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.8571096473453587,
+                "syncCoverage": 0.9034267912772586
+              },
+              "excess": -0.7235234083094468
+            },
+            "treatments": [
+              {
+                "loss": 96.55119121720588,
+                "coverage": 0.9781931464174455,
+                "error": 96.69723688128371,
+                "decodingLoss": 96.55119121720588,
+                "bearingError": null,
+                "order": 0.7290734137092777,
+                "energy": 1485.3836533781243,
+                "totalActivity": 5941.534613512497,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9751269807427995,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 96.55119121720588,
+                  "coverage": 0.9781931464174455,
+                  "error": 96.69723688128371,
+                  "decodingLoss": 96.55119121720588,
+                  "bearingError": null,
+                  "order": 0.7290734137092777,
+                  "energy": 1565.8837291478198,
+                  "totalActivity": 6263.534916591279,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9751269807427995,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "seed": 2876,
+        "conditions": [
+          {
+            "angle": -85,
+            "baseline": {
+              "loss": 104.10091526155857,
+              "coverage": 0.9376947040498442,
+              "error": 105.03785315269202,
+              "decodingLoss": 104.10091526155857,
+              "bearingError": null,
+              "order": 0.7306795110091898,
+              "energy": 1423.7991179668677,
+              "totalActivity": 5695.196471867471,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.746569377297326,
+              "syncCoverage": 0.9376947040498442,
+              "sham": {
+                "loss": 105.31651184703931,
+                "coverage": 0.9376947040498442,
+                "error": 106.33422027541403,
+                "decodingLoss": 105.31651184703931,
+                "bearingError": null,
+                "order": 0.7305833448485034,
+                "energy": 1510.8768148346549,
+                "totalActivity": 6043.507259338619,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.7411547783064596,
+                "syncCoverage": 0.9376947040498442
+              },
+              "excess": -1.2155965854807391
+            },
+            "treatments": [
+              {
+                "loss": 76.64743870380032,
+                "coverage": 0.9781931464174455,
+                "error": 76.3497701398723,
+                "decodingLoss": 76.64743870380032,
+                "bearingError": null,
+                "order": 0.7348587457129253,
+                "energy": 1496.238908548706,
+                "totalActivity": 5984.955634194824,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9780896048883355,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 76.64743870380032,
+                  "coverage": 0.9781931464174455,
+                  "error": 76.3497701398723,
+                  "decodingLoss": 76.64743870380032,
+                  "bearingError": null,
+                  "order": 0.7348587457129253,
+                  "energy": 1577.195451510772,
+                  "totalActivity": 6308.781806043088,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9780896048883355,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          },
+          {
+            "angle": 100,
+            "baseline": {
+              "loss": 105.85136286926306,
+              "coverage": 0.9345794392523364,
+              "error": 106.96095827011146,
+              "decodingLoss": 105.85136286926306,
+              "bearingError": null,
+              "order": 0.7332977424117504,
+              "energy": 1424.960090380653,
+              "totalActivity": 5699.840361522612,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.8552772452757467,
+              "syncCoverage": 0.9345794392523364,
+              "sham": {
+                "loss": 107.47387143580082,
+                "coverage": 0.9345794392523364,
+                "error": 108.69704243630687,
+                "decodingLoss": 107.47387143580082,
+                "bearingError": null,
+                "order": 0.7337507126151573,
+                "energy": 1512.14159410533,
+                "totalActivity": 6048.56637642132,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.8446045381497246,
+                "syncCoverage": 0.9345794392523364
+              },
+              "excess": -1.6225085665377605
+            },
+            "treatments": [
+              {
+                "loss": 86.97166732498974,
+                "coverage": 0.9781931464174455,
+                "error": 86.90415672395447,
+                "decodingLoss": 86.97166732498974,
+                "bearingError": null,
+                "order": 0.729074284950905,
+                "energy": 1498.024793075509,
+                "totalActivity": 5992.099172302036,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9790566979334366,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 86.97166732498974,
+                  "coverage": 0.9781931464174455,
+                  "error": 86.90415672395447,
+                  "decodingLoss": 86.97166732498974,
+                  "bearingError": null,
+                  "order": 0.729074284950905,
+                  "energy": 1578.7525901688648,
+                  "totalActivity": 6315.010360675459,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9790566979334366,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "seed": 2877,
+        "conditions": [
+          {
+            "angle": -85,
+            "baseline": {
+              "loss": 97.43209706403509,
+              "coverage": 0.9376947040498442,
+              "error": 97.92592411147929,
+              "decodingLoss": 97.43209706403509,
+              "bearingError": null,
+              "order": 0.7424143949752856,
+              "energy": 1420.5820501427913,
+              "totalActivity": 5682.328200571165,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.7812161003417589,
+              "syncCoverage": 0.9376947040498442,
+              "sham": {
+                "loss": 98.42780707103053,
+                "coverage": 0.9376947040498442,
+                "error": 98.9877942518299,
+                "decodingLoss": 98.42780707103053,
+                "bearingError": null,
+                "order": 0.7426348984542902,
+                "energy": 1506.1423379064834,
+                "totalActivity": 6024.569351625933,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.7730658375970906,
+                "syncCoverage": 0.9376947040498442
+              },
+              "excess": -0.9957100069954379
+            },
+            "treatments": [
+              {
+                "loss": 72.64227972794876,
+                "coverage": 0.9781931464174455,
+                "error": 72.25532418048266,
+                "decodingLoss": 72.64227972794876,
+                "bearingError": null,
+                "order": 0.7333267401460767,
+                "energy": 1495.66243134592,
+                "totalActivity": 5982.64972538368,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9709979193055546,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 72.64227972794876,
+                  "coverage": 0.9781931464174455,
+                  "error": 72.25532418048266,
+                  "decodingLoss": 72.64227972794876,
+                  "bearingError": null,
+                  "order": 0.7333267401460767,
+                  "energy": 1575.5040206216993,
+                  "totalActivity": 6302.016082486797,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9709979193055546,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          },
+          {
+            "angle": 100,
+            "baseline": {
+              "loss": 109.19975704011833,
+              "coverage": 0.9376947040498442,
+              "error": 110.47548840491024,
+              "decodingLoss": 109.19975704011833,
+              "bearingError": null,
+              "order": 0.7440294404119696,
+              "energy": 1420.1051821245983,
+              "totalActivity": 5680.420728498393,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.8879656567107594,
+              "syncCoverage": 0.9376947040498442,
+              "sham": {
+                "loss": 110.65744503736462,
+                "coverage": 0.9376947040498442,
+                "error": 112.03003274748852,
+                "decodingLoss": 110.65744503736462,
+                "bearingError": null,
+                "order": 0.7448449319722216,
+                "energy": 1507.0733774800706,
+                "totalActivity": 6028.293509920282,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.8777916656879381,
+                "syncCoverage": 0.9376947040498442
+              },
+              "excess": -1.4576879972462962
+            },
+            "treatments": [
+              {
+                "loss": 91.849783451344,
+                "coverage": 0.9781931464174455,
+                "error": 91.89102066204273,
+                "decodingLoss": 91.849783451344,
+                "bearingError": null,
+                "order": 0.730386431097128,
+                "energy": 1491.7645801740407,
+                "totalActivity": 5967.058320696163,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9721699879869372,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 91.849783451344,
+                  "coverage": 0.9781931464174455,
+                  "error": 91.89102066204273,
+                  "decodingLoss": 91.849783451344,
+                  "bearingError": null,
+                  "order": 0.730386431097128,
+                  "energy": 1572.5754937994259,
+                  "totalActivity": 6290.3019751977035,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9721699879869372,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "seed": 2878,
+        "conditions": [
+          {
+            "angle": -85,
+            "baseline": {
+              "loss": 94.73875045754512,
+              "coverage": 0.9345794392523364,
+              "error": 95.07046298957329,
+              "decodingLoss": 94.73875045754512,
+              "bearingError": null,
+              "order": 0.7312597190966589,
+              "energy": 1419.3874818956501,
+              "totalActivity": 5677.5499275826005,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.8546987837218838,
+              "syncCoverage": 0.9345794392523364,
+              "sham": {
+                "loss": 95.92671503101433,
+                "coverage": 0.9345794392523364,
+                "error": 96.34158508318534,
+                "decodingLoss": 95.92671503101433,
+                "bearingError": null,
+                "order": 0.7318251464085189,
+                "energy": 1506.5038078823115,
+                "totalActivity": 6026.015231529246,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.8446056874979593,
+                "syncCoverage": 0.9345794392523364
+              },
+              "excess": -1.187964573469202
+            },
+            "treatments": [
+              {
+                "loss": 74.64692059879758,
+                "coverage": 0.9781931464174455,
+                "error": 74.30465449749688,
+                "decodingLoss": 74.64692059879758,
+                "bearingError": null,
+                "order": 0.7264723203443492,
+                "energy": 1491.4394758980504,
+                "totalActivity": 5965.757903592202,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9729503532163611,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 74.64692059879758,
+                  "coverage": 0.9781931464174455,
+                  "error": 74.30465449749688,
+                  "decodingLoss": 74.64692059879758,
+                  "bearingError": null,
+                  "order": 0.7264723203443492,
+                  "energy": 1572.5681696746346,
+                  "totalActivity": 6290.272678698539,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9729503532163611,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          },
+          {
+            "angle": 100,
+            "baseline": {
+              "loss": 111.46404517996314,
+              "coverage": 0.9376947040498442,
+              "error": 112.89022758394741,
+              "decodingLoss": 111.46404517996314,
+              "bearingError": null,
+              "order": 0.7440610035861251,
+              "energy": 1413.9045648359918,
+              "totalActivity": 5655.618259343967,
+              "lag": null,
+              "recovery": null,
+              "retention": null,
+              "phaseLock": 0.8815740582555193,
+              "syncCoverage": 0.9376947040498442,
+              "sham": {
+                "loss": 111.70259357751775,
+                "coverage": 0.9376947040498442,
+                "error": 113.1446263733661,
+                "decodingLoss": 111.70259357751775,
+                "bearingError": null,
+                "order": 0.7442329140744259,
+                "energy": 1500.7666647913547,
+                "totalActivity": 6003.066659165419,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.8791934880750787,
+                "syncCoverage": 0.9376947040498442
+              },
+              "excess": -0.23854839755460944
+            },
+            "treatments": [
+              {
+                "loss": 98.03738575246747,
+                "coverage": 0.9781931464174455,
+                "error": 98.21656314185368,
+                "decodingLoss": 98.03738575246747,
+                "bearingError": null,
+                "order": 0.730952871665303,
+                "energy": 1484.003988938201,
+                "totalActivity": 5936.015955752804,
+                "lag": null,
+                "recovery": null,
+                "retention": null,
+                "phaseLock": 0.9645102358336483,
+                "syncCoverage": 0.9781931464174455,
+                "sham": {
+                  "loss": 98.03738575246747,
+                  "coverage": 0.9781931464174455,
+                  "error": 98.21656314185368,
+                  "decodingLoss": 98.03738575246747,
+                  "bearingError": null,
+                  "order": 0.730952871665303,
+                  "energy": 1565.021249671776,
+                  "totalActivity": 6260.084998687104,
+                  "lag": null,
+                  "recovery": null,
+                  "retention": null,
+                  "phaseLock": 0.9645102358336483,
+                  "syncCoverage": 0.9781931464174455
+                },
+                "excess": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

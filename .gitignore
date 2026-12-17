@@ -1,0 +1,31 @@
+# Raw multi-hundred-MB external open datasets (fetched via scripts/download_open_neural_data.sh)
+raw_external_data/
+
+# LaTeX build intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Secrets, temporary files, OS/editor artifacts
+.env
+.env.*
+*.pem
+*.key
+.commit_msg.tmp
+*.tmp
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+.ruff_cache/

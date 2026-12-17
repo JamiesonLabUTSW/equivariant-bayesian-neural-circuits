@@ -1,0 +1,15 @@
+{
+  "prediction": "A bypass will reduce the final ring's error during a transient loss of the second relay. The advantage may shrink in the matched undisturbed control.",
+  "baseline": {
+    "world": "step", "count": 4, "wiring": "chain", "delay": 0.3,
+    "split": 0.9, "drive": 0,
+    "events": [{"kind":"silence","ring":1,"start":5,"duration":2,"strength":1,"angle":0}]
+  },
+  "sham": true,
+  "candidates": [
+    {"name":"diverge and rejoin","change":{"wiring":"fork"}},
+    {"name":"direct fan","change":{"wiring":"fan"}}
+  ],
+  "screen":{"seeds":[1351,1352,1353,1354],"angles":[60]},
+  "holdout":{"seeds":[2871,2872,2873,2874,2875,2876,2877,2878],"angles":[-85,100]}
+}

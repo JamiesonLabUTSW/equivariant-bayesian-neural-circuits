@@ -1,0 +1,57 @@
+{
+  "host": "UTSW BioHPC CPU node",
+  "cpu_cores": 72,
+  "N_neurons": 128,
+  "batch_trials": 128,
+  "sweeps": [
+    {
+      "q_pv": 2,
+      "R_F": 2.0,
+      "emp_sample_precision": 5809.78,
+      "prec_per_RF": 2904.888
+    },
+    {
+      "q_pv": 2,
+      "R_F": 8.0,
+      "emp_sample_precision": 23075.03,
+      "prec_per_RF": 2884.379
+    },
+    {
+      "q_pv": 2,
+      "R_F": 32.0,
+      "emp_sample_precision": 91712.15,
+      "prec_per_RF": 2866.005
+    },
+    {
+      "q_pv": 2,
+      "R_F": 128.0,
+      "emp_sample_precision": 371520.14,
+      "prec_per_RF": 2902.501
+    },
+    {
+      "q_pv": 1,
+      "R_F": 2.0,
+      "emp_sample_precision": 5704.83,
+      "prec_per_RF": 2852.417
+    },
+    {
+      "q_pv": 1,
+      "R_F": 8.0,
+      "emp_sample_precision": 23463.08,
+      "prec_per_RF": 2932.885
+    },
+    {
+      "q_pv": 1,
+      "R_F": 32.0,
+      "emp_sample_precision": 90894.29,
+      "prec_per_RF": 2840.447
+    },
+    {
+      "q_pv": 1,
+      "R_F": 128.0,
+      "emp_sample_precision": 362007.87,
+      "prec_per_RF": 2828.186
+    }
+  ],
+  "elapsed_sec": 10.13
+}

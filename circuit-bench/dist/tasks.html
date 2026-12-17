@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task lab · Circuit Bench · Jamieson Lab</title>
+<meta name="description" content="Can a ring of neurons remember where a cue was? Train a readout and test it against a matched circuit with recurrence switched off.">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="tasks.css">
+</head>
+<body class="taskPage">
+<header><div class="brand"><svg width="38" height="38" viewBox="-21 -21 42 42" fill="none" stroke="#78e6d5" stroke-width="1.65"><ellipse rx="18" ry="8" transform="rotate(-32)"/><ellipse rx="18" ry="8" transform="rotate(32)"/><circle r="3.5" fill="#78e6d5"/></svg>Circuit Bench</div><a class="attribution" href="https://labs.utsouthwestern.edu/jamieson-lab" target="_blank" rel="noopener">Jamieson Lab <span>· UT Southwestern</span></a><a class="taskLink" href="index.html">Circuit explorer</a></header>
+<main id="tasks">
+<section class="intro">
+ <div><div class="overline">Task lab &nbsp; / &nbsp; Delayed response</div><h1>Where was the light?</h1></div>
+ <div class="seg" role="group" aria-label="Task"><button aria-pressed="true" id="recall">Recall direction</button><button aria-pressed="false" id="choose">Choose a gate</button></div>
+</section>
+<p id="mission">A cue disappears at 6 τ. Can a trained readout recover its direction six time constants later?</p>
+<div class="layout">
+ <section class="stage">
+  <div class="bar">
+   <div class="trialnav"><button id="previous" aria-label="Previous test trial">‹</button><span id="counter"></span><button id="next" aria-label="Next test trial">›</button></div>
+   <div class="armToggle" role="group" aria-label="Comparison intervention"><button id="armCut" aria-pressed="true">Feedback off</button><button id="armUniform" aria-pressed="false">Uniform drive</button></div>
+   <span class="cueLabel" id="cueLabel"></span>
+  </div>
+  <div class="twins">
+   <section><h2><i></i>Intact ring</h2><canvas id="onRing" role="img" aria-label="Intact ring firing rates and decoded choice"></canvas><div class="estimate" id="onResult"></div></section>
+   <section><h2 id="offTitle"><i></i>Feedback off at 6 τ</h2><canvas id="offRing" role="img" aria-label="Firing rates and decoded choice after the feedback cut"></canvas><div class="estimate" id="offResult"></div></section>
+  </div>
+  <div class="keys"><span><b class="spokes"></b>Firing rates (shared log scale)</span><span id="pointerKey"><b class="pointer"></b>Prediction</span><span id="quadKey" hidden><b class="quadSwatch"></b>Chosen gate A/B</span><span><b class="target"></b>True cue</span></div>
+  <div class="controls">
+   <button id="playTask" class="accent">Replay</button>
+   <div class="timeline"><input id="scrub" aria-label="Trial time" type="range" min="0" max="240" value="240"><div class="times"><span>0</span><span>6 τ · cue off</span><span>12 τ</span></div></div>
+   <output id="now"></output>
+  </div>
+  <div class="stagefoot"><span id="stageText"></span><a id="exploreTrial" href="index.html">Inspect in explorer</a></div>
+ </section>
+ <section class="summary">
+  <div class="heading"><h2>Held-out trials</h2><span>n = 24</span></div>
+  <div class="pairscore">
+   <div>Intact<strong id="sOn"></strong></div><div><span id="sOffLabel">Feedback off</span><strong id="sOff"></strong></div>
+  </div>
+  <p id="scored"></p>
+  <div id="dots"></div>
+  <p class="minor" id="dotsKey"></p>
+  <div class="trainPanel">
+   <h2>Train the readout</h2>
+   <p>Fit on 24 examples, then test on eight new directions with three seeds each. Only the readout weights learn.</p>
+   <div class="setup">
+    <label>Noise factor<select id="noise"><option value="0">0 · noiseless</option><option value="0.25">0.25</option><option value="0.5" selected>0.5 · default</option><option value="1">1 · high</option></select></label>
+    <label>Seed<input id="taskSeed" inputmode="numeric" type="number" min="1" max="2147483646" value="1729053"></label>
+   </div>
+   <div class="trainActions"><button id="trainTask" class="accent">Train &amp; test</button><button id="randomSeed">New seed</button></div>
+   <progress hidden id="progress" aria-label="Training and evaluation" value="0" max="48"></progress>
+   <div id="statusText" role="status"></div>
+  </div>
+ </section>
+</div>
+<section class="analysis">
+ <div class="heading"><h2>What does recurrence buy?</h2><button id="report">Export results</button></div>
+ <p id="finding"></p>
+ <div class="tableFlow">
+ <table><thead><tr><th>Readout</th><th>Direction error</th><th>Gate accuracy</th><th>Direction coverage</th><th>Gate coverage</th></tr></thead><tbody id="scoreBody"></tbody></table>
+ </div>
+ <p class="minor" id="activity"></p>
+ <div id="irrepPanel" class="irrepPanel"></div>
+ <details><summary>How this experiment works</summary>
+  <div class="explain">
+  <div><h3>Two tasks, one observation</h3><p>At 12 τ the readout sees just 180 firing rates. Two learned weight vectors predict cosine and sine. Their angle estimates cue direction. A separate weight vector predicts gate A or B. A is correct in the upper-right and lower-left quadrants. B is correct in the other two. The readout never receives the cue, trial number, time or seed.</p>
+  <h3>Reading the rings</h3><p>Each spoke shows one unit’s firing rate on a shared logarithmic scale. Zero degrees is to the right. Colored marks indicate a prediction and the gold marker shows the target during encoding and again at scoring. Only the final sample is scored. Replay applies the fitted weights to intermediate states for illustration.</p></div>
+  <div><h3>Matched intervention</h3><p>Both runs receive the same cue and noise draws. The prior is off. At 6 τ, the cue vanishes and only the second ring loses its local recurrent drive. Its synaptic state can still decay. Both dials use the same weights. The refit row trains a separate readout on interrupted trials. The population vector uses the circular mean of the rates and applies the gate rule directly.</p>
+  <h3>Scoring</h3><p>Ridge regression uses 24 training trials and a fixed penalty of 1% of the mean squared rate-vector norm, with a small numerical floor. Mean absolute error wraps at 180°. An undefined prediction contributes 90° or half credit for the gate. Coverage reports the fraction defined. A constant guess scores 90° and 50% on these balanced labels. Trials with noise set to zero are deterministic repeats.</p></div>
+  </div>
+  <p>These are synthetic tasks for a single recurrent ring. They test the information available to a readout under a specified disturbance. They do not establish a biological mechanism or reproduce the preprint’s Bayesian results. The experiment runs locally in your browser.</p>
+ </details>
+</section>
+</main>
+<footer class="credit"><div><a class="lab" href="https://labs.utsouthwestern.edu/jamieson-lab" target="_blank" rel="noopener">Jamieson Lab</a> <span>·</span> UT Southwestern Medical Center</div><div>Inspired by the <a href="https://doi.org/10.64898/2026.09.02.748767" target="_blank" rel="noopener">theoretical work of Wen-Hao Zhang and colleagues</a> on continuous attractor networks.</div></footer>
+<script src="engine.js"></script><script src="jobs.js"></script><script src="readout.js"></script><script src="reference-study.js"></script><script src="tasks.js"></script>
+</body></html>

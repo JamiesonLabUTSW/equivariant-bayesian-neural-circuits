@@ -1,0 +1,179 @@
+\begin{thebibliography}{32}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Echeveste et~al.(2020)Echeveste, Aitchison, Hennequin, and Lengyel]{echeveste2020cortical}
+Rodrigo Echeveste, Laurence Aitchison, Guillaume Hennequin, and M{\'a}t{\'e} Lengyel.
+\newblock Cortical-like dynamics in recurrent circuits optimized for sampling-based probabilistic inference.
+\newblock \emph{Nature Neuroscience}, 23:\penalty0 1138--1149, 2020.
+
+\bibitem[Zhang et~al.(2023)Zhang, Wu, Josi{\'c}, and Doiron]{zhang2023sampling}
+Wen-Hao Zhang, Si~Wu, Kre{\v{s}}imir Josi{\'c}, and Brent Doiron.
+\newblock Sampling-based {B}ayesian inference in recurrent circuits of stochastic spiking neurons.
+\newblock \emph{Nature Communications}, 14:\penalty0 7074, 2023.
+\newblock \doi{10.1038/s41467-023-41743-3}.
+
+\bibitem[Sale and Zhang(2024)]{sale2024bayesian}
+Eryn Sale and Wen-Hao Zhang.
+\newblock The {B}ayesian sampling in a canonical recurrent circuit with a diversity of inhibitory interneurons.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, volume~37, 2024.
+
+\bibitem[Sale and Zhang(2025)]{sale2025unified}
+Eryn Sale and Wen-Hao Zhang.
+\newblock Canonical cortical circuits: A unified sampling machine for static and dynamic inference.
+\newblock \emph{bioRxiv}, 2025.
+\newblock 10.1101/2025.07.06.663395 (Cosyne 2026).
+
+\bibitem[Chen et~al.(2025)Chen, Ren, Sale, Wu, and Zhang]{chen2025natural}
+Zimei Chen, Yi~Ren, Eryn Sale, Ying~Nian Wu, and Wen-Hao Zhang.
+\newblock Natural gradient {B}ayesian sampling automatically emerges in canonical cortical circuits.
+\newblock \emph{bioRxiv}, 2025.
+\newblock 10.1101/2025.07.03.663069.
+
+\bibitem[Ren et~al.(2026)Ren, Chen, Deans, Wu, and Zhang]{ren2026concurrent}
+Yi~Ren, Zimei Chen, Hayden Deans, Ying~Nian Wu, and Wen-Hao Zhang.
+\newblock Concurrent model evidence computation and posterior sampling in continuous attractor network subspaces.
+\newblock \emph{bioRxiv}, 2026.
+\newblock 10.64898/2026.09.02.748767.
+
+\bibitem[Chen et~al.(2026)Chen, Ren, and Zhang]{chen2026scalemixture}
+Zimei Chen, Yi~Ren, and Wen-Hao Zhang.
+\newblock Scale-mixture {L}angevin sampling in the subspaces of recurrent cortical circuit dynamics.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2026.
+
+\bibitem[Zhao et~al.(2025{\natexlab{a}})Zhao, Xu, Kong, Zhang, and Wu]{zhao2025headdirection}
+Minglu Zhao, Dehong Xu, Deqian Kong, Wen-Hao Zhang, and Ying~Nian Wu.
+\newblock A minimalistic representation model for head direction system.
+\newblock \emph{arXiv preprint arXiv:2411.10596}, 2025{\natexlab{a}}.
+
+\bibitem[Xu et~al.(2025)Xu, Gao, Zhang, Wei, and Wu]{xu2025conformal}
+Dehong Xu, Ruiqi Gao, Wen-Hao Zhang, Xue-Xin Wei, and Ying~Nian Wu.
+\newblock On conformal isometry of grid cells: Learning distance-preserving position embedding.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2025.
+\newblock Oral Presentation, arXiv:2405.16865.
+
+\bibitem[Sch{\o}yen et~al.(2025)Sch{\o}yen, Beshkov, Pettersen, Hermansen, Holzhausen, Malthe-S{\o}renssen, Fyhn, and Lepper{\o}d]{schoyen2025conformal}
+Vemund~S. Sch{\o}yen, Kosio Beshkov, Markus~B. Pettersen, Erik Hermansen, Konstantin Holzhausen, Anders Malthe-S{\o}renssen, Marianne Fyhn, and Mikkel~E. Lepper{\o}d.
+\newblock Hexagons all the way down: grid cells as a conformal isometric map of space.
+\newblock \emph{PLOS Computational Biology}, 21:\penalty0 e1012804, 2025.
+\newblock \doi{10.1371/journal.pcbi.1012804}.
+
+\bibitem[Zhao et~al.(2025{\natexlab{b}})Zhao, Xu, Kong, Zhang, and Wu]{zhao2025place}
+Minglu Zhao, Dehong Xu, Deqian Kong, Wen-Hao Zhang, and Ying~Nian Wu.
+\newblock Place cells as multi-scale position embeddings: Random walk transition kernels for path planning.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2025{\natexlab{b}}.
+\newblock arXiv:2505.14806.
+
+\bibitem[Stachenfeld et~al.(2017)Stachenfeld, Botvinick, and Gershman]{stachenfeld2017hippocampus}
+Kimberly~L. Stachenfeld, Matthew~M. Botvinick, and Samuel~J. Gershman.
+\newblock The hippocampus as a predictive map.
+\newblock \emph{Nature Neuroscience}, 20:\penalty0 1643--1653, 2017.
+
+\bibitem[Zuo et~al.(2025)Zuo, Xue, Wu, and Zhang]{zuo2025mental}
+Junfeng Zuo, Cheng Xue, Si~Wu, and Wen-Hao Zhang.
+\newblock Towards a mental programming neural circuit: Insights from working memory sequence manipulation.
+\newblock \emph{bioRxiv}, 2025.
+\newblock 10.1101/2025.07.24.666222.
+
+\bibitem[Bien et~al.(2026)Bien, Zuo, and Zhang]{bien2026cayley}
+Kevin Bien, Junfeng Zuo, and Wen-Hao Zhang.
+\newblock On neural circuits of working memory sequence permutation: optimizing circuit architectures via {C}ayley graphs.
+\newblock In \emph{Proceedings of Machine Learning Research (NeurIPS Workshop on Symmetry and Geometry in Neural Representations)}, volume 282, pages 29--48, 2026.
+
+\bibitem[Trusel et~al.(2026)Trusel, Zuo, Alam, Marks, Koch, Cao, Pancholi, Zhao, Cooper, Zhang, and Roberts]{trusel2026holistic}
+Massimo Trusel, Junfeng Zuo, Danyal~H. Alam, Ethan~S. Marks, Therese M.~I. Koch, Jie Cao, Harshida Pancholi, Ziran Zhao, Brenton~G. Cooper, Wen-Hao Zhang, and Todd~F. Roberts.
+\newblock Holistic motor control of zebra finch song syllable sequences.
+\newblock \emph{Nature}, 652:\penalty0 157--166, 2026.
+\newblock \doi{10.1038/s41586-025-10069-z}.
+
+\bibitem[Rubin et~al.(2015)Rubin, Van~Hooser, and Miller]{rubin2015stabilized}
+Daniel~B. Rubin, Stephen~D. Van~Hooser, and Kenneth~D. Miller.
+\newblock The stabilized supralinear network: a unifying circuit motif underlying multi-input integration in sensory cortex.
+\newblock \emph{Neuron}, 85\penalty0 (2):\penalty0 402--417, 2015.
+
+\bibitem[Ma et~al.(2015)Ma, Chen, and Fox]{ma2015complete}
+Yi-An Ma, Tianqi Chen, and Emily~B. Fox.
+\newblock A complete recipe for stochastic gradient {MCMC}.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, volume~28, 2015.
+
+\bibitem[Duncan et~al.(2016)Duncan, Leli{\`e}vre, and Pavliotis]{duncan2016variance}
+Andrew~B. Duncan, Tony Leli{\`e}vre, and Grigorios~A. Pavliotis.
+\newblock Variance reduction using nonreversible {L}angevin samplers.
+\newblock \emph{Journal of Statistical Physics}, 163\penalty0 (3):\penalty0 457--491, 2016.
+
+\bibitem[Jarzynski(1997)]{jarzynski1997nonequilibrium}
+Christopher Jarzynski.
+\newblock Nonequilibrium equality for free energy differences.
+\newblock \emph{Physical Review Letters}, 78\penalty0 (14):\penalty0 2690--2693, 1997.
+
+\bibitem[Neal(2001)]{neal2001annealed}
+Radford~M. Neal.
+\newblock Annealed importance sampling.
+\newblock \emph{Statistics and Computing}, 11\penalty0 (2):\penalty0 125--139, 2001.
+
+\bibitem[Boccara et~al.(2019)Boccara, Nardin, Stella, O'Neill, and Csicsvari]{boccara2019entorhinal}
+Charlotte~N. Boccara, Michele Nardin, Federico Stella, Joseph O'Neill, and Jozsef Csicsvari.
+\newblock The entorhinal cognitive map is attracted to goals.
+\newblock \emph{Science}, 363\penalty0 (6434):\penalty0 1443--1447, 2019.
+
+\bibitem[Wen et~al.(2024)Wen, Sorscher, Aery~Jones, Ganguli, and Giocomo]{wen2024rapid}
+John~H. Wen, Ben Sorscher, Emily~A. Aery~Jones, Surya Ganguli, and Lisa~M. Giocomo.
+\newblock One-shot entorhinal maps enable flexible navigation in novel environments.
+\newblock \emph{Nature}, 635, 2024.
+\newblock \doi{10.1038/s41586-024-08034-3}.
+
+\bibitem[Akers and Krishnamurthy(1989)]{akers1989group}
+Sheldon~B. Akers and Balakrishnan Krishnamurthy.
+\newblock A group-theoretic model for symmetric interconnection networks.
+\newblock \emph{IEEE Transactions on Computers}, 38\penalty0 (4):\penalty0 555--566, 1989.
+
+\bibitem[Alon et~al.(1994)Alon, Chung, and Graham]{alon1994routing}
+Noga Alon, Fan R.~K. Chung, and Ronald~L. Graham.
+\newblock Routing permutations on graphs via matchings.
+\newblock \emph{SIAM Journal on Discrete Mathematics}, 7\penalty0 (3):\penalty0 513--530, 1994.
+
+\bibitem[Nenadov(2023)]{nenadov2023routing}
+Rajko Nenadov.
+\newblock Routing permutations on spectral expanders via matchings.
+\newblock \emph{Combinatorica}, 43:\penalty0 963--983, 2023.
+
+\bibitem[Cohen and Welling(2015)]{cohen2015harmonic}
+Taco~S. Cohen and Max Welling.
+\newblock Harmonic exponential families on manifolds.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, volume~37, pages 1757--1765, 2015.
+
+\bibitem[Caputo et~al.(2010)Caputo, Liggett, and Richthammer]{caputo2010proof}
+Pietro Caputo, Thomas~M. Liggett, and Thomas Richthammer.
+\newblock Proof of {A}ldous' spectral gap conjecture.
+\newblock \emph{Journal of the American Mathematical Society}, 23\penalty0 (3):\penalty0 831--851, 2010.
+
+\bibitem[Kong and Tao(2024)]{kong2024lie}
+Lingkai Kong and Molei Tao.
+\newblock Convergence of kinetic {L}angevin {M}onte {C}arlo on {L}ie groups.
+\newblock In \emph{Proceedings of Machine Learning Research (COLT)}, volume 247, pages 3011--3063, 2024.
+
+\bibitem[Gardner et~al.(2022)Gardner, Hermansen, Pachitariu, Burak, Baas, Dunn, Moser, and Moser]{gardner2022toroidal}
+Richard~J. Gardner, Erik Hermansen, Marius Pachitariu, Yoram Burak, Nils~A. Baas, Benjamin~A. Dunn, May-Britt Moser, and Edvard~I. Moser.
+\newblock Toroidal topology of population activity in grid cells.
+\newblock \emph{Nature}, 602:\penalty0 123--128, 2022.
+
+\bibitem[Steinmetz et~al.(2019)Steinmetz, Zatka-Haas, Carandini, and Harris]{steinmetz2019distributed}
+Nicholas~A. Steinmetz, Peter Zatka-Haas, Matteo Carandini, and Kenneth~D. Harris.
+\newblock Distributed coding of choice, action and engagement across the mouse brain.
+\newblock \emph{Nature}, 576:\penalty0 266--273, 2019.
+
+\bibitem[Alleman et~al.(2024)Alleman, Panichello, Buschman, and Johnston]{alleman2024neural}
+Matteo Alleman, Matthew~F. Panichello, Timothy~J. Buschman, and W.~Jeffrey Johnston.
+\newblock The neural basis of swap errors in working memory.
+\newblock \emph{Proceedings of the National Academy of Sciences (PNAS)}, 121\penalty0 (33):\penalty0 e2401032121, 2024.
+\newblock \doi{10.1073/pnas.2401032121}.
+
+\bibitem[Tian et~al.(2024)Tian, Chen, Zhang, Min, Xu, and Wang]{tian2024mental}
+Zhenghe Tian, Jingwen Chen, Cong Zhang, Bin Min, Bo~Xu, and Liping Wang.
+\newblock Mental programming of spatial sequences in working memory in the macaque frontal cortex.
+\newblock \emph{Science}, 385\penalty0 (6716):\penalty0 eadp6091, 2024.
+
+\end{thebibliography}
