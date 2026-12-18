@@ -110,7 +110,7 @@ class SmokeTests(unittest.TestCase):
         self.assertEqual(self.a["r_bg_hz"], 0.5)
         self.assertEqual(self.a["R_max_hz"], 40)
         checks = {c["M"]: c for c in self.a["preflight"]}
-        self.assertEqual(set(checks), {1, 4, 16, 64})
+        self.assertEqual(set(checks), set(e.M_VALUES))
         self.assertEqual(checks[64]["off_violations"], 0)
         self.assertEqual(checks[64]["off_bump_ignitions"], 0)
         self.assertGreater(checks[64]["off_max_rate"], 0)
@@ -130,7 +130,7 @@ class SmokeTests(unittest.TestCase):
         self.assertEqual(self.a["target_order"], ["213", "321"])
         self.assertEqual(self.a["policy"], "vacancy_gain")
         raw = {(c["M"], c["condition"]): c["by_target_seed"] for c in self.a["conditions"]}
-        self.assertEqual(set(raw), set(itertools.product([1, 4, 16, 64], graphs)))
+        self.assertEqual(set(raw), set(itertools.product(e.M_VALUES, graphs)))
         strict = {}
         for row in rows:
             if row["test"] == "preflight":
