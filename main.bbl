@@ -1,4 +1,4 @@
-\begin{thebibliography}{32}
+\begin{thebibliography}{33}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -170,6 +170,12 @@ Matteo Alleman, Matthew~F. Panichello, Timothy~J. Buschman, and W.~Jeffrey Johns
 \newblock The neural basis of swap errors in working memory.
 \newblock \emph{Proceedings of the National Academy of Sciences (PNAS)}, 121\penalty0 (33):\penalty0 e2401032121, 2024.
 \newblock \doi{10.1073/pnas.2401032121}.
+
+\bibitem[Siegle et~al.(2021)]{siegle2021survey}
+Joshua~H. Siegle et~al.
+\newblock Survey of spiking in the mouse visual system reveals functional hierarchy.
+\newblock \emph{Nature}, 592:\penalty0 86--92, 2021.
+\newblock \doi{10.1038/s41586-020-03171-x}.
 
 \bibitem[Tian et~al.(2024)Tian, Chen, Zhang, Min, Xu, and Wang]{tian2024mental}
 Zhenghe Tian, Jingwen Chen, Cong Zhang, Bin Min, Bo~Xu, and Liping Wang.

@@ -29,8 +29,8 @@
       <a class="nav-link accent-pill" href="bench/index.html">Explorer</a>
       <a class="nav-link accent-pill" href="bench/tasks.html">Task Lab 2.0</a>
       <a class="nav-link accent-pill" href="bench/learn.html">Train Circuits</a>
-      <a class="nav-link" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf" target="_blank" rel="noopener">25-Page PDF</a>
-      <a class="nav-link" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf" target="_blank" rel="noopener">15 Slides</a>
+      <a class="nav-link" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf" target="_blank" rel="noopener">29-Page PDF</a>
+      <a class="nav-link" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf" target="_blank" rel="noopener">21 Slides</a>
       <a class="nav-link" href="https://github.com/JamiesonLabUTSW/equivariant-bayesian-neural-circuits" target="_blank" rel="noopener">GitHub</a>
       <div class="depth-switch" role="group" aria-label="Reading depth">
         <button id="modeConcept" aria-pressed="true">Concept</button>
@@ -49,7 +49,7 @@
       </div>
       <h1>Equivariant Probabilistic Neural Circuits</h1>
       <p class="hero-subtitle">
-        Exploring mathematical bridges between algebraic group representations and stochastic Bayesian microcircuits—tested interactively across three browser labs (Explorer, Task Lab 2.0, Differentiable BPTT Trainer) and nine UTSW BioHPC computational studies (Waves 1–3) on Blackwell GPU circuits, multi-rat grid-cell tori, macaque prefrontal working memory, and optotagged mouse V1.
+        Exploring mathematical bridges between algebraic group representations and stochastic Bayesian microcircuits—tested interactively across three browser labs (Explorer, Task Lab 2.0, Differentiable BPTT Trainer) and twelve UTSW BioHPC computational studies (Waves 1–4) on Blackwell GPU rate and spiking circuits, multi-rat grid-cell tori, macaque prefrontal working memory, and an 8-area Allen mouse visual cortical hierarchy.
       </p>
       <div class="credit-callout">
         <strong>Scientific Foundation &amp; Independence:</strong> Andrew R. Jamieson prepared this independent synthesis, simulation suite, and open-data reanalysis (<a href="https://labs.utsouthwestern.edu/jamieson-lab" target="_blank" rel="noopener">Jamieson Lab</a>, UT Southwestern). It builds on two published theoretical programs by <strong>Wen-Hao Zhang and colleagues</strong> (UT Southwestern Bioinformatics &amp; O’Donnell Brain Institute, with collaborators including Si Wu, Ying Nian Wu, and Todd Roberts):
@@ -62,14 +62,14 @@
       <div class="byline">
         <span><strong>Author:</strong> Andrew R. Jamieson, Ph.D.</span>
         <span><strong>Affiliation:</strong> Lyda Hill Dept. of Bioinformatics, UT Southwestern Medical Center</span>
-        <span><strong>Data:</strong> Gardner MEC · Alleman PFC · 5 Optotagged Allen VISp NWBs · BioHPC Blackwell</span>
+        <span><strong>Data:</strong> Gardner MEC · Alleman PFC · 8-Area Allen Visual NWBs · BioHPC Blackwell</span>
       </div>
       <div class="hero-actions">
-        <a class="btn primary" href="#ch6-wave3">Explore Wave-3 Results ↓</a>
+        <a class="btn primary" href="#ch6-wave4">Explore Wave-4 Results ↓</a>
         <a class="btn teal" href="bench/learn.html">Train Circuits (2×2 BPTT)</a>
         <a class="btn" href="bench/tasks.html">Task Lab 2.0</a>
         <a class="btn" href="bench/index.html">16-Ring Explorer</a>
-        <a class="btn" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf" target="_blank" rel="noopener">25-Page PDF</a>
+        <a class="btn" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf" target="_blank" rel="noopener">29-Page PDF</a>
       </div>
     </div>
 
@@ -119,15 +119,16 @@
       <li><a href="#ch4">4. Lag-Curve Triad &amp; Spike Floor</a></li>
       <li><a href="#ch5">5. Hidden-Horizon Mazes &amp; −log Z</a></li>
       <li><a href="#ch6-wave3">6. Wave-3 Dissection &amp; Plasticity</a></li>
-      <li><a href="#ch6">7. 15-Slide Deck &amp; Figures</a></li>
-      <li><a href="#refs">8. References &amp; Reproducibility</a></li>
+      <li><a href="#ch6-wave4">7. Wave-4 Scaling &amp; Spiking</a></li>
+      <li><a href="#ch6">8. 21-Slide Deck &amp; Figures</a></li>
+      <li><a href="#refs">9. References &amp; Reproducibility</a></li>
     </ul>
     <div class="toc-meta">
       <strong>Interactive Labs</strong>
       <a href="bench/index.html">→ 16-Ring Circuit Explorer</a>
       <a href="bench/tasks.html">→ Task Lab 2.0 (Recall &amp; Gate)</a>
       <a href="bench/learn.html">→ Train Circuits (2×2 BPTT)</a>
-      <a href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf" target="_blank" rel="noopener">→ Full 25-Page PDF</a>
+      <a href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf" target="_blank" rel="noopener">→ Full 29-Page PDF</a>
       <div class="webmcp-badge" id="webmcpStatus"><i></i>WebMCP Agent API Ready</div>
     </div>
   </aside>
@@ -148,7 +149,7 @@
           <span class="cite-inline">(<a href="#ref-xu2025">Xu et al., 2025</a>; <a href="#ref-zhao2025hd">Zhao et al., 2025a</a>, <a href="#ref-zhao2025place">2025b</a>; <a href="#ref-bien2026">Bien, Zuo &amp; Zhang, 2026</a>; <a href="#ref-trusel2026">Trusel et al., 2026</a>)</span>.
         </p>
         <p>
-          Rather than treating these as separate theories, this note explores how they connect through <strong>G-equivariant stochastic dynamics and Peter–Weyl harmonic analysis</strong>, then subjects the resulting predictions to six UTSW BioHPC computational studies across GPU circuits, three Gardner MEC rats, five Alleman macaque prefrontal sessions, and five optotagged Allen Visual Coding Neuropixels V1 recordings.
+          Rather than treating these as separate theories, this note explores how they connect through <strong>G-equivariant stochastic dynamics and Peter–Weyl harmonic analysis</strong>, then subjects the resulting predictions to twelve UTSW BioHPC computational studies (Waves 1–4) across GPU rate and spiking circuits, three Gardner MEC rats, five Alleman macaque prefrontal sessions, and eight areas across five optotagged Allen Visual Coding Neuropixels recordings.
           Every interactive widget below runs directly on archived BioHPC outputs or interactive browser simulations.
         </p>
       </div>
@@ -579,17 +580,78 @@
       </div>
     </section>
 
-    <!-- CHAPTER 7: 15-SLIDE DECK & MANUSCRIPT FIGURES -->
-    <section class="chapter" id="ch6">
-      <div class="ch-kicker">Chapter 7 · Visual Deck &amp; Manuscript Figures</div>
-      <h2>15-Slide Conceptual Overview &amp; Complete BioHPC Figure Gallery (Waves 1–3)</h2>
+    <!-- CHAPTER 7-WAVE4: WAVE-4 SCALING, VISUAL HIERARCHY & SPIKING DOUBLEHUB -->
+    <section class="chapter" id="ch6-wave4">
+      <div class="ch-kicker">Chapter 7 · Wave-4 BioHPC Mechanisms &amp; Scaling · Exp 10–12</div>
+      <h2>Two-Axis MEC Sweeps, 8-Area Visual Hierarchy &amp; Spiking DoubleHub Circuits</h2>
       <div class="prose">
         <p>
-          Browse the complete 15-slide conceptual deck inline (focus the viewer and use <code>←</code> / <code>→</code> keys or click any thumbnail below), or click any of the manuscript figures to inspect full-resolution plates.
+          Wave 4 pushed each Wave-3 mechanism to its biological and biophysical scaling limit across three UTSW BioHPC studies:
+          (1) <strong>Exp 10 (all 9 Gardner MEC module-days)</strong> projects disjoint B/C torus errors onto instantaneous running heading, decomposing Wave-3’s collective sweep into two orthogonal frequencies—<strong>8.16 Hz forward theta sweeps</strong> (<strong>3.74 cm</strong> peak-to-trough, 25× above theta-phase replay; 60 ms peak 24.64 cm² collapsing 2.74× at 120 ms) coupled to <strong>~4.1 Hz alternating left–right sweeps</strong> (perpendicular excess <strong>3.05× larger</strong> than parallel at 120 ms, +70% shared lateral fanning at the forward peak, and a non-monotonic <strong>+40% cycle-to-cycle lateral rebound</strong> from 120 → 240 ms)—well-fit by a <strong>2D bounded restoring oscillator</strong> (<strong>R² = +0.624</strong> vs −2.19 pure diffusion and −3.21 ballistic drift);
+          (2) <strong>Exp 11 (5 Allen NWB sessions × 8 visual areas, 258 fits)</strong> measures Gamma–Poisson overdispersion <strong>α̂ ∈ [3.93, 9.83] &gt; 1</strong> throughout the visual pathway (inside Theorem 0’s finite-clock regime), exposes a sharp calibration-vs-power trade-off (<code>nb_z_eb</code> cuts <code>VISp</code> contrast-FPR tilt 3.1× to <strong>4.06 pp</strong> / <strong>1.87 pp</strong> at <em>N</em>=50 but attenuates high-rate OOD to 0.681, whereas concave <code>anscombe</code> and <code>rate_q95_nb_vs</code> keep <strong>0.953–0.971 AUROC</strong> and <strong>70.4–72.7% TPR</strong>), and shows subspace OOD resonance climbs monotonically along the anatomical Siegle et al. (2021) hierarchy from thalamus (<code>LGd</code>/<code>LP</code>) through <code>VISp</code> to <code>VISam</code> (exact permutation Spearman <strong>ρ = +0.786, p = 0.0279</strong>); and
+          (3) <strong>Exp 12 (Blackwell GPU, 64 seeds, 11.3 s)</strong> separates two Poisson spiking boundaries (OFF-basin shot-noise stability requires only <strong>M ≥ 4</strong> neurons/bin with 0/64 ignitions, while 2 s continuous Goldstone drift scales as <em>1/√M</em> from 74.8° → 4.5°, lifting <code>Star4</code> <code>321</code> to <strong>98.4%</strong> vs <strong>6.25%</strong> for <code>P4</code> at <em>M</em>=1024, <strong>+82.8 pp</strong> interaction; note <code>P4 213 = 57/64 = 89.1%</code> missed our pre-registered 90% all-condition cutoff by 1 seed) and scales bistable routing to 6 rings, where <strong><code>DoubleHub DH6</code></strong> executes commuting double-swap <code>(23)(45)</code> in <strong>164 ms vs 374 ms</strong> for serial <code>Star6</code> (<strong>2.28× speedup</strong>) while retaining <strong>100% single-hub lesion survival</strong> (23/23 vs 0% for <code>Star6</code>).
+        </p>
+      </div>
+      <div class="math-block">
+        <div class="math-title">Wave-4 Exact Quantitative Receipts (Exp 10, Exp 11 &amp; Exp 12)</div>
+        <div class="eq">
+          Exp 10 (MEC 2-Axis):     ∥ forward = 3.74 cm @ 8.16 Hz (25× null), ⊥/∥(120 ms) = 3.05×, ⊥ rebound 120→240 ms (+40%) | 2D Oscillator R² = +0.624 (vs −2.19 / −3.21)<br>
+          Exp 11 (8-Area Visual):  α̂ ∈ [3.93, 9.83] &gt; 1 | VISp nb_z_eb tilt = 4.06 pp (1.87 pp @ N=50) vs Anscombe 0.971 / Rate-q95 NB-VS 72.7% TPR | Hierarchy ρ = +0.786 (p = 0.028)<br>
+          Exp 12 (Spiking &amp; DH6):  OFF barrier M ≥ 4 (0% ignitions) vs Goldstone M=1024 (Star4 98.4% vs P4 6.25%, +82.8 pp) | DH6 double-swap 164 vs 374 ms (2.28×), Hub-0 lesion 100% vs 0%
+        </div>
+      </div>
+
+      <div class="instrument" id="widgetWave4">
+        <div class="inst-head">
+          <div class="inst-title">
+            <span>Wave-4 BioHPC Results (Exp 10–12 · 9 MEC Modules · 8 Visual Areas · Blackwell Spiking &amp; DH6)</span>
+            <h3 id="w4Title">Exp 10 · Heading-Aligned Two-Axis MEC Sweeps (8.16 Hz Forward vs 4.1 Hz Lateral)</h3>
+          </div>
+          <div class="inst-controls">
+            <div class="seg" role="group" aria-label="Wave-4 module">
+              <button id="w4TabExp10" aria-pressed="true" class="teal-active">Exp 10 · MEC 2-Axis</button>
+              <button id="w4TabExp11" aria-pressed="false">Exp 11 · 8-Area Hierarchy</button>
+              <button id="w4TabExp12" aria-pressed="false">Exp 12 · Spiking &amp; DH6</button>
+            </div>
+            <div class="seg" id="w4SubControls" role="group" aria-label="Wave-4 view options"></div>
+          </div>
+        </div>
+        <div class="inst-grid">
+          <div class="inst-pane">
+            <div class="pane-head">
+              <h4 id="w4LeftTitle">Heading-Projected Theta-Excess Lag Curves (∥ vs ⊥)</h4>
+              <span id="w4LeftMeta">9 Gardner MEC module-days · equal-rat mean</span>
+            </div>
+            <canvas id="w4LeftCanvas" class="chart" height="275" aria-label="Wave-4 primary interactive plot"></canvas>
+            <div class="hover-readout" id="w4Readout">Switch across Wave-4 studies (Exp 10–12) and view modes above to inspect archived UTSW BioHPC outputs.</div>
+          </div>
+          <div class="inst-pane">
+            <div class="pane-head">
+              <h4 id="w4RightTitle">Subset-A Theta-Phase Forward Sweep &amp; 2D Oscillator Fit</h4>
+              <span id="w4RightMeta">3.74 cm forward excursion · R² = +0.624</span>
+            </div>
+            <canvas id="w4RightCanvas" class="chart" height="275" aria-label="Wave-4 secondary mechanism plot"></canvas>
+            <div class="kpi-strip" id="w4Kpis"></div>
+          </div>
+        </div>
+        <div class="inst-foot">
+          <span>Every Wave-4 chart reads archived UTSW BioHPC outputs (<code>data/biohpc/exp10–12/</code>) checked by <code>build_living_paper_site.py --check</code>.</span>
+          <a href="#ch6">Browse All 21 Slides &amp; 14 Manuscript Figures ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 8: 21-SLIDE DECK & MANUSCRIPT FIGURES -->
+    <section class="chapter" id="ch6">
+      <div class="ch-kicker">Chapter 8 · Visual Deck &amp; Manuscript Figures</div>
+      <h2>21-Slide Conceptual Overview &amp; Complete BioHPC Figure Gallery (Waves 1–4)</h2>
+      <div class="prose">
+        <p>
+          Browse the complete 21-slide conceptual deck inline covering Waves 1–4 (focus the viewer and use <code>←</code> / <code>→</code> keys or click any thumbnail below), or click any of the 14 manuscript figures to inspect full-resolution plates.
         </p>
       </div>
 
-      <div class="slide-stage" id="slideStage" tabindex="0" aria-label="15-slide conceptual deck viewer. Focus and press left or right arrow keys to navigate slides.">
+      <div class="slide-stage" id="slideStage" tabindex="0" aria-label="21-slide conceptual deck viewer. Focus and press left or right arrow keys to navigate slides.">
         <div class="slide-frame">
           <img id="slideImg" src="assets/slides/slide-01.png" alt="Slide 1 preview">
         </div>
@@ -598,19 +660,19 @@
             <button class="btn" id="slidePrev" style="padding:7px 12px">← Previous</button>
             <button class="btn" id="slideNext" style="padding:7px 12px">Next →</button>
           </div>
-          <span id="slideCounter" style="font:600 .84rem var(--mono);color:var(--ink-2)">Slide 1 / 15</span>
-          <a class="btn" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf" target="_blank" rel="noopener" style="padding:7px 12px">Download 15-Slide PDF</a>
+          <span id="slideCounter" style="font:600 .84rem var(--mono);color:var(--ink-2)">Slide 1 / 21</span>
+          <a class="btn" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf" target="_blank" rel="noopener" style="padding:7px 12px">Download 21-Slide PDF</a>
         </div>
         <div class="slide-thumbs" id="slideThumbs" aria-label="Slide thumbnails"></div>
       </div>
 
-      <h3 style="font:600 1.05rem var(--sans);margin:26px 0 6px">Manuscript Figures (Click Any Plate to Zoom)</h3>
+      <h3 style="font:600 1.05rem var(--sans);margin:26px 0 6px">Manuscript Figures (14 Full-Resolution Plates · Click Any Plate to Zoom)</h3>
       <div class="fig-grid" id="figGrid"></div>
     </section>
 
-    <!-- CHAPTER 8: REFERENCES & REPRODUCIBILITY -->
+    <!-- CHAPTER 9: REFERENCES & REPRODUCIBILITY -->
     <section class="chapter" id="refs">
-      <div class="ch-kicker">Chapter 8 · Attribution, References &amp; Reproducibility</div>
+      <div class="ch-kicker">Chapter 9 · Attribution, References &amp; Reproducibility</div>
       <h2>Key References &amp; Open-Science Artifacts</h2>
       <div class="prose">
         <p>

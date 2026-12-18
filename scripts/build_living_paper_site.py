@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build and verify the self-contained public Living Paper static site in docs/.
 
-Extracts exact verified BioHPC experiment receipts (Exp 3-6B) into
-docs/data/paper-bundle.js, syncs Circuit Bench v3.1 into docs/bench/, and stages
-publication figures, 15 slide previews, and standalone PDFs into docs/assets/.
+Extracts exact verified BioHPC experiment receipts (Exp 3-12, Waves 1-4) into
+docs/data/paper-bundle.js, syncs Circuit Bench v3.2 into docs/bench/, and stages
+14 publication figures, 21 slide previews, and standalone PDFs into docs/assets/.
 
 Usage:
   python3 scripts/build_living_paper_site.py          # build / refresh docs/
@@ -519,6 +519,219 @@ def build_exp9():
     }
 
 
+def build_exp10():
+    d10 = json.loads((BIOHPC / "exp10" / "exp10_mec_heading_sweeps_results.json").read_text())
+    er = d10["summary"]["equal_rat"]
+    lags = [int(x) for x in d10["lags_ms"]]
+    deltas = [int(x) for x in d10["signed_deltas_ms"]]
+    cyc_lags = [int(x) for x in d10["cycle_lags_ms"]]
+
+    dir_idx = {}
+    for r in er["directional_lag_curves"]:
+        dir_idx[(r["state"], r["control"], int(r["lag_ms"]))] = r
+    ph_idx = defaultdict(list)
+    for r in er["theta_phase_sweeps"]:
+        ph_idx[(r["state"], r["control"])].append(r)
+    cyc_idx = {}
+    for r in er["cycle_alternation"]:
+        cyc_idx[(r["state"], r["control"], int(r["lag_ms"]))] = r
+    sw_idx = {(r["state"], r["control"]): r for r in er["sweep_summary"]}
+
+    states_out = {}
+    for st in ("high", "running", "immobile"):
+        ph_obs = sorted(ph_idx[(st, "observed")], key=lambda x: int(x["phase_bin"]))
+        ph_null = sorted(ph_idx[(st, "theta_replay")], key=lambda x: int(x["phase_bin"]))
+        sw_o = sw_idx[(st, "observed")]
+        sw_n = sw_idx[(st, "theta_replay")]
+        states_out[st] = {
+            "speedCmS": rnum(sw_o["speed_cm_s"], 2),
+            "thetaHz": rnum(sw_o["subset_a_peak_hz"], 2),
+            "forwardAmpCm": rnum(sw_o["peak_to_trough_parallel_cm"], 2),
+            "forwardNullAmpCm": rnum(sw_n["peak_to_trough_parallel_cm"], 2),
+            "profileCorrPar": rnum(sw_o["profile_corr_parallel"], 3),
+            "parThetaExcess": [rnum(dir_idx[(st, "theta_excess", l)]["cov_parallel_cm2"], 2) for l in lags],
+            "perpThetaExcess": [rnum(dir_idx[(st, "theta_excess", l)]["cov_perp_cm2"], 2) for l in lags],
+            "parSignedR": [rnum(dir_idx[(st, "observed", d)].get("r_parallel"), 4) for d in deltas],
+            "perpSignedR": [rnum(dir_idx[(st, "observed", d)].get("r_perp"), 4) for d in deltas],
+            "phaseDeg": [rnum(np.degrees(r["phase_center_rad"]), 1) for r in ph_obs],
+            "phaseParB": [rnum(r["mean_parallel_b_cm"], 3) for r in ph_obs],
+            "phaseParC": [rnum(r["mean_parallel_c_cm"], 3) for r in ph_obs],
+            "phaseParNull": [rnum(r["mean_parallel_cm"], 3) for r in ph_null],
+            "phasePerpCov": [rnum(r["shared_perp_cm2"], 2) for r in ph_obs],
+            "cycleObsPerp": [rnum(cyc_idx[(st, "observed", cl)]["r_perp"], 4) for cl in cyc_lags],
+            "cycleNullPerp": [rnum(cyc_idx[(st, "theta_replay", cl)]["r_perp"], 4) for cl in cyc_lags],
+        }
+
+    bof = d10["bounded_oscillator_fit"]
+    return {
+        "lagsMs": lags,
+        "deltasMs": deltas,
+        "cycleLagsMs": cyc_lags,
+        "states": states_out,
+        "fit": {
+            "oscR2": rnum(bof["oscillator"]["r2"], 3),
+            "oscSse": rnum(bof["oscillator"]["weighted_sse"], 3),
+            "parSignedR2": rnum(bof["oscillator"]["parallel"]["signed_r2"], 3),
+            "perpCovR2": rnum(bof["oscillator"]["perp"]["cov_r2"], 3),
+            "perpSignedR2": rnum(bof["oscillator"]["perp"]["signed_r2"], 3),
+            "parSignedPred": [rnum(x, 4) for x in bof["oscillator"]["parallel"]["signed_r"]],
+            "perpSignedPred": [rnum(x, 4) for x in bof["oscillator"]["perp"]["signed_r"]],
+            "diffR2": rnum(bof["diffusion"]["r2"], 2),
+            "diffSse": rnum(bof["diffusion"]["weighted_sse"], 2),
+            "ballR2": rnum(bof["ballistic"]["r2"], 2),
+            "ballSse": rnum(bof["ballistic"]["weighted_sse"], 2),
+        },
+    }
+
+
+def build_exp11():
+    d11 = json.loads((BIOHPC / "exp11" / "exp11_gamma_poisson_hierarchy_results.json").read_text())
+    areas_by_mode = {"full": [], "matched": []}
+    for r in d11["hierarchy_summary"]:
+        areas_by_mode[r["mode"]].append({
+            "area": r["area"],
+            "score": rnum(r["hierarchy_score"], 2),
+            "nSessions": int(r["n_sessions"]),
+            "meanUnits": rnum(r["mean_n_units"], 1),
+            "fano": rnum(r["mean_fano"], 3),
+            "phi": rnum(r["phi_pop"], 4),
+            "alpha": rnum(r["alpha"], 2),
+            "rawTilt": rnum(r["raw_residual_fpr_flatness"] * 100.0, 2),
+            "poisTilt": rnum(r["poisson_z_residual_fpr_flatness"] * 100.0, 2),
+            "nbEbTilt": rnum(r["nb_z_eb_residual_fpr_flatness"] * 100.0, 2),
+            "ansAll": rnum(r["anscombe_residual_all_auroc"], 3),
+            "ansC1": rnum(r["anscombe_residual_exact_contrast=1+spikes_auroc"], 3),
+            "nbVsAll": rnum(r["nb_vs_residual_all_auroc"], 3),
+            "nbVsC1": rnum(r["nb_vs_residual_exact_contrast=1+spikes_auroc"], 3),
+            "nbEbC1": rnum(r["nb_z_eb_residual_exact_contrast=1+spikes_auroc"], 3),
+        })
+    for m in areas_by_mode:
+        areas_by_mode[m].sort(key=lambda x: x["score"])
+
+    spearman = {}
+    for r in d11["hierarchy_correlations"]:
+        if r["metric"] in (
+            "nb_vs_residual_exact_contrast=1+spikes_auroc",
+            "nb_vs_residual_all_auroc",
+            "anscombe_residual_exact_contrast=1+spikes_auroc",
+            "anscombe_residual_all_auroc",
+        ):
+            spearman[f"{r['mode']}|{r['metric']}"] = {
+                "rho": rnum(r["rho"], 3),
+                "pExact": rnum(r["p_exact"], 4),
+            }
+
+    # VISp calibration-vs-OOD Pareto table (full_qc and good_only)
+    visp_cal = defaultdict(dict)
+    with open(BIOHPC / "exp11" / "exp11_visp_nb_calibration.csv") as f:
+        for row in csv.DictReader(f):
+            if row["session"] == "session_macro" and row["contrast"] == "pooled":
+                visp_cal[row["qc"]][row["score"]] = rnum(float(row["fpr_flatness"]) * 100.0, 2)
+    visp_ood_acc = defaultdict(lambda: ([], []))
+    with open(BIOHPC / "exp11" / "exp11_visp_nb_ood.csv") as f:
+        for row in csv.DictReader(f):
+            if row["session"] == "session_macro" and row["subset"] == "exact_contrast=1+spikes" and row["auroc"]:
+                visp_ood_acc[(row["qc"], row["score"])][0].append(float(row["auroc"]))
+                visp_ood_acc[(row["qc"], row["score"])][1].append(float(row["tpr"]) * 100.0)
+    score_order = [
+        ("raw_residual", "Raw count"),
+        ("poisson_z_residual", "Poisson-z"),
+        ("nb_z_pop_residual", "NB-z (pop)"),
+        ("nb_z_eb_residual", "NB-z (EB)"),
+        ("anscombe_residual", "Anscombe"),
+        ("nb_vs_residual", "NB-VS (arcsinh)"),
+        ("rate_conditioned_quantile_nb_vs", "Rate-q95 NB-VS"),
+    ]
+    visp_pareto = {}
+    for qc in ("full_qc", "good_only"):
+        rows_out = []
+        for sc, lab in score_order:
+            aus, tps = visp_ood_acc[(qc, sc)]
+            rows_out.append({
+                "id": sc,
+                "label": lab,
+                "tiltPP": visp_cal[qc].get(sc),
+                "aurocC1": rnum(np.mean(aus), 4) if aus else None,
+                "tprC1Pct": rnum(np.mean(tps), 1) if tps else None,
+            })
+        visp_pareto[qc] = rows_out
+
+    return {
+        "nAreas": 8,
+        "matchN": int(d11["match_n"]),
+        "areas": areas_by_mode,
+        "spearman": spearman,
+        "vispPareto": visp_pareto,
+    }
+
+
+def build_exp12():
+    d12 = json.loads((BIOHPC / "exp12" / "exp12_spiking_dh_results.json").read_text())
+    pf = d12["part_a"]["preflight"]
+    ms = [int(r["M"]) for r in pf]
+    cond_map = {}
+    for c in d12["part_a"]["conditions"]:
+        for ti, tgt in enumerate(d12["part_a"]["target_order"]):
+            cued = np.array(c["by_target_seed"]["cued"][ti], dtype=bool)
+            vac = np.array(c["by_target_seed"]["hub_peak"][ti], dtype=float) < 0.10
+            cond_map[(int(c["M"]), c["condition"], tgt)] = rnum(float(np.mean(cued & vac)) * 100.0, 2)
+    c1024 = [c for c in d12["part_a"]["contrasts"] if int(c["M"]) == 1024][0]
+
+    b_rows = {}
+    with open(BIOHPC / "exp12" / "exp12_dh6_parallel_lesion.csv") as f:
+        for row in csv.DictReader(f):
+            if row["target"] == "3254" and row["status"] == "intact":
+                b_rows[row["topology"]] = rnum(float(row["t_converge_ms"]), 1)
+    g_map = {(g["topology"], g["status"]): g for g in d12["part_b"]["graphs"]}
+    graphs_out = []
+    for topo, n_edges, nu in [("Star6", 5, 1), ("DH6", 9, 2), ("C6", 6, 3)]:
+        graphs_out.append({
+            "topology": topo,
+            "nEdges": n_edges,
+            "matchingNumber": nu,
+            "intactPct": rnum(g_map[(topo, "intact")]["nonidentity_strict_recall"] * 100.0, 1),
+            "lesionPct": rnum(g_map[(topo, "hub0_lesion")]["nonidentity_strict_recall"] * 100.0, 1),
+            "doubleSwapMs": b_rows[topo],
+        })
+
+    # Compact 0..500 ms hub traces (~63 frames, every 2nd saved stride-8 frame = 8 ms step)
+    z = np.load(BIOHPC / "exp12" / "exp12_hero_rasters.npz", allow_pickle=True)
+    t_ms = z["t"] * 1000.0
+    m500 = t_ms <= 500.5
+    t_sub = t_ms[m500][::2]
+    r_sub = z["ring_r"][:, m500, :, :][:, ::2, :, :].astype(np.float32)
+    return {
+        "nSeeds": int(d12["part_a"].get("n_seeds", 64)),
+        "elapsedS": rnum(d12.get("elapsed_s"), 2),
+        "partA": {
+            "mValues": ms,
+            "mStar": d12["part_a"].get("M_star"),
+            "offIgnPct": [rnum(r["off_ignition_rate"] * 100.0, 1) for r in pf],
+            "relayStrictPct": [rnum(r["relay_strict_recall"] * 100.0, 1) for r in pf],
+            "driftDeg": [rnum(r["bump_median_drift_deg"], 2) for r in pf],
+            "star321": [cond_map[(m, "Star4_empty_hub_buf", "321")] for m in ms],
+            "star213": [cond_map[(m, "Star4_empty_hub_buf", "213")] for m in ms],
+            "p4_213": [cond_map[(m, "P4_center_empty_buf", "213")] for m in ms],
+            "p4_321": [cond_map[(m, "P4_center_empty_buf", "321")] for m in ms],
+            "gap1024PP": rnum(c1024["star_minus_center_321"]["mean"] * 100.0, 2),
+            "inter1024PP": rnum(c1024["interaction_321_minus_213"]["mean"] * 100.0, 2),
+            "inter1024Lo": rnum(c1024["interaction_321_minus_213"]["lo"] * 100.0, 2),
+            "inter1024Hi": rnum(c1024["interaction_321_minus_213"]["hi"] * 100.0, 2),
+        },
+        "partB": {
+            "graphs": graphs_out,
+            "speedupVsStar6": rnum(b_rows["Star6"] / b_rows["DH6"], 2),
+            "traces": {
+                "tMs": [rnum(x, 1) for x in t_sub],
+                "dh6Hub0": [rnum(v, 3) for v in r_sub[0, :, 0, :].max(axis=-1)],
+                "dh6Hub1": [rnum(v, 3) for v in r_sub[0, :, 1, :].max(axis=-1)],
+                "star6Hub0": [rnum(v, 3) for v in r_sub[1, :, 0, :].max(axis=-1)],
+                "star6Hub1": [rnum(v, 3) for v in r_sub[1, :, 1, :].max(axis=-1)],
+            },
+        },
+    }
+
+
 def verify_scientific_invariants(bundle: dict):
     """Independent assertions preventing silent column/endpoint extraction bugs."""
     e4 = { (c["id"], c["eta"]): c for c in bundle["exp4"]["conditions"] }
@@ -575,6 +788,34 @@ def verify_scientific_invariants(bundle: dict):
     hi9_r60 = e9["states"]["open_field_1|high"]["signedCorr"][2]  # delta = 60 ms
     assert hi9_r60 < -0.035, f"Exp9 high 60 ms velocity corr should be strongly negative: {hi9_r60}"
 
+    # Wave-4 Exp 10 two-axis MEC sweeps & bounded oscillator fit
+    e10 = bundle["exp10"]
+    hi10 = e10["states"]["high"]
+    assert abs(hi10["forwardAmpCm"] - 3.74) < 0.05, f"Exp10 forwardAmp wrong: {hi10['forwardAmpCm']}"
+    idx120 = e10["lagsMs"].index(120)
+    assert hi10["perpThetaExcess"][idx120] > 2.8 * hi10["parThetaExcess"][idx120], "Exp10 120 ms perp/par split wrong"
+    assert hi10["cycleObsPerp"][2] > hi10["cycleObsPerp"][1] * 1.35, "Exp10 240 ms lateral rebound wrong"
+    assert abs(e10["fit"]["oscR2"] - 0.624) < 0.01 and e10["fit"]["diffR2"] < -2.0, f"Exp10 fit wrong: {e10['fit']}"
+
+    # Wave-4 Exp 11 Gamma-Poisson calibration & 8-area visual hierarchy
+    e11 = bundle["exp11"]
+    assert len(e11["areas"]["full"]) == 8 and len(e11["areas"]["matched"]) == 8
+    assert all(a["alpha"] > 3.5 for a in e11["areas"]["full"]), "All 8 visual areas must satisfy alpha > 1"
+    sp_c1 = e11["spearman"]["full|nb_vs_residual_exact_contrast=1+spikes_auroc"]
+    assert abs(sp_c1["rho"] - 0.786) < 0.005 and sp_c1["pExact"] < 0.03, f"Exp11 Spearman wrong: {sp_c1}"
+    p_eb = [r for r in e11["vispPareto"]["full_qc"] if r["id"] == "nb_z_eb_residual"][0]
+    p_ans = [r for r in e11["vispPareto"]["full_qc"] if r["id"] == "anscombe_residual"][0]
+    assert abs(p_eb["tiltPP"] - 4.06) < 0.1 and abs(p_ans["aurocC1"] - 0.9714) < 0.002
+
+    # Wave-4 Exp 12 spiking phase boundaries & 6-ring DoubleHub DH6
+    e12 = bundle["exp12"]
+    assert e12["partA"]["offIgnPct"][0] > 90.0 and all(v == 0.0 for v in e12["partA"]["offIgnPct"][1:])
+    assert abs(e12["partA"]["star321"][-1] - 98.44) < 0.1 and abs(e12["partA"]["p4_321"][-1] - 6.25) < 0.1
+    assert abs(e12["partA"]["inter1024PP"] - 82.81) < 0.1
+    g12 = {g["topology"]: g for g in e12["partB"]["graphs"]}
+    assert g12["Star6"]["lesionPct"] == 0.0 and g12["DH6"]["lesionPct"] == 100.0 and g12["C6"]["lesionPct"] == 100.0
+    assert abs(g12["DH6"]["doubleSwapMs"] - 164.0) < 1.0 and abs(g12["Star6"]["doubleSwapMs"] - 374.0) < 1.0
+
 
 def sync_assets():
     bench_dst = DOCS / "bench"
@@ -596,6 +837,9 @@ def sync_assets():
         REPO / "figures" / "biohpc" / "fig_biohpc_7_bistable_vacancy.png",
         REPO / "figures" / "biohpc" / "fig_biohpc_8_v1_calibrated_ood.png",
         REPO / "figures" / "biohpc" / "fig_biohpc_9_mec_theta_vs_momentum.png",
+        REPO / "figures" / "biohpc" / "fig_biohpc_10_mec_heading_sweeps.png",
+        REPO / "figures" / "biohpc" / "fig_biohpc_11_gamma_poisson_hierarchy.png",
+        REPO / "figures" / "biohpc" / "fig_biohpc_12_spiking_and_dh6.png",
     ]:
         shutil.copy2(src, fig_dst / src.name)
 
@@ -631,7 +875,7 @@ def main():
     args = ap.parse_args()
 
     bundle = {
-        "version": "2.0",
+        "version": "3.0",
         "exp4": build_exp4(),
         "exp6": build_exp6(),
         "exp5": build_exp5(),
@@ -639,6 +883,9 @@ def main():
         "exp7": build_exp7(),
         "exp8": build_exp8(),
         "exp9": build_exp9(),
+        "exp10": build_exp10(),
+        "exp11": build_exp11(),
+        "exp12": build_exp12(),
     }
     verify_scientific_invariants(bundle)
     js_payload = "globalThis.PAPER_DATA = " + json.dumps(bundle, separators=(",", ":")) + ";\n"

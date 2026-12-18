@@ -1439,10 +1439,370 @@
   renderW3SubControls();
 
   /* =========================================================================
-   * 6. 15-SLIDE DECK VIEWER (SCOPED KEYBOARD), FIGURE LIGHTBOX & BIBTEX COPY
+   * 5C. WAVE-4 INTERACTIVE BENCH (EXP 10, EXP 11 & EXP 12)
+   * ========================================================================= */
+  let w4Tab = 'exp10';
+  let w4Exp10State = 'high';
+  let w4Exp11Mode = 'matched';
+  let w4Exp12Part = 'partA';
+
+  function renderW4SubControls() {
+    const box = $('w4SubControls');
+    if (!box) return;
+    let items = [];
+    if (w4Tab === 'exp10') {
+      items = [
+        { id: 'high', label: 'Fast (45 cm/s)' },
+        { id: 'running', label: 'All Running (36)' },
+        { id: 'immobile', label: 'Immobile (<2.5)' },
+      ];
+    } else if (w4Tab === 'exp11') {
+      items = [
+        { id: 'matched', label: '8 Areas (N=50)' },
+        { id: 'full', label: '8 Areas (Full)' },
+        { id: 'pareto', label: 'VISp NB Pareto' },
+      ];
+    } else {
+      items = [
+        { id: 'partA', label: 'Part A · Spiking M' },
+        { id: 'partB', label: 'Part B · 6-Ring DH6' },
+      ];
+    }
+    box.innerHTML = '';
+    items.forEach(it => {
+      const b = document.createElement('button');
+      const active = (w4Tab === 'exp10' && w4Exp10State === it.id)
+        || (w4Tab === 'exp11' && w4Exp11Mode === it.id)
+        || (w4Tab === 'exp12' && w4Exp12Part === it.id);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (active) b.className = 'teal-active';
+      b.textContent = it.label;
+      b.onclick = () => {
+        if (w4Tab === 'exp10') w4Exp10State = it.id;
+        else if (w4Tab === 'exp11') w4Exp11Mode = it.id;
+        else w4Exp12Part = it.id;
+        renderW4SubControls();
+        paintWave4();
+      };
+      box.appendChild(b);
+    });
+  }
+
+  function paintWave4() {
+    if (!$('w4LeftCanvas') || !D.exp10) return;
+    const L = prep('w4LeftCanvas', 275), R = prep('w4RightCanvas', 275);
+    if (!L || !R) return;
+    const gl = L.g, gr = R.g;
+
+    if (w4Tab === 'exp10') {
+      const e10 = D.exp10, st = e10.states[w4Exp10State], fit = e10.fit;
+      $('w4Title').textContent = 'Exp 10 · Heading-Aligned Two-Axis MEC Sweeps (8.16 Hz Forward vs 4.1 Hz Lateral)';
+      $('w4LeftTitle').textContent = `Theta-Excess Lag Curves: Parallel ∥ vs Perpendicular ⊥ (${w4Exp10State.toUpperCase()}, ${st.speedCmS} cm/s)`;
+      $('w4LeftMeta').textContent = '∥ peaks 60/160 ms (trough 120 ms) · ⊥ peaks 100–120 ms';
+      $('w4RightTitle').textContent = 'Subset-A Theta-Phase Forward Sweep e∥(φ_θ) & Cycle Rebound';
+      $('w4RightMeta').textContent = `2D Bounded Oscillator R² = +${fit.oscR2.toFixed(3)} (vs ${fit.diffR2} / ${fit.ballR2})`;
+
+      const pL = 46, pR = 20, pT = 22, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
+      const sx = ms => pL + ((ms - 10) / 230) * pw;
+      const sy = v => pT + (1 - v / 32) * ph;
+      [0, 10, 20, 30].forEach(v => {
+        const y = sy(v);
+        gl.strokeStyle = COL.grid; gl.beginPath(); gl.moveTo(pL, y); gl.lineTo(L.w - pR, y); gl.stroke();
+        txt(gl, pL - 6, y + 3.5, `${v}`, COL.muted, 'right', 9.5, false, true);
+      });
+      [60, 120].forEach((ms, idx) => {
+        gl.save(); gl.setLineDash([4, 3]); gl.strokeStyle = idx === 0 ? COL.verm : COL.cobalt; gl.lineWidth = 1.2;
+        gl.beginPath(); gl.moveTo(sx(ms), pT); gl.lineTo(sx(ms), L.h - pB); gl.stroke(); gl.restore();
+      });
+      const drawLag = (arr, col) => {
+        gl.strokeStyle = col; gl.lineWidth = 2.3; gl.beginPath();
+        arr.forEach((v, i) => { const x = sx(e10.lagsMs[i]), y = sy(v); i ? gl.lineTo(x, y) : gl.moveTo(x, y); });
+        gl.stroke();
+        arr.forEach((v, i) => { gl.fillStyle = col; gl.beginPath(); gl.arc(sx(e10.lagsMs[i]), sy(v), 3.1, 0, Math.PI * 2); gl.fill(); });
+      };
+      drawLag(st.parThetaExcess, COL.verm);
+      drawLag(st.perpThetaExcess, COL.cobalt);
+      [20, 60, 120, 180, 240].forEach(ms => txt(gl, sx(ms), L.h - 12, `${ms} ms`, COL.muted, 'center', 9.5, false, true));
+      txt(gl, L.w - pR - 4, pT + 12, '● Parallel ∥ (8.16 Hz)', COL.verm, 'right', 9.5, true);
+      txt(gl, L.w - pR - 4, pT + 26, '● Perpendicular ⊥ (~4.1 Hz)', COL.cobalt, 'right', 9.5, true);
+
+      const rL = 46, rR = 20, rT = 22, rB = 34, rw = R.w - rL - rR, rh = R.h - rT - rB;
+      const sxp = deg => rL + ((deg + 180) / 360) * rw;
+      const syp = cm => rT + (1 - (cm + 1.0) / 5.0) * rh;
+      [-1, 0, 1, 2, 3, 4].forEach(v => {
+        const y = syp(v);
+        gr.strokeStyle = v === 0 ? COL.ink2 : COL.grid; gr.beginPath(); gr.moveTo(rL, y); gr.lineTo(R.w - rR, y); gr.stroke();
+        txt(gr, rL - 6, y + 3.5, `${v}`, COL.muted, 'right', 9.5, false, true);
+      });
+      const drawPh = (arr, col, dash) => {
+        gr.save(); if (dash) gr.setLineDash([4, 3]);
+        gr.strokeStyle = col; gr.lineWidth = dash ? 1.8 : 2.2; gr.beginPath();
+        arr.forEach((v, i) => { const x = sxp(st.phaseDeg[i]), y = syp(v); i ? gr.lineTo(x, y) : gr.moveTo(x, y); });
+        gr.stroke(); gr.restore();
+        if (!dash) arr.forEach((v, i) => { gr.fillStyle = col; gr.beginPath(); gr.arc(sxp(st.phaseDeg[i]), syp(v), 3.1, 0, Math.PI * 2); gr.fill(); });
+      };
+      drawPh(st.phaseParNull, COL.muted, true);
+      drawPh(st.phaseParB, COL.verm, false);
+      drawPh(st.phaseParC, COL.ochre, true);
+      [-180, -90, 0, 90, 180].forEach(d => txt(gr, sxp(d), R.h - 12, `${d}°`, COL.muted, 'center', 9, false, true));
+      txt(gr, R.w - rR - 4, rT + 12, `● Split B / -- Split C (r=${st.profileCorrPar.toFixed(2)})`, COL.verm, 'right', 9.2, true);
+      txt(gr, R.w - rR - 4, rT + 25, `-- θ-replay null (${st.forwardNullAmpCm} cm)`, COL.muted, 'right', 9.2, true);
+
+      const idx120 = e10.lagsMs.indexOf(120);
+      const ratio120 = st.perpThetaExcess[idx120] / Math.max(0.01, st.parThetaExcess[idx120]);
+      const cyc = st.cycleObsPerp;
+      $('w4Readout').textContent = `In ${w4Exp10State} (${st.speedCmS} cm/s): forward theta sweep spans ${st.forwardAmpCm} cm (null ${st.forwardNullAmpCm} cm); at 120 ms perpendicular excess is ${ratio120.toFixed(2)}× parallel (${st.perpThetaExcess[idx120]} vs ${st.parThetaExcess[idx120]} cm²), and lateral position correlation shifts ${cyc[0].toFixed(3)} → ${cyc[1].toFixed(3)} (1θ) → ${cyc[2].toFixed(3)} (2θ).`;
+      $('w4Kpis').innerHTML = `
+        <div class="kpi"><span>Forward Sweep</span><strong class="teal">${st.forwardAmpCm} cm</strong></div>
+        <div class="kpi"><span>⊥ / ∥ at 120 ms</span><strong>${ratio120.toFixed(2)}×</strong></div>
+        <div class="kpi"><span>2θ Lateral r</span><strong>${cyc[1].toFixed(3)}→${cyc[2].toFixed(3)}</strong></div>
+        <div class="kpi"><span>2D Osc R²</span><strong class="teal">+${fit.oscR2.toFixed(3)}</strong></div>`;
+    } else if (w4Tab === 'exp11') {
+      const e11 = D.exp11;
+      $('w4Title').textContent = 'Exp 11 · Gamma–Poisson Calibration Trade-Off & 8-Area Visual Hierarchy';
+      if (w4Exp11Mode === 'pareto') {
+        const rows = e11.vispPareto.full_qc;
+        $('w4LeftTitle').textContent = 'VISp Calibration vs OOD Power Pareto (Exact c=1 + Spikes, 5 Sessions)';
+        $('w4LeftMeta').textContent = 'Lower tilt (left) + higher AUROC (top) = better';
+        $('w4RightTitle').textContent = 'VISp Exact-Matched AUROC & Calibrated TPR@5%FPR by Detector';
+        $('w4RightMeta').textContent = 'Quadratic NB-z flattens FPR but shrinks high-rate OOD';
+
+        const pL = 48, pR = 24, pT = 22, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
+        const sx = tilt => pL + (tilt / 14) * pw;
+        const sy = au => pT + (1 - (au - 0.62) / 0.43) * ph;
+        [0.65, 0.75, 0.85, 0.95].forEach(v => {
+          const y = sy(v);
+          gl.strokeStyle = COL.grid; gl.beginPath(); gl.moveTo(pL, y); gl.lineTo(L.w - pR, y); gl.stroke();
+          txt(gl, pL - 6, y + 3.5, v.toFixed(2), COL.muted, 'right', 9.5, false, true);
+        });
+        [2, 5, 8, 11, 14].forEach(v => txt(gl, sx(v), L.h - 12, `${v} pp`, COL.muted, 'center', 9, false, true));
+        const colMap = { raw_residual: COL.muted, poisson_z_residual: COL.cobalt, nb_z_pop_residual: COL.plum, nb_z_eb_residual: COL.verm, anscombe_residual: COL.teal, nb_vs_residual: COL.ochre, rate_conditioned_quantile_nb_vs: COL.ink };
+        const offMap = {
+          anscombe_residual: [-8, -10, 'right', false],
+          poisson_z_residual: [-8, 3, 'right', false],
+          rate_conditioned_quantile_nb_vs: [-8, 12, 'right', false],
+          raw_residual: [-8, 28, 'right', true],
+          nb_vs_residual: [-8, 43, 'right', true],
+          nb_z_eb_residual: [9, -6, 'left', false],
+          nb_z_pop_residual: [9, 9, 'left', false],
+        };
+        rows.forEach(r => {
+          const x = sx(r.tiltPP), y = sy(r.aurocC1), c = colMap[r.id] || COL.ink;
+          gl.fillStyle = c; gl.beginPath(); gl.arc(x, y, 4.8, 0, Math.PI * 2); gl.fill();
+          const [dx, dy, al, leader] = offMap[r.id] || [8, 3, 'left', false];
+          if (leader) {
+            gl.save(); gl.strokeStyle = c; gl.globalAlpha = 0.55; gl.lineWidth = 1;
+            gl.beginPath(); gl.moveTo(x, y + 4); gl.lineTo(x + dx + 2, y + dy - 3); gl.stroke(); gl.restore();
+          }
+          txt(gl, x + dx, y + dy, r.label, c, al, 8.9, true);
+        });
+
+        const bL = 108, bR = 46, bT = 22, bB = 16, bw = R.w - bL - bR, bh = (R.h - bT - bB) / rows.length;
+        txt(gr, bL, 12, 'Dark = AUROC · Light = Calibrated TPR@5%FPR', COL.muted, 'left', 9.2, true);
+        rows.forEach((r, i) => {
+          const y = bT + i * bh, c = colMap[r.id] || COL.ink;
+          txt(gr, bL - 6, y + bh / 2 + 2, r.label, COL.ink, 'right', 9.4, true);
+          gr.fillStyle = c; gr.fillRect(bL, y + 3, bw * r.aurocC1, (bh - 8) * 0.52);
+          gr.globalAlpha = 0.40; gr.fillRect(bL, y + 3 + (bh - 8) * 0.56, bw * (r.tprC1Pct / 100), (bh - 8) * 0.44); gr.globalAlpha = 1;
+          txt(gr, bL + bw * r.aurocC1 + 4, y + 3 + (bh - 8) * 0.42, r.aurocC1.toFixed(3), COL.ink, 'left', 8.8, true, true);
+          txt(gr, bL + bw * (r.tprC1Pct / 100) + 4, y + 3 + (bh - 8) * 0.96, `${r.tprC1Pct.toFixed(0)}%`, COL.muted, 'left', 8.5, false, true);
+        });
+        $('w4Readout').textContent = 'VISp Pareto trade-off: NB-z (EB) slashes contrast-FPR tilt 3.1× (12.33 → 4.06 pp; 1.87 pp at N=50) but quadratic variance standardization drops OOD AUROC to 0.681; concave Anscombe (0.971 / 70.4% TPR) and Rate-q95 NB-VS (0.953 / 72.7% TPR) preserve full OOD power.';
+        $('w4Kpis').innerHTML = `
+          <div class="kpi"><span>NB-z EB Tilt</span><strong class="teal">4.06 pp</strong></div>
+          <div class="kpi"><span>NB-z EB AUROC</span><strong class="verm">0.681</strong></div>
+          <div class="kpi"><span>Anscombe AUROC</span><strong class="teal">0.971</strong></div>
+          <div class="kpi"><span>Rate-q95 NB-VS</span><strong class="teal">72.7% TPR</strong></div>`;
+      } else {
+        const mode = w4Exp11Mode, areas = e11.areas[mode];
+        const spC1 = e11.spearman[`${mode}|nb_vs_residual_exact_contrast=1+spikes_auroc`];
+        const spAll = e11.spearman[`${mode}|nb_vs_residual_all_auroc`];
+        $('w4LeftTitle').textContent = `Subspace OOD AUROC Along 8-Area Visual Hierarchy (${mode === 'matched' ? 'N=50 Matched' : 'Full Populations'})`;
+        $('w4LeftMeta').textContent = `NB-VS c=1 ρ = +${spC1.rho.toFixed(3)} (p = ${spC1.pExact.toFixed(4)})`;
+        $('w4RightTitle').textContent = 'Gamma–Poisson Shape α̂ = 1/φ > 1 & NB-z EB Tilt Across All 8 Areas';
+        $('w4RightMeta').textContent = 'Every area sits strictly inside Theorem 0 finite-clock regime (α > 1)';
+
+        const pL = 46, pR = 20, pT = 22, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
+        const sx = sc => pL + ((sc + 0.58) / 1.08) * pw;
+        const sy = au => pT + (1 - (au - 0.60) / 0.42) * ph;
+        [0.65, 0.75, 0.85, 0.95].forEach(v => {
+          const y = sy(v);
+          gl.strokeStyle = COL.grid; gl.beginPath(); gl.moveTo(pL, y); gl.lineTo(L.w - pR, y); gl.stroke();
+          txt(gl, pL - 6, y + 3.5, v.toFixed(2), COL.muted, 'right', 9.5, false, true);
+        });
+        const drawH = (key, col, dash) => {
+          gl.save(); if (dash) gl.setLineDash([4, 3]);
+          gl.strokeStyle = col; gl.lineWidth = 2.1; gl.beginPath();
+          areas.forEach((a, i) => { const x = sx(a.score), y = sy(a[key]); i ? gl.lineTo(x, y) : gl.moveTo(x, y); });
+          gl.stroke(); gl.restore();
+          areas.forEach(a => {
+            const x = sx(a.score), y = sy(a[key]);
+            gl.fillStyle = col; gl.beginPath(); gl.arc(x, y, 3.6, 0, Math.PI * 2); gl.fill();
+          });
+        };
+        drawH('ansC1', COL.teal, false);
+        drawH('nbVsC1', COL.cobalt, true);
+        drawH('ansAll', COL.ochre, false);
+        areas.forEach(a => {
+          const below = (a.area === 'VISrl' || a.area === 'LP');
+          const yLab = below ? sy(Math.min(a.ansAll, a.nbVsC1)) + 15 : sy(a.ansC1) - 10;
+          const xOff = a.area === 'VISrl' ? 4 : (a.area === 'VISal' ? -4 : 0);
+          txt(gl, sx(a.score) + xOff, yLab, a.area, COL.ink, 'center', 8.8, true);
+        });
+        [-0.5, -0.2, 0.1, 0.4].forEach(v => txt(gl, sx(v), L.h - 12, v.toFixed(1), COL.muted, 'center', 9, false, true));
+        txt(gl, L.w - pR - 4, L.h - pB - 28, '● Anscombe c=1', COL.teal, 'right', 9.0, true);
+        txt(gl, L.w - pR - 4, L.h - pB - 16, '-- NB-VS c=1', COL.cobalt, 'right', 9.0, true);
+        txt(gl, L.w - pR - 4, L.h - pB - 4, '● Anscombe all', COL.ochre, 'right', 9.0, true);
+
+        const bL = 56, bR = 46, bT = 22, bB = 18, bw = R.w - bL - bR, bh = (R.h - bT - bB) / areas.length;
+        txt(gr, bL, 12, 'Teal = Implied Gamma α̂ (all > 1) · Right = NB-z EB tilt', COL.muted, 'left', 9.0, true);
+        areas.forEach((a, i) => {
+          const y = bT + i * bh;
+          txt(gr, bL - 6, y + bh / 2 + 2, a.area, COL.ink, 'right', 9.5, true);
+          gr.fillStyle = (a.area === 'LGd' || a.area === 'LP') ? COL.slate : COL.teal;
+          gr.fillRect(bL, y + 4, bw * (a.alpha / 11.5), bh - 9);
+          txt(gr, bL + bw * (a.alpha / 11.5) + 5, y + bh / 2 + 2, `α=${a.alpha.toFixed(1)}`, COL.ink, 'left', 8.8, true, true);
+          txt(gr, R.w - 4, y + bh / 2 + 2, `${a.nbEbTilt.toFixed(1)}pp`, COL.cobalt, 'right', 8.8, true, true);
+        });
+        const lgd = areas.find(a => a.area === 'LGd'), am = areas.find(a => a.area === 'VISam');
+        $('w4Readout').textContent = `Across 8 visual areas (${mode === 'matched' ? 'N=50 count-matched' : 'full populations'}), subspace OOD AUROC climbs from thalamus LGd (${lgd.ansAll} all / ${lgd.ansC1} c=1) to higher cortex VISam (${am.ansAll} / ${am.ansC1}; NB-VS c=1 Spearman ρ = +${spC1.rho.toFixed(3)}, p = ${spC1.pExact.toFixed(4)}).`;
+        $('w4Kpis').innerHTML = `
+          <div class="kpi"><span>LGd Thalamus</span><strong>${lgd.ansC1.toFixed(3)}</strong></div>
+          <div class="kpi"><span>VISam Highest</span><strong class="teal">${am.ansC1.toFixed(3)}</strong></div>
+          <div class="kpi"><span>Spearman c=1</span><strong class="teal">ρ=+${spC1.rho.toFixed(3)}</strong></div>
+          <div class="kpi"><span>Spearman All</span><strong>ρ=+${spAll.rho.toFixed(3)}</strong></div>`;
+      }
+    } else {
+      const e12 = D.exp12;
+      $('w4Title').textContent = 'Exp 12 · Spiking Bistable Phase Boundaries (M=1..1024) & 6-Ring DoubleHub DH6';
+      if (w4Exp12Part === 'partA') {
+        const pa = e12.partA, ms = pa.mValues;
+        $('w4LeftTitle').textContent = 'Two Spiking Boundaries: OFF Barrier (M≥4) vs Goldstone Drift (1/√M)';
+        $('w4LeftMeta').textContent = '40 Hz peak + 0.5 Hz bg · 128×M neurons/ring · 64 seeds';
+        $('w4RightTitle').textContent = '4-Ring Spiking Strict Recall: Star4 vs P4 Center on 213 & 321';
+        $('w4RightMeta').textContent = `M=1024: +${pa.gap1024PP.toFixed(1)} pp gap · +${pa.inter1024PP.toFixed(1)} pp interaction`;
+
+        const pL = 44, pR = 20, pT = 22, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
+        const sx = i => pL + (i / (ms.length - 1)) * pw;
+        const sy = v => pT + (1 - v / 134) * ph;
+        [0, 25, 50, 75, 100].forEach(v => {
+          const y = sy(v);
+          gl.strokeStyle = COL.grid; gl.beginPath(); gl.moveTo(pL, y); gl.lineTo(L.w - pR, y); gl.stroke();
+          txt(gl, pL - 6, y + 3.5, `${v}`, COL.muted, 'right', 9.2, false, true);
+        });
+        const drawM = (arr, col, dash) => {
+          gl.save(); if (dash) gl.setLineDash([4, 3]);
+          gl.strokeStyle = col; gl.lineWidth = 2.2; gl.beginPath();
+          arr.forEach((v, i) => { const x = sx(i), y = sy(v); i ? gl.lineTo(x, y) : gl.moveTo(x, y); });
+          gl.stroke(); gl.restore();
+          arr.forEach((v, i) => { gl.fillStyle = col; gl.beginPath(); gl.arc(sx(i), sy(v), 3.3, 0, Math.PI * 2); gl.fill(); });
+        };
+        drawM(pa.offIgnPct, COL.verm, false);
+        drawM(pa.relayStrictPct, COL.teal, false);
+        drawM(pa.driftDeg, COL.cobalt, true);
+        ms.forEach((m, i) => txt(gl, sx(i), L.h - 12, `M=${m}`, COL.muted, 'center', 9, false, true));
+        txt(gl, pL + pw * 0.48, pT + 8, '● OFF ignitions (%)', COL.verm, 'center', 8.9, true);
+        txt(gl, pL + pw * 0.48, pT + 20, '● 2 s relay recall (%)', COL.teal, 'center', 8.9, true);
+        txt(gl, pL + pw * 0.48, pT + 32, '-- 2 s drift (°)', COL.cobalt, 'center', 8.9, true);
+
+        const rL = 44, rR = 20, rT = 22, rB = 34, rw = R.w - rL - rR, rh = R.h - rT - rB;
+        const sxr = i => rL + (i / (ms.length - 1)) * rw;
+        const syr = v => rT + (1 - v / 110) * rh;
+        [0, 25, 50, 75, 100].forEach(v => {
+          const y = syr(v);
+          gr.strokeStyle = COL.grid; gr.beginPath(); gr.moveTo(rL, y); gr.lineTo(R.w - rR, y); gr.stroke();
+          txt(gr, rL - 6, y + 3.5, `${v}%`, COL.muted, 'right', 9.2, false, true);
+        });
+        const drawR = (arr, col, dash) => {
+          gr.save(); if (dash) gr.setLineDash([4, 3]);
+          gr.strokeStyle = col; gr.lineWidth = 2.2; gr.beginPath();
+          arr.forEach((v, i) => { const x = sxr(i), y = syr(v); i ? gr.lineTo(x, y) : gr.moveTo(x, y); });
+          gr.stroke(); gr.restore();
+          arr.forEach((v, i) => { gr.fillStyle = col; gr.beginPath(); gr.arc(sxr(i), syr(v), 3.3, 0, Math.PI * 2); gr.fill(); });
+        };
+        drawR(pa.star321, COL.teal, false);
+        drawR(pa.star213, '#14b8a6', true);
+        drawR(pa.p4_213, COL.cobalt, false);
+        drawR(pa.p4_321, COL.verm, false);
+        ms.forEach((m, i) => txt(gr, sxr(i), R.h - 12, `M=${m}`, COL.muted, 'center', 9, false, true));
+        txt(gr, rL + 6, rT + 12, '● Star4 321 (98.4%)', COL.teal, 'left', 9.0, true);
+        txt(gr, rL + 6, rT + 25, '● P4 213 (89.1%)', COL.cobalt, 'left', 9.0, true);
+        txt(gr, rL + 6, rT + 38, '● P4 321 (6.2%)', COL.verm, 'left', 9.0, true);
+
+        $('w4Readout').textContent = `Two separated spiking thresholds: OFF-basin shot-noise stability holds for all M ≥ 4 (0/64 ignitions), while Goldstone drift falls as 1/√M (74.8° → 4.5°). At M=1024, Star4 hits 98.4% on both 213 and 321 vs P4 89.1% (213) / 6.25% (321) (+${pa.inter1024PP.toFixed(1)} pp interaction; P4 213 missed 90% cutoff by 1 seed: 57/64).`;
+        $('w4Kpis').innerHTML = `
+          <div class="kpi"><span>OFF Barrier</span><strong class="teal">M ≥ 4 (0%)</strong></div>
+          <div class="kpi"><span>M=1024 Drift</span><strong>4.54°</strong></div>
+          <div class="kpi"><span>Star4 · 321</span><strong class="teal">98.4%</strong></div>
+          <div class="kpi"><span>Interaction</span><strong class="teal">+${pa.inter1024PP.toFixed(1)} pp</strong></div>`;
+      } else {
+        const pb = e12.partB, tr = pb.traces, gs = pb.graphs;
+        $('w4LeftTitle').textContent = '6-Ring Double-Swap (23)(45) Hub Traces: DH6 (164 ms) vs Star6 (374 ms)';
+        $('w4LeftMeta').textContent = `${pb.speedupVsStar6}× physical speedup via 2 concurrent hubs`;
+        $('w4RightTitle').textContent = 'All 23 Non-Identity S₄ Permutations: Intact vs Hub-0 Lesion';
+        $('w4RightMeta').textContent = 'DH6 retains 100% survival vs 0% for Star6';
+
+        const pL = 42, pR = 16, pT = 22, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
+        const sx = ms => pL + (ms / 500) * pw;
+        const sy = v => pT + (1 - v / 1.15) * ph;
+        [0, 0.5, 1.0].forEach(v => {
+          const y = sy(v);
+          gl.strokeStyle = COL.grid; gl.beginPath(); gl.moveTo(pL, y); gl.lineTo(L.w - pR, y); gl.stroke();
+          txt(gl, pL - 6, y + 3.5, v.toFixed(1), COL.muted, 'right', 9.2, false, true);
+        });
+        const drawTr = (arr, col, dash) => {
+          gl.save(); if (dash) gl.setLineDash([4, 3]);
+          gl.strokeStyle = col; gl.lineWidth = 2.1; gl.beginPath();
+          arr.forEach((v, i) => { const x = sx(tr.tMs[i]), y = sy(v); i ? gl.lineTo(x, y) : gl.moveTo(x, y); });
+          gl.stroke(); gl.restore();
+        };
+        drawTr(tr.star6Hub0, COL.verm, false);
+        drawTr(tr.dh6Hub0, COL.teal, false);
+        drawTr(tr.dh6Hub1, COL.cobalt, true);
+        [[164, COL.teal, 'DH6 164ms'], [374, COL.verm, 'Star6 374ms']].forEach(([ms, col, lab]) => {
+          gl.save(); gl.setLineDash([3, 3]); gl.strokeStyle = col; gl.beginPath(); gl.moveTo(sx(ms), pT); gl.lineTo(sx(ms), L.h - pB); gl.stroke(); gl.restore();
+          txt(gl, sx(ms) + 4, pT + 14, lab, col, 'left', 9.0, true);
+        });
+        [0, 100, 200, 300, 400, 500].forEach(ms => txt(gl, sx(ms), L.h - 12, `${ms} ms`, COL.muted, 'center', 9, false, true));
+
+        const bL = 94, bR = 64, bT = 26, bB = 20, bw = R.w - bL - bR, bh = (R.h - bT - bB) / gs.length;
+        txt(gr, bL, 14, 'Dark = Intact S₄ · Teal = Hub-0 Lesion · Right = Lock ms', COL.muted, 'left', 9.0, true);
+        gs.forEach((g0, i) => {
+          const y = bT + i * bh;
+          txt(gr, bL - 8, y + bh / 2 + 2, `${g0.topology} (ν=${g0.matchingNumber})`, COL.ink, 'right', 10, true);
+          gr.fillStyle = COL.ink; gr.fillRect(bL, y + 6, bw * (g0.intactPct / 100), (bh - 14) * 0.46);
+          gr.fillStyle = g0.lesionPct > 0 ? COL.teal : COL.verm;
+          gr.fillRect(bL, y + 6 + (bh - 14) * 0.54, Math.max(4, bw * (g0.lesionPct / 100)), (bh - 14) * 0.46);
+          txt(gr, R.w - 4, y + bh / 2 - 4, `${g0.lesionPct.toFixed(0)}% surv`, g0.lesionPct > 0 ? COL.teal : COL.verm, 'right', 9.2, true, true);
+          txt(gr, R.w - 4, y + bh / 2 + 10, `${g0.doubleSwapMs.toFixed(0)} ms`, COL.ochre, 'right', 9.2, true, true);
+        });
+        $('w4Readout').textContent = `6-ring bistable S₄ routing (64 seeds × 24 permutations): intact Star6, DH6, and C6 all reach 100% strict recall. On commuting double-swap (23)(45), DH6 parallelizes across both hubs (164 vs 374 ms = ${pb.speedupVsStar6}× faster) and survives Hub-0 silencing at 100% (23/23 vs 0% for Star6).`;
+        $('w4Kpis').innerHTML = `
+          <div class="kpi"><span>DH6 Speedup</span><strong class="teal">${pb.speedupVsStar6}×</strong></div>
+          <div class="kpi"><span>DH6 Lock</span><strong class="teal">164 ms</strong></div>
+          <div class="kpi"><span>Star6 Lesion</span><strong class="verm">0.0%</strong></div>
+          <div class="kpi"><span>DH6 Lesion</span><strong class="teal">100.0%</strong></div>`;
+      }
+    }
+  }
+
+  ['Exp10', 'Exp11', 'Exp12'].forEach(tag => {
+    const el = $('w4Tab' + tag);
+    if (!el) return;
+    el.onclick = () => {
+      w4Tab = tag.toLowerCase();
+      setPressed(['w4TabExp10', 'w4TabExp11', 'w4TabExp12'], 'w4Tab' + tag);
+      renderW4SubControls();
+      paintWave4();
+    };
+  });
+  renderW4SubControls();
+
+  /* =========================================================================
+   * 6. 21-SLIDE DECK VIEWER (SCOPED KEYBOARD), FIGURE LIGHTBOX & BIBTEX COPY
    * ========================================================================= */
   let slideIdx = 1;
-  const totalSlides = 15, thumbBox = $('slideThumbs');
+  const totalSlides = 21, thumbBox = $('slideThumbs');
   for (let i = 1; i <= totalSlides; i++) {
     const num = String(i).padStart(2, '0');
     const btn = document.createElement('button');
@@ -1479,7 +1839,10 @@
     { tag: 'BioHPC Exp 6', title: '100×-Contrast Rings & Optotagged Mouse V1', src: 'assets/figures/fig_biohpc_6_epv_manifold_ood.png' },
     { tag: 'Wave-3 Exp 7', title: 'Subcritical Bistable Physical Vacancy (100% Star4)', src: 'assets/figures/fig_biohpc_7_bistable_vacancy.png' },
     { tag: 'Wave-3 Exp 8', title: 'Variance-Stabilized V1 OOD & Strict good-Only QC', src: 'assets/figures/fig_biohpc_8_v1_calibrated_ood.png' },
-    { tag: 'Wave-3 Exp 9', title: 'MEC 60 ms Peak: Collective Reversing Sweep vs Momentum', src: 'assets/figures/fig_biohpc_9_mec_theta_vs_momentum.png' }
+    { tag: 'Wave-3 Exp 9', title: 'MEC 60 ms Peak: Collective Reversing Sweep vs Momentum', src: 'assets/figures/fig_biohpc_9_mec_theta_vs_momentum.png' },
+    { tag: 'Wave-4 Exp 10', title: 'Two-Axis MEC Sweeps (8.16 Hz Forward vs 4.1 Hz Lateral)', src: 'assets/figures/fig_biohpc_10_mec_heading_sweeps.png' },
+    { tag: 'Wave-4 Exp 11', title: 'Gamma–Poisson Calibration & 8-Area Visual Hierarchy', src: 'assets/figures/fig_biohpc_11_gamma_poisson_hierarchy.png' },
+    { tag: 'Wave-4 Exp 12', title: 'Spiking Phase Boundaries (M=1..1024) & 6-Ring DoubleHub DH6', src: 'assets/figures/fig_biohpc_12_spiking_and_dh6.png' }
   ];
   const fg = $('figGrid'), lb = $('lightbox');
   figs.forEach(f => {
@@ -1504,13 +1867,16 @@
     const reg = (name, description, inputSchema, execute) => {
       try { Promise.resolve(document.modelContext.registerTool({ name, description, inputSchema, execute, annotations: { readOnlyHint: true } })).catch(console.warn); } catch {}
     };
-    reg('query_paper_findings', 'Return verified headline quantitative findings across BioHPC Exp 1-9 (Waves 1-3), Task Lab 2.0, and 2x2 Plasticity Lab.', { type: 'object', properties: {}, additionalProperties: false }, async () => ({
+    reg('query_paper_findings', 'Return verified headline quantitative findings across BioHPC Exp 1-12 (Waves 1-4), Task Lab 2.0, and 2x2 Plasticity Lab.', { type: 'object', properties: {}, additionalProperties: false }, async () => ({
       exp4_workspace_hub: { p3_jammed_321_pct: 28.12, p3_inversion_pp: 23.44, star4_hub_cued_321_pct: 75.0, star4_hub_strict_vacant_pct: 0.0, p4_line_213_pct: 79.69, p4_line_321_pct: 6.25 },
       exp5_lag_triad: { mec_foraging_peak_ms: 60, mec_sleep_peak_ms: 100, visp_spikes_per_split: 3.36, tested_clean_spikes_per_split: 33.6 },
       exp6_optotagged_v1: { pv_linear_vs_quad_rmse_reduction_pct: 48, subspace_dot_motion_auroc_exact_spikes: 0.959, subspace_dot_motion_auroc_matched: 0.986, same_2pv_sessions_dots_matched: D.exp6.exp6b.samePvDotsMatched },
       exp7_bistable_vacancy: { star4_strict_321_eta05_pct: 100.0, star4_strict_321_eta15_pct: 100.0, p4_center_strict_213_pct: 90.62, p4_center_strict_321_pct: 6.25, interaction_321_minus_213_pp: 87.5, ghost_suppression_ratio: 3000 },
       exp8_calibrated_v1_ood: { raw_contrast_flatness_pp: 12.33, poisson_z_flatness_full_qc_pp: 5.67, poisson_z_flatness_good_only_pp: 5.33, anscombe_matched_auroc_full_qc: 0.9714, anscombe_matched_auroc_good_only: 0.9670, rate_q95_anscombe_matched_tpr_pct: 72.8 },
       exp9_mec_theta_vs_momentum: { fast_foraging_peak_ms: 60, population_theta_half_period_ms: 61.32, fast_theta_replay_removed_pct: 4.47, fast_signed_vel_corr_60ms: -0.0401, immobile_240_120_ratio: 1.063 },
+      exp10_mec_two_axis: { forward_amp_cm: 3.74, forward_null_cm: 0.15, perp_to_par_120ms_ratio: 3.05, lateral_2theta_rebound_pct: 40, bounded_oscillator_r2: 0.624, diffusion_r2: -2.19, ballistic_r2: -3.21 },
+      exp11_gamma_poisson_hierarchy: { visp_alpha: 6.07, visp_nb_z_eb_tilt_pp: 4.06, visp_nb_z_eb_n50_tilt_pp: 1.87, visp_nb_z_eb_auroc: 0.681, visp_anscombe_auroc: 0.9714, visp_rate_q95_nb_vs_tpr_pct: 72.7, hierarchy_nb_vs_c1_spearman_rho: 0.786, hierarchy_p_exact: 0.0279 },
+      exp12_spiking_and_dh6: { off_barrier_m_min: 4, m1024_drift_deg: 4.54, m1024_star4_321_pct: 98.44, m1024_p4_213_pct: 89.06, m1024_p4_321_pct: 6.25, m1024_interaction_pp: 82.81, dh6_double_swap_ms: 164.0, star6_double_swap_ms: 374.0, dh6_speedup: 2.28, dh6_hub0_lesion_pct: 100.0, star6_hub0_lesion_pct: 0.0 },
       plasticity_lab_indep_2x2: { coupled_drift_4tau_deg: [26.41, -26.70], indep_drift_4tau_deg: [0.07, -0.51], indep_test_mae_deg: 6.04, frozen_test_mae_deg: 44.99, indep_scale1200_fail_rate_24seeds: 0.0 },
       task_lab_2: { intact_err_deg: 4.42, cut_err_deg: 30.35, uniform_activity_matched_err_deg: 90.68, equivariant_fourier_refit_deg: 28.99, unconstrained_refit_deg: 56.99 }
     }));
@@ -1523,8 +1889,8 @@
       const f1 = B.simulate({ world: 'conflict', count: 1, split: 0.5, angle, recurrent, noise: 0, drive: 0 }, { continuum }).frames.at(-1).rings[0];
       return { regime: B.regime({ recurrent }, continuum), massAligned: f0.mass, massConflict: f1.mass, massDropPct: 100 * (f1.mass - f0.mass) / f0.mass, orderConflict: f1.order };
     });
-    reg('inspect_biohpc_experiment', 'Return packed BioHPC dataset summary for exp3, exp4, exp5, exp6, exp7, exp8, or exp9.', {
-      type: 'object', properties: { exp: { type: 'string', enum: ['exp3', 'exp4', 'exp5', 'exp6', 'exp7', 'exp8', 'exp9'] } }, required: ['exp'], additionalProperties: false
+    reg('inspect_biohpc_experiment', 'Return packed BioHPC dataset summary for exp3 through exp12.', {
+      type: 'object', properties: { exp: { type: 'string', enum: ['exp3', 'exp4', 'exp5', 'exp6', 'exp7', 'exp8', 'exp9', 'exp10', 'exp11', 'exp12'] } }, required: ['exp'], additionalProperties: false
     }, async ({ exp }) => exp === 'exp4' ? { ...D.exp4, heroRaster: { tMsLen: D.exp4.heroRaster.tMs.length, targetDeg: D.exp4.heroRaster.targetDeg, checkpointMs: D.exp4.heroRaster.checkpointMs } } : D[exp]);
     reg('run_counterexample', 'Execute one of the five live browser counterexamples from counterexamples.js.', {
       type: 'object', properties: { which: { type: 'string', enum: ['twoFlashRing', 'gaussianPooling', 'harmonicClockWalk', 'threeSlotSinkhorn', 'monotoneVacancyRoute'] } }, required: ['which'], additionalProperties: false
@@ -1546,6 +1912,7 @@
     paintExp5();
     paintExp3();
     paintWave3();
+    paintWave4();
   }
   paintAll();
   let rTimer = 0;

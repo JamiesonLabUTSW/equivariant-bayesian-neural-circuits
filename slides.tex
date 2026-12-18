@@ -6,7 +6,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{tcolorbox}
-\hypersetup{pdftitle={Equivariant Probabilistic Neural Circuits (15-Slide Deck)},pdfauthor={Andrew R. Jamieson}}
+\hypersetup{pdftitle={Equivariant Probabilistic Neural Circuits (21-Slide Deck)},pdfauthor={Andrew R. Jamieson}}
 
 \definecolor{Navy}{HTML}{1B365D}
 \definecolor{AccentBlue}{HTML}{0072B2}
@@ -252,11 +252,11 @@
 % ==============================================================================
 % SLIDE 8: BIOHPC STRESS-TEST SUITE — THREE FALSIFIABLE EXPERIMENTS
 % ==============================================================================
-\begin{frame}{BioHPC Validation Suite: Three Falsifiable Stress Tests}{Moving from exploratory pilots to controlled GPU and multi-CPU benchmarks}
+\begin{frame}{BioHPC Validation Suite: Twelve Falsifiable Studies (Waves 1--4)}{Moving from exploratory pilots to iterative GPU and multi-CPU mechanism dissections}
   \vspace{-0.12cm}
   \centering
   \includegraphics[width=0.95\textwidth,height=0.68\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_0_setup_overview.pdf}\\[3pt]
-  {\footnotesize\color{Muted} Executed on UTSW BioHPC (RTX PRO 6000 Blackwell GPU and 512\,GB multi-CPU compute nodes).}
+  {\footnotesize\color{Muted} Executed on UTSW BioHPC (RTX PRO 6000 Blackwell GPU and 512\,GB multi-CPU nodes; Wave-1 architecture extended across Exps~4--12).}
 \end{frame}
 
 % ==============================================================================
@@ -320,36 +320,96 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 15: EMERGENT PRIMITIVE & OPEN DIRECTIONS
+% SLIDE 15: WAVE-3 EXP 7 — SUBCRITICAL BISTABLE VACANCY CONSERVATION
 % ==============================================================================
-\begin{frame}{Emergent Primitive: ``Lift to Move, Resonate to Verify, Commit to Store''}{What all six BioHPC stress tests suggest for neuroscience and NeuroAI}
+\begin{frame}{Wave-3 Exp 7: Subcritical Bistable Physical Vacancy Conservation}{Suppressing ghost re-ignition $3{,}000\times$ and proving the common-vacant-neighbor law}
   \vspace{-0.14cm}
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.66\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_7_bistable_vacancy.pdf}\\[3pt]
+  {\scriptsize\color{Ink!90} \textbf{Key Finding:} Subcritical bistable \texttt{OFF/BUMP} rings ($J=0.75$) suppress ghost hub rates $3{,}000\times$ ($0.958\to 0.0003$), achieving \textbf{100\% strict physical-vacancy recall} on \texttt{Star4 321} at both noise levels while \texttt{P4} hits \textbf{90.6\%} on \texttt{213} and collapses to \textbf{6.25\%} on \texttt{321} (\textbf{+87.5 pp} interaction).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 16: WAVE-3 EXP 8 — VARIANCE-STABILIZED V1 OOD CALIBRATION
+% ==============================================================================
+\begin{frame}{Wave-3 Exp 8: Variance-Stabilized V1 Subspace OOD \& \texttt{good}-Only QC}{Halving low-contrast FPR tilt while boosting exact-matched OOD sensitivity $+23\text{ pp}$}
+  \vspace{-0.14cm}
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.66\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_8_v1_calibrated_ood.pdf}\\[3pt]
+  {\scriptsize\color{Ink!90} \textbf{Key Finding:} \texttt{poisson\_z} cuts contrast-FPR tilt $>2\times$ ($12.33\to 5.67\text{ pp}$, $5.33\text{ pp}$ \texttt{good}-only); square-root \texttt{anscombe} reaches \textbf{0.971 AUROC / 70.4\% TPR} ($0.967$ \texttt{good}-only) and rate-conditioned $q_{95}$ Anscombe reaches \textbf{72.8\% TPR} vs.\ $4$--$9\%$ for scalar E/PV.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 17: WAVE-3 EXP 9 — MEC 60 MS DISSECTION (COLLECTIVE REVERSING SWEEP)
+% ==============================================================================
+\begin{frame}{Wave-3 Exp 9: Dissecting the Real Gardner MEC 60\,ms Foraging Peak}{Collective locomotion-gated reversing sweep---not independent theta rate or ballistic drift}
+  \vspace{-0.14cm}
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.66\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_9_mec_theta_vs_momentum.pdf}\\[3pt]
+  {\scriptsize\color{Ink!90} \textbf{Key Finding:} Independent subset-A theta-phase replay removes only \textbf{4.5\%} of the $60\text{ ms}$ fast-foraging peak ($25.1\to 24.0\text{ cm}^2$), while non-overlapping $40$--$60\text{ ms}$ velocity autocorrelation is strongly \textbf{negative} ($r=-0.0401$ at $60\text{ ms}$, vanishing at immobility).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 18: WAVE-4 EXP 10 — HEADING-ALIGNED TWO-AXIS MEC SWEEPS
+% ==============================================================================
+\begin{frame}{Wave-4 Exp 10: Two-Axis Frequency-Split MEC Sweeps ($8.16\text{ Hz}$ vs.\ $4.1\text{ Hz}$)}{Heading projection separates forward theta sweeps from alternating left--right sweeps}
+  \vspace{-0.14cm}
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.66\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_10_mec_heading_sweeps.pdf}\\[3pt]
+  {\scriptsize\color{Ink!90} \textbf{Key Finding:} Forward sweeps lock at $8.16\text{ Hz}$ (\textbf{3.74 cm} peak-to-trough, $25\times$ above $\theta$-replay; $2.74\times$ trough at $120\text{ ms}$), while perpendicular sweeps alternate at $\sim 4.1\text{ Hz}$ ($3.05\times$ larger at $120\text{ ms}$, \textbf{+40\%} rebound at $240\text{ ms}$); 2D bounded oscillator fits at \textbf{$R^2=+0.624$} vs.\ $-2.19$/$-3.21$.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 19: WAVE-4 EXP 11 — GAMMA-POISSON TRADE-OFF & 8-AREA HIERARCHY
+% ==============================================================================
+\begin{frame}{Wave-4 Exp 11: Gamma--Poisson Calibration \& 8-Area Visual Hierarchy}{Overdispersion $\hat{\alpha}\in[3.9,9.8]>1$; subspace OOD climbs monotonically along cortex}
+  \vspace{-0.14cm}
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.66\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_11_gamma_poisson_hierarchy.pdf}\\[3pt]
+  {\scriptsize\color{Ink!90} \textbf{Key Finding:} \texttt{nb\_z\_eb} cuts \texttt{VISp} tilt $3.1\times$ ($12.33\to 4.06\text{ pp}$, $1.87\text{ pp}$ at $N=50$) but attenuates OOD ($0.681$), whereas concave \texttt{anscombe} / \texttt{rate\_q95\_nb\_vs} keep \textbf{0.953--0.971} AUROC; subspace OOD climbs from \texttt{LGd}/\texttt{LP} to \texttt{VISam} (\textbf{$\rho=+0.786, p=0.028$}).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 20: WAVE-4 EXP 12 — SPIKING PHASE BOUNDARIES & 6-RING DOUBLEHUB DH6
+% ==============================================================================
+\begin{frame}{Wave-4 Exp 12: Spiking Phase Boundaries \& 6-Ring Parallel \texttt{DoubleHub DH6}}{Two separated neuron-count thresholds ($M\ge 4$ vs.\ $M\ge 256$) plus $2.28\times$ parallel speedup}
+  \vspace{-0.14cm}
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.66\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_12_spiking_and_dh6.pdf}\\[3pt]
+  {\scriptsize\color{Ink!90} \textbf{Key Finding:} Spiking OFF stability needs only \textbf{$M\ge 4$} ($0\%$ ignitions), while Goldstone precision ($1/\sqrt{M}$) yields \textbf{98.4\% \texttt{Star4}} vs.\ \textbf{6.25\% \texttt{P4} \texttt{321}} at $M=1024$ ($+82.8\text{ pp}$). On 6 rings, \texttt{DH6} locks $(2\,3)(4\,5)$ in \textbf{164 ms vs.\ 374 ms} ($2.28\times$) with \textbf{100\%} hub-lesion survival vs.\ \textbf{0\%} for \texttt{Star6}.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 21: EMERGENT PRIMITIVE & OPEN DIRECTIONS
+% ==============================================================================
+\begin{frame}{Emergent Primitive: ``Lift to Move, Resonate to Verify, Commit to Store''}{What twelve BioHPC studies (Waves 1--4) and our browser labs suggest next}
+  \vspace{-0.18cm}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.47\textwidth}
-      \begin{pillcard}[Navy]{Three Hypotheses From the Analyses}
-        \footnotesize
-        \begin{itemize}\setlength{\itemsep}{2.5pt}
-          \item \textbf{Lift to Move:} Foraging MEC lag curves peak at $60\text{ ms}$ (momentum cause open); an uncued \textbf{hub/cycle buffer} ($K\le N-1$) lifts simulated endpoint swaps $12\times$ over 1D lines
-          \item \textbf{Resonate to Verify:} Contrast-robust stimulus discrimination lives in \textbf{manifold-subspace projection} ($\mathrm{AUROC}=0.986$ in V1), operating below persistence ($J<J_c$) in rings
-          \item \textbf{Commit to Store:} Algorithmic evidence ($d_{\mathrm{ev}}$) and lag-curve separation live in pre-commitment and higher-yield windows ($33.6$ vs.\ $3.36$ spikes/split)
+    \begin{column}{0.48\textwidth}
+      \begin{pillcard}[Navy]{Three Hypotheses Across Waves 1--4}
+        \scriptsize
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Lift to Move:} Subcritical bistable hubs suppress ghosts $3{,}000\times$, survive spiking ($M\ge 256$), and parallelize in \texttt{DH6} ($2.28\times$, $100\%$ lesion survival); foraging MEC splits into $8.16\text{ Hz}$ forward \& $4.1\text{ Hz}$ lateral sweeps ($R^2=+0.624$)
+          \item \textbf{Resonate to Verify:} Variance-stabilized subspace resonance ($\hat{\alpha}>1$) beats scalar E/PV ($0.971$ AUROC, $72.8\%$ TPR) and climbs monotonically along the 8-area mouse visual hierarchy ($\rho=+0.786, p=0.028$)
+          \item \textbf{Commit to Store:} Evidence ($d_{\mathrm{ev}}$) and lag ID live in pre-commitment / high-yield windows; decoupled $2\times 2$ BPTT eliminates pre-instruction steering drift ($+0.07^\circ$ vs.\ $+26.4^\circ$)
         \end{itemize}
       \end{pillcard}
     \end{column}
-    \begin{column}{0.47\textwidth}
+    \begin{column}{0.48\textwidth}
       \begin{pillcard}[Teal]{Candidate Follow-Up Experiments}
-        \footnotesize
-        \begin{itemize}\setlength{\itemsep}{2.5pt}
-          \item \textbf{Human / Primate Jamming Test:} Test Hamming-2 endpoint swaps vs.\ 3-cycles at $K=N$ vs.\ $K=N-1$ (Tian et al.\ \emph{Science} 2024)
-          \item \textbf{Multi-Probe V1 \& Bistable Relays:} Test Neuropixels 2.0 V1 lag curves ($\ge 30$ spikes/split) and subcritical bistable rings for vacancy conservation
-          \item \textbf{Post-Transformer NeuroAI:} Variance-stabilized subspace-resonance abstention gates in local clinical VLMs \& hub-buffered 3D tool tracking
+        \scriptsize
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Primate Jamming \& Parallelism:} Test endpoint swaps vs.\ 3-cycles at $K=N$ vs.\ $K=N-1$, and commuting double swaps $(2\,3)(4\,5)$ vs.\ serial swaps (Tian et al.\ \emph{Science} 2024)
+          \item \textbf{Conductance Spiking \& Multi-Probe V1:} Test full LIF/NMDA spiking \texttt{DH6} circuits and Neuropixels~2.0 high-yield V1 lag curves ($\ge 30$ spikes/split)
+          \item \textbf{Post-Transformer NeuroAI:} Variance-stabilized hierarchical subspace-resonance abstention gates in clinical VLMs \& dual-hub parallel 3D surgical routing
         \end{itemize}
       \end{pillcard}
     \end{column}
   \end{columns}
   \vspace{0.02cm}
   \begin{center}
-    {\footnotesize\color{Ink!85}\emph{Open question: does the endpoint-swap disadvantage persist in a primate task when one memory slot is left uncued?}}\\[2pt]
-    {\scriptsize\color{Muted} Full 21-page note, 6 BioHPC experiments, data \& scripts: \textbf{\color{Navy}\texttt{github.com/JamiesonLabUTSW/equivariant-bayesian-neural-circuits}}}
+    {\scriptsize\color{Ink!85}\emph{Interactive Living Paper, 3 Browser Labs (Explorer, Task Lab 2.0, Train Circuits) \& 12 BioHPC studies:}}\\[1pt]
+    {\scriptsize\color{Muted} 29-page note, 21-slide deck \& code: \textbf{\color{Navy}\texttt{jamiesonlabutsw.github.io/equivariant-bayesian-neural-circuits/}}}
   \end{center}
 \end{frame}
 
