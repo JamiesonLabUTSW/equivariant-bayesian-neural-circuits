@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Train a circuit · Jamieson Lab</title>
+<meta name="description" content="Train a recurrent circuit to store two directions, choose one after the cues disappear, and steer. Replay the circuit's changing activity and connections.">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="learn.css">
+</head><body>
+<header class="siteHeader">
+ <div class="brand"><svg width="38" height="38" viewBox="-21 -21 42 42" fill="none" stroke="#78e6d5" stroke-width="1.65" aria-hidden="true"><ellipse rx="18" ry="8" transform="rotate(-32)"/><ellipse rx="18" ry="8" transform="rotate(32)"/><circle r="3.5" fill="#78e6d5"/></svg>Circuit Bench</div>
+ <span class="attribution">Jamieson Lab <span>· UT Southwestern</span></span>
+ <nav aria-label="Circuit Bench"><a href="index.html">Explorer</a><a href="tasks.html">Task lab</a><a href="learn.html" aria-current="page">Train circuits</a><a href="../index.html">Paper</a></nav>
+</header>
+<main id="learning">
+<div class="lead">
+ <div><div class="eyebrow">Recurrent training lab</div><h1 id="title">Which memory, which way?</h1></div>
+ <div class="pickTask"><select id="task" aria-label="Training task">
+  <option value="turn">01 &nbsp; Rotate a memory</option><option value="select">02 &nbsp; Select a cue</option>
+  <option value="steer">03 &nbsp; Coupled steering</option><option value="steer_indep" selected>04 &nbsp; Independent 2×2</option>
+ </select><button class="accent" id="train">Train circuit</button></div>
+</div>
+<p id="goal"></p>
+<div class="labgrid">
+ <section class="panel stage">
+  <div class="strip"><div class="mode"><button id="network" aria-pressed="true">Circuit</button><button id="map" aria-pressed="false">Activity map</button></div>
+   <div class="query"><button id="flip">Ask for B</button><button id="reverse">Turn −45°</button><button id="sample">Next pair</button></div>
+  </div>
+  <div id="probeLine"></div>
+  <canvas id="system" role="img" aria-label="Recurrent network, ring activity and target"></canvas>
+  <div class="stateRow"><span id="phaseLabel"></span><span id="out"></span></div>
+  <div class="strip timing" id="timing"><button id="gate">Jump to 4 τ</button><span id="drift"></span>
+   <label id="noiseLabel"><input type="checkbox" id="noise"> Replay with F = 0.25</label>
+  </div>
+  <div class="strip line"><button id="trial">Play trial</button><input aria-label="Time within a trial" type="range" min="0" max="80" value="80" id="clockIn"><output id="clockOut"></output></div>
+ </section>
+ <section class="panel learning">
+  <div class="strip"><h2>Learning curve</h2><span class="mono" id="progress"></span></div>
+  <div class="scorebox"><div>Validation error<strong id="validation">—</strong></div><div>Within 15°<strong id="hit">—</strong></div></div>
+  <canvas id="curve" role="img" aria-label="Mean absolute angle error during training"></canvas>
+  <div class="strip line"><button id="updates">Watch learning</button><input type="range" id="point" min="0" max="24" value="24" aria-label="Training checkpoint"></div>
+  <p id="status" role="status"></p>
+  <div class="fit">
+   <label for="freeze">Next training run</label>
+   <div class="strip"><select id="freeze" aria-label="Trainable parameters"><option value="0">All circuit weights</option><option value="1">Freeze local kernels</option></select><input id="init" type="number" min="1" max="2147483646" value="713" aria-label="Initialization seed" title="Initialization seed"></div>
+   <div class="strip"><button id="fresh">New seed</button><button id="resetLab">Reference fit</button></div>
+  </div>
+ </section>
+</div>
+<section class="panel panelBody">
+ <div class="strip"><h2>Inside the circuit</h2><select id="probeMode" aria-label="Intervene on this replay">
+ <option value="none">Original weights</option><option value="skew">Remove directional skew</option><option value="reset">Reset local kernels</option>
+ <option value="rule">Remove instruction</option><option value="cue">Remove cue identity</option><option value="sign">Remove turn sign</option><option value="lesion">Cut relay 1 output</option>
+ </select></div>
+ <div class="ringPicker" id="ringPicker" role="group" aria-label="Inspect a ring"></div>
+ <p id="inspect"></p>
+ <div id="weights"></div>
+ <p class="fine">Bars show signed coefficients at the selected checkpoint. Small marks show initialization. Replays change only the displayed trial. The learning curve and test scores keep the original fit.</p>
+</section>
+<section class="panel panelBody">
+ <div class="strip"><h2>Final test on unseen directions</h2><button id="download">Export fit</button></div>
+ <p id="testTitle"></p>
+ <div id="testScores"></div>
+ <p class="fine" id="nextTest"></p>
+ <div id="breakdown"></div>
+ <details><summary>How training works</summary>
+ <p>Each 180-unit ring learns a gain and a directional skew. The five-ring circuits also learn six links and two relay biases for cue identity. In the independent task, the turn sign controls two additional biases and three learned skews in the relays and output. Freezing fixes every local kernel, including those three skews. Both instructions still reach the relays.</p>
+ <p>Cues last 2 τ. A fixed clock opens the links at 4 τ. The wiring and initial preference for separate routes are supplied. An untrained circular mean reads the output. In the independent task we fit and validate at 6.5 and 7.5 τ, then test at 6, 7 and 8 τ. The other tasks use 8 τ throughout.</p>
+ <p>Backpropagation through time and Adam adjust the weights for 48 updates. The loss compares the output vector divided by 1200 to a unit target. The curve shows mean absolute angular error on validation trials. Undefined phases cost 90° and never count as hits. Training is noiseless with 0.1 τ steps. Optional replay noise uses the same draws across all four instructions for a cue pair.</p>
+ </details>
+</section>
+<section class="panel panelBody study">
+ <div class="eyebrow">Six reference seeds · 48 updates</div>
+ <h2>Did the turn begin before the instruction?</h2>
+ <p>In coupled steering, A always turns +45° and B always turns −45°. By 4 τ the two memories had already drifted <strong>+26.41° and −26.70°</strong>. The circuit could prepare both turns early.</p>
+ <p>In the independent 2×2 task, either memory can turn either way. Signed drift fell to <strong>+0.07° and −0.51°</strong>. Mean absolute drift was 0.92° and 1.96°. Jump to 4 τ and reverse the turn on the same pair to check what the circuit knows.</p>
+ <table>
+  <caption>Mean absolute test error by readout time</caption>
+  <thead><tr><th scope="col">Circuit</th><th scope="col">6 τ</th><th scope="col">7 τ</th><th scope="col">8 τ</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Coupled</th><td>9.25°</td><td>5.13°</td><td>1.91°</td></tr>
+   <tr><th scope="row">Independent</th><td>10.38°</td><td>1.35°</td><td>6.39°</td></tr>
+   <tr><th scope="row">Independent · F = 0.25</th><td>10.52°</td><td>2.76°</td><td>6.50°</td></tr>
+  </tbody>
+ </table>
+ <p class="fine">Coupled fits used 8 τ. Independent fits used 6.5 and 7.5 τ, five extra coefficients and twice as many trials per update. Across the three unseen times, independent error averaged 6.04° trained, 44.99° with local kernels frozen during training and 45.00° with turn sign removed afterward. The turn still depends on readout time.</p>
+</section>
+<section class="panel panelBody study">
+ <div class="eyebrow">24 additional seeds · 1 through 24</div>
+ <h2>How often did training fail?</h2>
+ <p>Each cell gives the median test error and the fraction of fits with mean absolute error above 15°. We retrained at each output vector scale. The live lab uses 1200.</p>
+ <table>
+  <caption>Median error and failure rate by scale</caption>
+  <thead><tr><th scope="col">Task</th><th scope="col">600</th><th scope="col">1200</th><th scope="col">1800</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Rotate</th><td>4.27° <small>0%</small></td><td>2.99° <small>0%</small></td><td>1.42° <small>0%</small></td></tr>
+   <tr><th scope="row">Select</th><td>2.79° <small>16.7%</small></td><td>3.45° <small>25%</small></td><td>30.40° <small>66.7%</small></td></tr>
+   <tr><th scope="row">Coupled</th><td>2.80° <small>33.3%</small></td><td>2.70° <small>12.5%</small></td><td>4.52° <small>33.3%</small></td></tr>
+   <tr><th scope="row">Independent</th><td>9.85° <small>25%</small></td><td>6.03° <small>0%</small></td><td>6.74° <small>0%</small></td></tr>
+  </tbody>
+ </table>
+ <p class="fine">At scale 1200, 3 of 24 coupled fits and 0 of 24 independent fits exceeded 15°. At scale 600, 6 independent fits failed. Every run counts, including undefined outputs scored at 90°.</p>
+</section>
+</main>
+<footer class="credit"><div>Jamieson Lab <span>·</span> UT Southwestern Medical Center</div><a href="../index.html">Return to the paper</a></footer>
+<script src="engine.js"></script><script src="plastic.js"></script><script src="learned-examples.js"></script><script src="learn-vis.js"></script><script src="learn.js"></script>
+</body></html>
