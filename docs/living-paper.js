@@ -1,4 +1,4 @@
-/* Equivariant Probabilistic Neural Circuits — Living Paper Interactive Controller (v1.1)
+/* Equivariant Probabilistic Neural Circuits — Living Paper Interactive Controller (v2.0)
  * Pure-light Nature / Distill.pub canvases powered by real BioHPC receipts + live Circuit Bench engine.js/readout.js.
  */
 'use strict';
@@ -974,6 +974,471 @@
   $('exp3Rep64').onclick = () => { exp3Rep = '64_landmark'; setPressed(['exp3RepFull', 'exp3Rep64'], 'exp3Rep64'); paintExp3(); };
 
   /* =========================================================================
+   * 5B. WAVE-3 INTERACTIVE BENCH (EXP 7, EXP 8, EXP 9 & LIVE COUNTEREXAMPLES)
+   * ========================================================================= */
+  let w3Tab = 'exp7';
+  let w3Exp7Key = 'vacancy_gain|subcritical_bistable|0.05';
+  let w3Exp8Qc = 'full_qc';
+  let w3Exp9Mode = 'high';
+  let w3CxMode = 'clock';
+  const CX = globalThis.Counterexamples;
+  let cxCache = null;
+  function getCxData() {
+    if (cxCache) return cxCache;
+    if (!CX) return null;
+    cxCache = {
+      flash: CX.twoFlashRing(),
+      gauss: CX.gaussianPooling(),
+      clock: CX.harmonicClockWalk({ seed: 713, steps: 40000 }),
+      sink: CX.threeSlotSinkhorn(),
+      vac213: CX.monotoneVacancyRoute({ target: '213' }),
+      vac321: CX.monotoneVacancyRoute({ target: '321' }),
+    };
+    return cxCache;
+  }
+
+  function renderW3SubControls() {
+    const box = $('w3SubControls');
+    if (!box) return;
+    let items = [];
+    if (w3Tab === 'exp7') {
+      items = [
+        { id: 'vacancy_gain|subcritical_bistable|0.05', label: 'Bistable κ_vac (η=0.05)' },
+        { id: 'vacancy_gain|subcritical_bistable|0.15', label: 'Bistable κ_vac (η=0.15)' },
+        { id: 'exp4_fixed_k6|subcritical_bistable|0.05', label: 'Bistable fixed κ=6' },
+        { id: 'exp4_fixed_k6|supercritical_exp4|0.05', label: 'Supercritical Exp 4' },
+      ];
+    } else if (w3Tab === 'exp8') {
+      items = [
+        { id: 'full_qc', label: 'Standard QC (5 sess.)' },
+        { id: 'good_only', label: "Strict 'good' QC" },
+      ];
+    } else if (w3Tab === 'exp9') {
+      items = [
+        { id: 'high', label: 'Fast (45 cm/s)' },
+        { id: 'mid', label: 'Mid (14 cm/s)' },
+        { id: 'immobile', label: 'Immobile (<2.5)' },
+      ];
+    } else {
+      items = [
+        { id: 'clock', label: 'Harmonic Clock' },
+        { id: 'sink', label: '3-Slot Sinkhorn' },
+        { id: 'gauss', label: 'Gaussian Pooling' },
+        { id: 'vac', label: 'P4 213 vs 321' },
+      ];
+    }
+    box.innerHTML = '';
+    items.forEach(it => {
+      const b = document.createElement('button');
+      const active = (w3Tab === 'exp7' && w3Exp7Key === it.id)
+        || (w3Tab === 'exp8' && w3Exp8Qc === it.id)
+        || (w3Tab === 'exp9' && w3Exp9Mode === it.id)
+        || (w3Tab === 'cx' && w3CxMode === it.id);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (active) b.className = 'teal-active';
+      b.textContent = it.label;
+      b.onclick = () => {
+        if (w3Tab === 'exp7') w3Exp7Key = it.id;
+        else if (w3Tab === 'exp8') w3Exp8Qc = it.id;
+        else if (w3Tab === 'exp9') w3Exp9Mode = it.id;
+        else w3CxMode = it.id;
+        renderW3SubControls();
+        paintWave3();
+      };
+      box.appendChild(b);
+    });
+  }
+
+  function paintWave3() {
+    if (!$('w3LeftCanvas') || !D.exp7) return;
+    const L = prep('w3LeftCanvas', 275), R = prep('w3RightCanvas', 275);
+    if (!L || !R) return;
+    const gl = L.g, gr = R.g;
+
+    if (w3Tab === 'exp7') {
+      const e7 = D.exp7;
+      $('w3Title').textContent = 'Exp 7 · Subcritical Bistable Physical Vacancy & Common-Neighbor Routing';
+      $('w3LeftTitle').textContent = 'Strict Physical-Vacancy Recall (%) Across 4 Topologies × 6 Permutations';
+      $('w3LeftMeta').textContent = `${e7.nSeeds} Blackwell GPU seeds · ★ = common vacant neighbor`;
+      $('w3RightTitle').textContent = 'Hub (Ring 0) Peak Firing Rate Over 2,000 ms (Log Scale)';
+      $('w3RightMeta').textContent = 'Star4 target 321 · 3,000× ghost suppression (0.958 → 0.0003)';
+
+      const mat = e7.matrix[w3Exp7Key];
+      const padL = 118, padT = 18, padR = 12, padB = 34;
+      const cw = (L.w - padL - padR) / e7.perms.length;
+      const ch = (L.h - padT - padB) / e7.topologies.length;
+      e7.topologies.forEach((t, ti) => {
+        const y = padT + ti * ch;
+        txt(gl, padL - 8, y + ch / 2 + 4, t.label.replace(' (deg 3)', '').replace(' (deg 2)', ''), COL.ink, 'right', 10.5, true);
+        e7.perms.forEach((perm, pi) => {
+          const x = padL + pi * cw;
+          const cell = mat[t.id][perm];
+          const val = cell.strict ?? 0;
+          const f = Math.max(0, Math.min(1, val / 100));
+          const r = Math.round(244 - f * 226), g = Math.round(247 - f * 124), b = Math.round(236 - f * 120);
+          gl.fillStyle = `rgb(${r},${g},${b})`;
+          gl.fillRect(x + 1.5, y + 1.5, cw - 3, ch - 3);
+          const star = (['132', '213', '321'].includes(perm) && cell.common) ? '★' : '';
+          txt(gl, x + cw / 2, y + ch / 2 + 4, `${val.toFixed(0)}%${star}`, f > 0.55 ? '#ffffff' : COL.ink, 'center', 10.5, true, true);
+        });
+      });
+      e7.perms.forEach((perm, pi) => {
+        txt(gl, padL + pi * cw + cw / 2, L.h - 12, perm, COL.ink2, 'center', 10.5, true, true);
+      });
+
+      const tr = e7.hubTrace;
+      const pL = 54, pR = 28, pT = 20, pB = 34, pw = R.w - pL - pR, ph = R.h - pT - pB;
+      const logMin = -4, logMax = 0.25;
+      const sx = ms => pL + (ms / 2000) * pw;
+      const sy = v => pT + (1 - (Math.log10(Math.max(v, 1e-4)) - logMin) / (logMax - logMin)) * ph;
+      [-4, -3, -2, -1, 0].forEach(e => {
+        const y = sy(Math.pow(10, e));
+        gr.strokeStyle = COL.grid; gr.lineWidth = 1;
+        gr.beginPath(); gr.moveTo(pL, y); gr.lineTo(R.w - pR, y); gr.stroke();
+        txt(gr, pL - 6, y + 3.5, `10^${e}`, COL.muted, 'right', 9.5, false, true);
+      });
+      const yTh = sy(e7.rOffThresh);
+      gr.save(); gr.setLineDash([5, 4]); gr.strokeStyle = COL.ink2; gr.lineWidth = 1.2;
+      gr.beginPath(); gr.moveTo(pL, yTh); gr.lineTo(R.w - pR, yTh); gr.stroke(); gr.restore();
+      txt(gr, R.w - pR - 4, yTh - 6, 'Vacancy thresh (0.10)', COL.ink2, 'right', 9.5, true);
+
+      const drawCurve = (arr, col) => {
+        gr.strokeStyle = col; gr.lineWidth = 2.2; gr.beginPath();
+        arr.forEach((v, i) => {
+          const x = sx(tr.tMs[i]), y = sy(v);
+          if (i === 0) gr.moveTo(x, y); else gr.lineTo(x, y);
+        });
+        gr.stroke();
+      };
+      drawCurve(tr.supercritical, COL.verm);
+      drawCurve(tr.bistable, COL.teal);
+      [0, 500, 1000, 1500, 2000].forEach(ms => txt(gr, sx(ms), R.h - 12, `${ms} ms`, COL.muted, 'center', 9.5, false, true));
+      txt(gr, R.w - pR - 6, yTh + 24, '— Supercritical Exp 4 (0.958 at 2 s)', COL.verm, 'right', 9.8, true);
+      txt(gr, R.w - pR - 6, yTh + 39, '— Subcritical Bistable (0.0003 at 2 s)', COL.teal, 'right', 9.8, true);
+
+      const cStats = e7.contrasts[w3Exp7Key];
+      const s321 = mat.Star4_empty_hub_buf['321'].strict ?? 0;
+      const p213 = mat.P4_center_empty_buf['213'].strict ?? 0;
+      const p321 = mat.P4_center_empty_buf['321'].strict ?? 0;
+      $('w3Readout').textContent = w3Exp7Key.includes('supercritical')
+        ? 'Supercritical Exp 4 rings spontaneously re-ignite ghost bumps in the vacated hub → 0/64 (0%) strict physical vacancy across all topologies.'
+        : `Subcritical bistability conserves physical vacancy cleanly: Star4 321 = ${s321.toFixed(1)}%, P4 center 213 = ${p213.toFixed(1)}% vs 321 = ${p321.toFixed(1)}% (paired interaction +${cStats.strictInteraction.toFixed(1)} pp, 95% CI [+${cStats.strictInteractionLo.toFixed(1)}, +${cStats.strictInteractionHi.toFixed(1)}]).`;
+      $('w3Kpis').innerHTML = `
+        <div class="kpi"><span>Star4 · 321 Strict</span><strong>${s321.toFixed(1)}%</strong></div>
+        <div class="kpi"><span>P4 Center · 213</span><strong>${p213.toFixed(1)}%</strong></div>
+        <div class="kpi"><span>P4 Center · 321</span><strong>${p321.toFixed(1)}%</strong></div>
+        <div class="kpi"><span>Interaction (321−213)</span><strong>+${cStats.strictInteraction.toFixed(1)} pp</strong></div>`;
+    } else if (w3Tab === 'exp8') {
+      const e8 = D.exp8, qc = w3Exp8Qc;
+      $('w3Title').textContent = 'Exp 8 · Variance-Stabilized Subspace OOD Calibration on Real Mouse V1';
+      $('w3LeftTitle').textContent = `Contrast-Stratified FPR Across 6 Contrasts (${qc === 'full_qc' ? 'Standard QC' : "Strict 'good' QC"})`;
+      $('w3LeftMeta').textContent = 'Nominal 5% calibration dashed · lower tilt = flatter';
+      $('w3RightTitle').textContent = 'Exact c=1 & Spike-Matched Macro OOD AUROC & TPR@5%FPR';
+
+      const cf = e8.contrastFpr[qc], cs = e8.contrasts;
+      const pL = 44, pR = 14, pT = 22, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
+      const logC = cs.map(c => Math.log10(c));
+      const sx = c => pL + ((Math.log10(c) - logC[0]) / (logC.at(-1) - logC[0])) * pw;
+      const sy = v => pT + (1 - v / 16) * ph;
+      [0, 5, 10, 15].forEach(v => {
+        const y = sy(v);
+        gl.strokeStyle = v === 5 ? COL.verm : COL.grid;
+        gl.save(); if (v === 5) gl.setLineDash([4, 4]);
+        gl.beginPath(); gl.moveTo(pL, y); gl.lineTo(L.w - pR, y); gl.stroke(); gl.restore();
+        txt(gl, pL - 6, y + 3.5, `${v}%`, v === 5 ? COL.verm : COL.muted, 'right', 9.5, v === 5, true);
+      });
+      const lines = [
+        ['raw_residual', 'Raw count', COL.muted, true],
+        ['poisson_z_residual', 'Poisson-z', COL.cobalt, false],
+        ['anscombe_residual', 'Anscombe', COL.teal, false],
+        ['anscombe_residual_centered', 'Centered Ans.', COL.plum, true],
+      ];
+      lines.forEach(([sc, lab, col, dash], li) => {
+        const vals = cf[sc];
+        gl.save(); if (dash) gl.setLineDash([4, 3]);
+        gl.strokeStyle = col; gl.lineWidth = 2.1; gl.beginPath();
+        vals.forEach((v, i) => {
+          const x = sx(cs[i]), y = sy(v);
+          if (i === 0) gl.moveTo(x, y); else gl.lineTo(x, y);
+        });
+        gl.stroke(); gl.restore();
+        vals.forEach((v, i) => {
+          gl.fillStyle = col; gl.beginPath(); gl.arc(sx(cs[i]), sy(v), 3.3, 0, Math.PI * 2); gl.fill();
+        });
+        txt(gl, L.w - pR - 4, pT + 12 + li * 13, `● ${lab}`, col, 'right', 9.5, true);
+      });
+      cs.forEach(c => txt(gl, sx(c), L.h - 12, String(c), COL.muted, 'center', 9, false, true));
+
+      const mo = e8.macroOod[qc]['exact_contrast=1+spikes'];
+      $('w3RightMeta').textContent = `5 Allen VISp NWB sessions · n=${mo.anscombe_residual.nTarget} matched pairs`;
+      const rows = [
+        ['anscombe_residual', 'Anscombe (sqrt)', COL.teal],
+        ['rate_conditioned_quantile_anscombe', 'Rate-q95 Ans.', COL.ochre],
+        ['raw_residual', 'Raw count', COL.slate],
+        ['poisson_z_residual', 'Poisson-z', COL.cobalt],
+        ['scalar_epv_high', 'Scalar E/PV', COL.verm],
+      ];
+      const bL = 108, bR = 46, bT = 26, bB = 20, bw = R.w - bL - bR, bh = (R.h - bT - bB) / rows.length;
+      txt(gr, bL, 14, 'Dark = AUROC (0–1)  ·  Light = Calibrated TPR@5%FPR (%)', COL.muted, 'left', 9.5, true);
+      rows.forEach(([sc, lab, col], i) => {
+        const y = bT + i * bh;
+        const au = mo[sc].auroc ?? 0, tp = (mo[sc].tprPct ?? 0) / 100;
+        txt(gr, bL - 8, y + bh / 2 + 3, lab, COL.ink, 'right', 10, true);
+        gr.fillStyle = col;
+        gr.fillRect(bL, y + 5, bw * au, (bh - 12) * 0.52);
+        gr.globalAlpha = 0.42;
+        gr.fillRect(bL, y + 5 + (bh - 12) * 0.55, bw * tp, (bh - 12) * 0.45);
+        gr.globalAlpha = 1;
+        txt(gr, bL + bw * au + 5, y + 5 + (bh - 12) * 0.42, au.toFixed(3), COL.ink, 'left', 9.5, true, true);
+        txt(gr, bL + bw * tp + 5, y + 5 + (bh - 12) * 0.96, `${(tp * 100).toFixed(0)}%`, COL.muted, 'left', 9, false, true);
+      });
+
+      const fl = e8.flatness[qc];
+      $('w3Readout').textContent = `Under ${qc === 'full_qc' ? 'standard QC' : "strict Allen quality=='good'"}, Poisson-z cuts contrast-FPR tilt from ${fl.raw_residual.flatness.toFixed(2)} pp to ${fl.poisson_z_residual.flatness.toFixed(2)} pp, while Anscombe reaches ${mo.anscombe_residual.auroc.toFixed(3)} AUROC and ${mo.anscombe_residual.tprPct.toFixed(1)}% calibrated TPR (vs ${mo.scalar_epv_high.tprPct.toFixed(1)}% for scalar E/PV).`;
+      $('w3Kpis').innerHTML = `
+        <div class="kpi"><span>Raw Tilt</span><strong>${fl.raw_residual.flatness.toFixed(1)} pp</strong></div>
+        <div class="kpi"><span>Poisson-z Tilt</span><strong>${fl.poisson_z_residual.flatness.toFixed(1)} pp</strong></div>
+        <div class="kpi"><span>Anscombe AUROC</span><strong>${mo.anscombe_residual.auroc.toFixed(3)}</strong></div>
+        <div class="kpi"><span>Rate-q95 TPR</span><strong>${mo.rate_conditioned_quantile_anscombe.tprPct.toFixed(1)}%</strong></div>`;
+    } else if (w3Tab === 'exp9') {
+      const e9 = D.exp9, sk = `open_field_1|${w3Exp9Mode}`, st = e9.states[sk], sm = e9.summary[sk];
+      $('w3Title').textContent = 'Exp 9 · Real Gardner MEC 60 ms Peak: Collective Reversing Sweep vs Momentum';
+      $('w3LeftTitle').textContent = `Cross-Split Excess vs Theta-Phase Excess (${w3Exp9Mode.toUpperCase()}, ${sm.speedCmS} cm/s)`;
+      $('w3LeftMeta').textContent = `Pop. 1/(2 f_θ) = ${sm.halfPeriodMs} ms · peak ${sm.peakMs} ms`;
+      $('w3RightTitle').textContent = 'Disjoint Adjacent Velocity Autocorrelation r(Δ₁, Δ₂)';
+      $('w3RightMeta').textContent = 'Momentum > 0 (green) vs Reversing Sweep < 0 (red)';
+
+      const pL = 46, pR = 24, pT = 22, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
+      const maxY = 28;
+      const sx = ms => pL + ((ms - 10) / 230) * pw;
+      const sy = v => pT + (1 - (v + 2) / (maxY + 2)) * ph;
+      [0, 10, 20].forEach(v => {
+        const y = sy(v);
+        gl.strokeStyle = COL.grid; gl.beginPath(); gl.moveTo(pL, y); gl.lineTo(L.w - pR, y); gl.stroke();
+        txt(gl, pL - 6, y + 3.5, `${v}`, COL.muted, 'right', 9.5, false, true);
+      });
+      const xHalf = sx(sm.halfPeriodMs);
+      gl.save(); gl.setLineDash([4, 4]); gl.strokeStyle = COL.verm; gl.lineWidth = 1.4;
+      gl.beginPath(); gl.moveTo(xHalf, pT); gl.lineTo(xHalf, L.h - pB); gl.stroke(); gl.restore();
+      const plotL = (arr, col, dash) => {
+        gl.save(); if (dash) gl.setLineDash([5, 3]);
+        gl.strokeStyle = col; gl.lineWidth = 2.2; gl.beginPath();
+        arr.forEach((v, i) => {
+          const x = sx(e9.lagsMs[i]), y = sy(v);
+          if (i === 0) gl.moveTo(x, y); else gl.lineTo(x, y);
+        });
+        gl.stroke(); gl.restore();
+      };
+      plotL(st.excess, COL.ink, false);
+      plotL(st.thetaExcess, COL.teal, true);
+      plotL(st.thetaContrib, COL.ochre, false);
+      [20, 60, 120, 180, 240].forEach(ms => txt(gl, sx(ms), L.h - 12, `${ms} ms`, COL.muted, 'center', 9.5, false, true));
+      txt(gl, L.w - pR - 4, pT + 12, '— Path-only excess', COL.ink, 'right', 9.5, true);
+      txt(gl, L.w - pR - 4, pT + 25, '-- Theta-phase excess', COL.teal, 'right', 9.5, true);
+      txt(gl, L.w - pR - 4, pT + 38, '— Indep. θ replay Δ', COL.ochre, 'right', 9.5, true);
+
+      const rL = 52, rR = 24, rT = 20, rB = 34, rw = R.w - rL - rR, rh = R.h - rT - rB;
+      const sx2 = ms => rL + ((ms - 20) / 100) * rw;
+      const sy2 = v => rT + (1 - (v + 0.045) / 0.068) * rh;
+      const y0 = sy2(0);
+      gr.fillStyle = 'rgba(15,118,110,0.08)'; gr.fillRect(rL, rT, rw, y0 - rT);
+      gr.fillStyle = 'rgba(181,72,34,0.08)'; gr.fillRect(rL, y0, rw, R.h - rB - y0);
+      gr.strokeStyle = COL.ink; gr.lineWidth = 1.2; gr.beginPath(); gr.moveTo(rL, y0); gr.lineTo(R.w - rR, y0); gr.stroke();
+      [-0.04, -0.02, 0, 0.02].forEach(v => txt(gr, rL - 6, sy2(v) + 3.5, v.toFixed(2), COL.muted, 'right', 9, false, true));
+      const plotR = (arr, col, dash) => {
+        gr.save(); if (dash) gr.setLineDash([4, 3]);
+        gr.strokeStyle = col; gr.lineWidth = 2.2; gr.beginPath();
+        arr.forEach((v, i) => {
+          const x = sx2(e9.deltasMs[i]), y = sy2(v);
+          if (i === 0) gr.moveTo(x, y); else gr.lineTo(x, y);
+        });
+        gr.stroke(); gr.restore();
+        arr.forEach((v, i) => { gr.fillStyle = col; gr.beginPath(); gr.arc(sx2(e9.deltasMs[i]), sy2(v), 3.4, 0, Math.PI * 2); gr.fill(); });
+      };
+      plotR(e9.states['open_field_1|high'].signedCorr, COL.verm, false);
+      if (w3Exp9Mode !== 'high') plotR(st.signedCorr, COL.cobalt, false);
+      plotR(st.thetaNullCorr, COL.teal, true);
+      e9.deltasMs.forEach(d => txt(gr, sx2(d), R.h - 12, `${d} ms`, COL.muted, 'center', 9.5, false, true));
+      txt(gr, R.w - rR - 4, rT + 13, 'Ballistic momentum (>0)', COL.teal, 'right', 9.5, true);
+      txt(gr, R.w - rR - 4, R.h - rB - 8, 'Reversing sweep (<0)', COL.verm, 'right', 9.5, true);
+
+      const r60 = st.signedCorr[2];
+      $('w3Readout').textContent = `In ${w3Exp9Mode} locomotion (${sm.speedCmS} cm/s), 60 ms excess is ${sm.excess60} cm² with only ${sm.fracRemoved60.toFixed(1)}% removed by independent theta-phase replay (${sm.thetaExcess60} cm² retained), while first non-overlapping 40–60 ms velocity correlation is negative (r(60 ms) = ${r60.toFixed(4)}), ruling out unbounded ballistic drift (consistent with a bounded ~8 Hz collective sweep).`;
+      $('w3Kpis').innerHTML = `
+        <div class="kpi"><span>Peak Lag</span><strong>${sm.peakMs} ms</strong></div>
+        <div class="kpi"><span>θ-Replay Removed</span><strong>${sm.fracRemoved60.toFixed(1)}%</strong></div>
+        <div class="kpi"><span>Signed r(60 ms)</span><strong>${r60.toFixed(4)}</strong></div>
+        <div class="kpi"><span>240/120 Ratio</span><strong>${sm.ratio240_120.toFixed(2)}</strong></div>`;
+    } else {
+      const cx = getCxData();
+      $('w3Title').textContent = 'Live Browser Counterexamples · Executed Directly via counterexamples.js';
+      if (!cx) { $('w3Readout').textContent = 'Counterexamples module not loaded.'; return; }
+      if (w3CxMode === 'clock') {
+        const c = cx.clock;
+        $('w3LeftTitle').textContent = '32-State Reversible Harmonic Clock Walk (Seed 713, Live JS)';
+        $('w3LeftMeta').textContent = 'Target π vs Wall-Clock vs 1/U Corrected vs Wrong-Sign ×U';
+        $('w3RightTitle').textContent = 'Total Variation Error Against Target Stationary Law π';
+        $('w3RightMeta').textContent = 'Exact 1/U removes wall-clock distortion completely';
+        const pL = 36, pR = 16, pT = 22, pB = 30, pw = L.w - pL - pR, ph = L.h - pT - pB;
+        const maxP = Math.max(...c.target, ...c.wall, ...c.wrong) * 1.48;
+        const drawD = (arr, col, dash) => {
+          gl.save(); if (dash) gl.setLineDash([4, 3]);
+          gl.strokeStyle = col; gl.lineWidth = 2.0; gl.beginPath();
+          arr.forEach((v, i) => {
+            const x = pL + (i / (arr.length - 1)) * pw, y = pT + (1 - v / maxP) * ph;
+            if (i === 0) gl.moveTo(x, y); else gl.lineTo(x, y);
+          });
+          gl.stroke(); gl.restore();
+        };
+        drawD(c.target, COL.ink, false);
+        drawD(c.corrected, COL.teal, true);
+        drawD(c.wall, COL.ochre, false);
+        drawD(c.wrong, COL.verm, false);
+        txt(gl, L.w - pR - 4, pT + 12, '— Target π / -- 1/U corrected', COL.teal, 'right', 9.5, true);
+        txt(gl, L.w - pR - 4, pT + 25, '— Wall-clock (biased)', COL.ochre, 'right', 9.5, true);
+        txt(gl, L.w - pR - 4, pT + 38, '— Wrong-sign ×U', COL.verm, 'right', 9.5, true);
+        txt(gl, pL + pw / 2, L.h - 10, 'Ring state θ (32 discrete sites)', COL.muted, 'center', 9.5);
+        const bars = [
+          ['1/U Corrected', c.tv.corrected, COL.teal],
+          ['Wall-Clock', c.tv.wall, COL.ochre],
+          ['Wrong-Sign ×U', c.tv.wrong, COL.verm],
+        ];
+        const bL = 104, bR = 46, bT = 40, bh = 54, bw = R.w - bL - bR;
+        bars.forEach(([lab, v, col], i) => {
+          const y = bT + i * bh;
+          txt(gr, bL - 8, y + 20, lab, COL.ink, 'right', 10.5, true);
+          gr.fillStyle = col; gr.fillRect(bL, y + 6, bw * (v / 0.4), 24);
+          txt(gr, bL + bw * (v / 0.4) + 6, y + 22, v.toFixed(4), COL.ink, 'left', 10.5, true, true);
+        });
+        $('w3Readout').textContent = `Live 40k-step reversible walk (exact stationary 1/U TV = ${c.tv.exactCorrected.toFixed(4)}): 1/U reweighting drops finite-sample TV from ${c.tv.wall.toFixed(4)} to ${c.tv.corrected.toFixed(4)}, while wrong-sign ×U inflates error to ${c.tv.wrong.toFixed(4)}.`;
+        $('w3Kpis').innerHTML = `
+          <div class="kpi"><span>Wall-Clock TV</span><strong>${c.tv.wall.toFixed(4)}</strong></div>
+          <div class="kpi"><span>1/U Corrected TV</span><strong>${c.tv.corrected.toFixed(4)}</strong></div>
+          <div class="kpi"><span>Wrong-Sign ×U</span><strong>${c.tv.wrong.toFixed(4)}</strong></div>
+          <div class="kpi"><span>Exact 1/U TV</span><strong>0.0000</strong></div>`;
+      } else if (w3CxMode === 'sink') {
+        const s = cx.sink;
+        $('w3LeftTitle').textContent = '2-Slot vs 3-Slot Marginal Calibration Gap (Live Sinkhorn Solver)';
+        $('w3LeftMeta').textContent = 'Doubling log-weights fixes n=2 exactly, fails for n=3';
+        $('w3RightTitle').textContent = 'Rescaled 3×3 Sinkhorn Matrix vs Exact Permanent Posterior';
+        $('w3RightMeta').textContent = `Residual ${s.doubled.residual.toExponential(1)}`;
+        const items = [
+          ['2-Slot Bayes', s.twoSlot.posterior, COL.ink],
+          ['2-Slot Sink(e^2L)', s.twoSlot.doubled.matrix[0][0], COL.teal],
+          ['3-Slot Bayes', s.posterior, COL.ink],
+          ['3-Slot Sink(e^L)', s.unit.matrix[0][0], COL.ochre],
+          ['3-Slot Sink(e^2L)', s.doubled.matrix[0][0], COL.verm],
+        ];
+        const bL = 122, bR = 50, bT = 26, bw = L.w - bL - bR, bh = (L.h - bT - 20) / items.length;
+        items.forEach(([lab, v, col], i) => {
+          const y = bT + i * bh;
+          txt(gl, bL - 8, y + bh / 2 + 3, lab, COL.ink, 'right', 10, true);
+          gl.fillStyle = col; gl.fillRect(bL, y + 6, bw * v, bh - 14);
+          txt(gl, bL + bw * v + 6, y + bh / 2 + 3, v.toFixed(4), COL.ink, 'left', 10, true, true);
+        });
+        const M = s.doubled.matrix;
+        const pad = 54, cw = (R.w - pad * 2) / 3, ch = (R.h - 60) / 3;
+        M.forEach((row, r) => row.forEach((v, c) => {
+          const x = pad + c * cw, y = 30 + r * ch;
+          gr.fillStyle = (r === 0 && c === 0) ? '#FEE2E2' : '#F1F5F9';
+          gr.fillRect(x + 2, y + 2, cw - 4, ch - 4);
+          txt(gr, x + cw / 2, y + ch / 2 + 4, v.toFixed(4), (r === 0 && c === 0) ? COL.verm : COL.ink, 'center', 11, true, true);
+        }));
+        $('w3Readout').textContent = `Doubling log-weights makes 2-slot Sinkhorn exact (${s.twoSlot.doubled.matrix[0][0].toFixed(4)} = ${s.twoSlot.posterior.toFixed(4)}), but freezing that rescaling leaves a strict 3-slot gap: ${s.doubled.matrix[0][0].toFixed(6)} vs exact Bayesian ${s.posterior.toFixed(6)} (+${s.gap.toFixed(4)}).`;
+        $('w3Kpis').innerHTML = `
+          <div class="kpi"><span>3-Slot Exact Bayes</span><strong>${s.posterior.toFixed(4)}</strong></div>
+          <div class="kpi"><span>3-Slot Sink(e^2L)</span><strong>${s.doubled.matrix[0][0].toFixed(4)}</strong></div>
+          <div class="kpi"><span>Gap (n=3)</span><strong>+${s.gap.toFixed(4)}</strong></div>
+          <div class="kpi"><span>Gap (n=2)</span><strong>0.0000</strong></div>`;
+      } else if (w3CxMode === 'gauss') {
+        const g = cx.gauss;
+        $('w3LeftTitle').textContent = 'Equal Pooled Posterior N(0, 1/2), Different Evidence Ratio (5/3)';
+        $('w3LeftMeta').textContent = 'Route A (p=1,q=1) vs Route B (p=0.2,q=1.8)';
+        $('w3RightTitle').textContent = 'Control Audit: Broken Sign-Flip vs Corrected Allocation Shuffle';
+        $('w3RightMeta').textContent = 'Sign-flipping (p−q) leaves pq intact; full shuffle yields 0 bits';
+        const barsL = [
+          ['Route A Z(y)', g.A.Z, COL.teal],
+          ['Route B Z(y)', g.B.Z, COL.verm],
+          ['Posterior P(A|y)', g.posteriorA, COL.cobalt],
+          ['Posterior P(B|y)', g.posteriorB, COL.ochre],
+        ];
+        const bL = 112, bR = 46, bT = 30, bw = L.w - bL - bR, bh = (L.h - bT - 20) / barsL.length;
+        barsL.forEach(([lab, v, col], i) => {
+          const y = bT + i * bh;
+          txt(gl, bL - 8, y + bh / 2 + 3, lab, COL.ink, 'right', 10, true);
+          gl.fillStyle = col; gl.fillRect(bL, y + 8, bw * v, bh - 18);
+          txt(gl, bL + bw * v + 6, y + bh / 2 + 3, v.toFixed(4), COL.ink, 'left', 10, true, true);
+        });
+        const barsR = [
+          ['Intact route gain', g.expectedGain, COL.teal],
+          ['Sign-flip (broken!)', g.signFlip.gain, COL.verm],
+          ['Full shuffle (fixed)', g.allocationShuffle.gain, COL.cobalt],
+        ];
+        const rL = 124, rW = R.w - rL - 54;
+        barsR.forEach(([lab, v, col], i) => {
+          const y = 42 + i * 64;
+          txt(gr, rL - 8, y + 20, lab, COL.ink, 'right', 10, true);
+          gr.fillStyle = col; gr.fillRect(rL, y + 6, Math.max(2, rW * (v / 0.06)), 24);
+          txt(gr, rL + Math.max(2, rW * (v / 0.06)) + 6, y + 22, `${v.toFixed(5)} bits`, COL.ink, 'left', 10, true, true);
+        });
+        $('w3Readout').textContent = `Both Gaussian routes yield the identical posterior N(0, 1/2), yet evidence Z differs by 5/3 (${g.expectedGain.toFixed(6)} bits). Sign-flipping (p−q) leaves pq = [(p+q)²−(p−q)²]/4 intact (${g.signFlip.gain.toFixed(5)} bits); full allocation shuffle correctly erases it (${g.allocationShuffle.gain.toFixed(5)} bits).`;
+        $('w3Kpis').innerHTML = `
+          <div class="kpi"><span>Bayes Factor</span><strong>${g.ratio.toFixed(3)} (5/3)</strong></div>
+          <div class="kpi"><span>Route Gain</span><strong>${g.expectedGain.toFixed(4)} bits</strong></div>
+          <div class="kpi"><span>Broken Sign-Flip</span><strong>${g.signFlip.gain.toFixed(4)} bits</strong></div>
+          <div class="kpi"><span>Fixed Shuffle</span><strong>0.0000 bits</strong></div>`;
+      } else {
+        const v213 = cx.vac213, v321 = cx.vac321;
+        $('w3LeftTitle').textContent = 'Monotone 3-Step Vacancy Route Scores (1+2x → 1+x+h → 2+h → 3)';
+        $('w3LeftMeta').textContent = 'Monotone iff x ≤ h ≤ 1 (zero barrier when buffer is shared)';
+        $('w3RightTitle').textContent = 'Archived Exp 4 Verification: P4 vs Star4 on 213 & 321';
+        $('w3RightMeta').textContent = 'Common vacant neighbor explains P4 213 = 79.7%';
+        const pL = 46, pR = 20, pT = 28, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
+        const sx = i => pL + (i / 3) * pw, sy = s => pT + (1 - (s + 0.5) / 4.0) * ph;
+        gl.strokeStyle = COL.teal; gl.lineWidth = 2.6; gl.beginPath();
+        v321.scores.forEach((s, i) => { if (i === 0) gl.moveTo(sx(i), sy(s)); else gl.lineTo(sx(i), sy(s)); });
+        gl.stroke();
+        v321.scores.forEach((s, i) => {
+          gl.fillStyle = COL.teal; gl.beginPath(); gl.arc(sx(i), sy(s), 5, 0, Math.PI * 2); gl.fill();
+          txt(gl, sx(i), sy(s) - 10, s.toFixed(2), COL.ink, 'center', 10, true, true);
+          txt(gl, sx(i), L.h - 12, v321.states[i], COL.muted, 'center', 9.5, true, true);
+        });
+        const comp = [
+          ['Star4 · 213', v213.Star4.recall * 100, COL.teal],
+          ['P4 center · 213', v213.P4.recall * 100, COL.cobalt],
+          ['Star4 · 321', v321.Star4.recall * 100, COL.teal],
+          ['P4 center · 321', v321.P4.recall * 100, COL.verm],
+        ];
+        const rL = 114, rW = R.w - rL - 52;
+        comp.forEach(([lab, val, col], i) => {
+          const y = 34 + i * 52;
+          txt(gr, rL - 8, y + 18, lab, COL.ink, 'right', 10.5, true);
+          gr.fillStyle = col; gr.fillRect(rL, y + 4, rW * (val / 100), 24);
+          txt(gr, rL + rW * (val / 100) + 6, y + 20, `${val.toFixed(1)}%`, COL.ink, 'left', 10.5, true, true);
+        });
+        $('w3Readout').textContent = `A 3-step vacancy swap is strictly monotone iff x ≤ h ≤ 1. On 213, P4's central vacant node is adjacent to both 1 and 2 (available=${v213.P4.available}, 51/64=79.7%); on 321, it is not (available=${v321.P4.available}, 4/64=6.25%), whereas Star4 is pair-universal.`;
+        $('w3Kpis').innerHTML = `
+          <div class="kpi"><span>P4 · 213 (Shared)</span><strong>79.7%</strong></div>
+          <div class="kpi"><span>Star4 · 213</span><strong>79.7%</strong></div>
+          <div class="kpi"><span>P4 · 321 (Jammed)</span><strong>6.25%</strong></div>
+          <div class="kpi"><span>Star4 · 321</span><strong>75.0%</strong></div>`;
+      }
+    }
+  }
+
+  ['Exp7', 'Exp8', 'Exp9', 'Cx'].forEach(tag => {
+    const el = $('w3Tab' + tag);
+    if (!el) return;
+    el.onclick = () => {
+      w3Tab = tag.toLowerCase();
+      setPressed(['w3TabExp7', 'w3TabExp8', 'w3TabExp9', 'w3TabCx'], 'w3Tab' + tag);
+      renderW3SubControls();
+      paintWave3();
+    };
+  });
+  renderW3SubControls();
+
+  /* =========================================================================
    * 6. 15-SLIDE DECK VIEWER (SCOPED KEYBOARD), FIGURE LIGHTBOX & BIBTEX COPY
    * ========================================================================= */
   let slideIdx = 1;
@@ -1011,7 +1476,10 @@
     { tag: 'BioHPC Exp 3', title: 'Hidden-Horizon Mazes & Trivial-Irrep −log Z', src: 'assets/figures/fig_biohpc_3_maze_and_evidence.png' },
     { tag: 'BioHPC Exp 4', title: 'Workspace Hub Unjams Working Memory', src: 'assets/figures/fig_biohpc_4_wm_jamming_workspace.png' },
     { tag: 'BioHPC Exp 5', title: '20–240 ms Lag-Curve Triad & V1 Spike Floor', src: 'assets/figures/fig_biohpc_5_lag_curve_triad.png' },
-    { tag: 'BioHPC Exp 6', title: '100×-Contrast Rings & Optotagged Mouse V1', src: 'assets/figures/fig_biohpc_6_epv_manifold_ood.png' }
+    { tag: 'BioHPC Exp 6', title: '100×-Contrast Rings & Optotagged Mouse V1', src: 'assets/figures/fig_biohpc_6_epv_manifold_ood.png' },
+    { tag: 'Wave-3 Exp 7', title: 'Subcritical Bistable Physical Vacancy (100% Star4)', src: 'assets/figures/fig_biohpc_7_bistable_vacancy.png' },
+    { tag: 'Wave-3 Exp 8', title: 'Variance-Stabilized V1 OOD & Strict good-Only QC', src: 'assets/figures/fig_biohpc_8_v1_calibrated_ood.png' },
+    { tag: 'Wave-3 Exp 9', title: 'MEC 60 ms Peak: Collective Reversing Sweep vs Momentum', src: 'assets/figures/fig_biohpc_9_mec_theta_vs_momentum.png' }
   ];
   const fg = $('figGrid'), lb = $('lightbox');
   figs.forEach(f => {
@@ -1036,10 +1504,14 @@
     const reg = (name, description, inputSchema, execute) => {
       try { Promise.resolve(document.modelContext.registerTool({ name, description, inputSchema, execute, annotations: { readOnlyHint: true } })).catch(console.warn); } catch {}
     };
-    reg('query_paper_findings', 'Return verified headline quantitative findings across BioHPC Exp 1-6B and Task Lab 2.0.', { type: 'object', properties: {}, additionalProperties: false }, async () => ({
-      exp4_workspace_hub: { p3_jammed_321_pct: 28.12, p3_inversion_pp: 23.44, star4_hub_cued_321_pct: 75.0, star4_hub_strict_vacant_pct: 0.0, p4_line_321_pct: 6.25 },
+    reg('query_paper_findings', 'Return verified headline quantitative findings across BioHPC Exp 1-9 (Waves 1-3), Task Lab 2.0, and 2x2 Plasticity Lab.', { type: 'object', properties: {}, additionalProperties: false }, async () => ({
+      exp4_workspace_hub: { p3_jammed_321_pct: 28.12, p3_inversion_pp: 23.44, star4_hub_cued_321_pct: 75.0, star4_hub_strict_vacant_pct: 0.0, p4_line_213_pct: 79.69, p4_line_321_pct: 6.25 },
       exp5_lag_triad: { mec_foraging_peak_ms: 60, mec_sleep_peak_ms: 100, visp_spikes_per_split: 3.36, tested_clean_spikes_per_split: 33.6 },
-      exp6_optotagged_v1: { pv_linear_vs_quad_rmse_reduction_pct: 48, subspace_dot_motion_auroc_matched: 0.986, same_2pv_sessions_dots_matched: D.exp6.exp6b.samePvDotsMatched },
+      exp6_optotagged_v1: { pv_linear_vs_quad_rmse_reduction_pct: 48, subspace_dot_motion_auroc_exact_spikes: 0.959, subspace_dot_motion_auroc_matched: 0.986, same_2pv_sessions_dots_matched: D.exp6.exp6b.samePvDotsMatched },
+      exp7_bistable_vacancy: { star4_strict_321_eta05_pct: 100.0, star4_strict_321_eta15_pct: 100.0, p4_center_strict_213_pct: 90.62, p4_center_strict_321_pct: 6.25, interaction_321_minus_213_pp: 87.5, ghost_suppression_ratio: 3000 },
+      exp8_calibrated_v1_ood: { raw_contrast_flatness_pp: 12.33, poisson_z_flatness_full_qc_pp: 5.67, poisson_z_flatness_good_only_pp: 5.33, anscombe_matched_auroc_full_qc: 0.9714, anscombe_matched_auroc_good_only: 0.9670, rate_q95_anscombe_matched_tpr_pct: 72.8 },
+      exp9_mec_theta_vs_momentum: { fast_foraging_peak_ms: 60, population_theta_half_period_ms: 61.32, fast_theta_replay_removed_pct: 4.47, fast_signed_vel_corr_60ms: -0.0401, immobile_240_120_ratio: 1.063 },
+      plasticity_lab_indep_2x2: { coupled_drift_4tau_deg: [26.41, -26.70], indep_drift_4tau_deg: [0.07, -0.51], indep_test_mae_deg: 6.04, frozen_test_mae_deg: 44.99, indep_scale1200_fail_rate_24seeds: 0.0 },
       task_lab_2: { intact_err_deg: 4.42, cut_err_deg: 30.35, uniform_activity_matched_err_deg: 90.68, equivariant_fourier_refit_deg: 28.99, unconstrained_refit_deg: 56.99 }
     }));
     reg('run_live_conflict_probe', 'Run Circuit Bench engine.js on conflicting cues (0 deg vs angle) at chosen recurrent gain g and continuum mode.', {
@@ -1051,9 +1523,17 @@
       const f1 = B.simulate({ world: 'conflict', count: 1, split: 0.5, angle, recurrent, noise: 0, drive: 0 }, { continuum }).frames.at(-1).rings[0];
       return { regime: B.regime({ recurrent }, continuum), massAligned: f0.mass, massConflict: f1.mass, massDropPct: 100 * (f1.mass - f0.mass) / f0.mass, orderConflict: f1.order };
     });
-    reg('inspect_biohpc_experiment', 'Return packed BioHPC dataset summary for exp3, exp4, exp5, or exp6.', {
-      type: 'object', properties: { exp: { type: 'string', enum: ['exp3', 'exp4', 'exp5', 'exp6'] } }, required: ['exp'], additionalProperties: false
+    reg('inspect_biohpc_experiment', 'Return packed BioHPC dataset summary for exp3, exp4, exp5, exp6, exp7, exp8, or exp9.', {
+      type: 'object', properties: { exp: { type: 'string', enum: ['exp3', 'exp4', 'exp5', 'exp6', 'exp7', 'exp8', 'exp9'] } }, required: ['exp'], additionalProperties: false
     }, async ({ exp }) => exp === 'exp4' ? { ...D.exp4, heroRaster: { tMsLen: D.exp4.heroRaster.tMs.length, targetDeg: D.exp4.heroRaster.targetDeg, checkpointMs: D.exp4.heroRaster.checkpointMs } } : D[exp]);
+    reg('run_counterexample', 'Execute one of the five live browser counterexamples from counterexamples.js.', {
+      type: 'object', properties: { which: { type: 'string', enum: ['twoFlashRing', 'gaussianPooling', 'harmonicClockWalk', 'threeSlotSinkhorn', 'monotoneVacancyRoute'] } }, required: ['which'], additionalProperties: false
+    }, async ({ which }) => {
+      if (!CX) return { error: 'Counterexamples module unavailable' };
+      if (which === 'harmonicClockWalk') { const r = CX.harmonicClockWalk({ seed: 713, steps: 40000 }); return { tv: r.tv, steps: r.steps, seed: r.seed }; }
+      if (which === 'monotoneVacancyRoute') return { target213: CX.monotoneVacancyRoute({ target: '213' }), target321: CX.monotoneVacancyRoute({ target: '321' }) };
+      return CX[which]();
+    });
   }
 
   function paintAll() {
@@ -1065,6 +1545,7 @@
     paintTaskLab();
     paintExp5();
     paintExp3();
+    paintWave3();
   }
   paintAll();
   let rTimer = 0;

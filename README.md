@@ -10,12 +10,12 @@
 
 ## Quick Links
 
-- **Interactive Research Discussion Note (Self-Contained Web Site):** [`docs/index.html`](./docs/index.html) *(pure-light interactive site with Exp 1–6B data sandboxes, 15-slide theater, WebMCP API, and embedded 3D Circuit Bench; GitHub Pages ready at `https://jamiesonlabutsw.github.io/equivariant-bayesian-neural-circuits/`)*
-- **Discussion Note (21-Page PDF with Waves 1 & 2 BioHPC Suite):** [`Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf`](./Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf)
+- **Interactive Research Discussion Note (Self-Contained Web Site):** [`docs/index.html`](./docs/index.html) *(pure-light interactive site with Waves 1–3 BioHPC Exp 1–9 sandboxes, live counterexamples, 15-slide theater, WebMCP API, and embedded 3D Circuit Bench; live at `https://jamiesonlabutsw.github.io/equivariant-bayesian-neural-circuits/`)*
+- **Discussion Note (25-Page PDF with Waves 1–3 BioHPC Suite):** [`Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf`](./Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf)
 - **15-Slide Conceptual & BioHPC Deck (16:9 PDF):** [`Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf`](./Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf)
-- **Interactive Browser Laboratory (`Circuit Bench v3.1` — 1–16 Rings + Task Lab):** [`circuit-bench/README.md`](./circuit-bench/README.md) · [`dist/tasks.html`](./circuit-bench/dist/tasks.html) · [`dist/index.html`](./circuit-bench/dist/index.html)
+- **Interactive Browser Laboratories (`Circuit Bench v3.2` — Explorer, Task Lab 2.0 & 2×2 Recurrent Plasticity Lab):** [`circuit-bench/README.md`](./circuit-bench/README.md) · [`dist/index.html`](./circuit-bench/dist/index.html) · [`dist/tasks.html`](./circuit-bench/dist/tasks.html) · [`dist/learn.html`](./circuit-bench/dist/learn.html) · [`LEARNING.md`](./circuit-bench/LEARNING.md)
 - **Open Questions & Candidate Follow-Up Studies:** [`OPEN_QUESTIONS.md`](./OPEN_QUESTIONS.md)
-- **Numerical Identity Checks:** [`scripts/verify_hardened_math.py`](./scripts/verify_hardened_math.py)
+- **Executable Counterexamples & Independent Audits:** [`circuit-bench/dist/counterexamples.js`](./circuit-bench/dist/counterexamples.js) · [`scripts/verify_full_theory/run_all_checks.py`](./scripts/verify_full_theory/run_all_checks.py) · [`scripts/verify_hardened_math.py`](./scripts/verify_hardened_math.py)
 
 ---
 
@@ -25,7 +25,7 @@ Normative theories of neural circuit computation have largely evolved along two 
 1. **Track A — Stochastic Bayesian Microcircuits:** E–PV–SOM canonical continuous attractor networks (CANs) implementing Langevin and Hamiltonian posterior sampling, Fisher natural-gradient adaptation, resting-to-evoked annealing, concurrent model evidence computation, and Gamma scale-mixture heavy-tailed sampling.
 2. **Track B — Algebraic Group & Diffusion Representations:** $U(1)$ head-direction Lie-algebra path integration, conformal isometric $\mathbb{T}^2$ hexagonal grid tori, multi-scale random-walk heat-kernel place fields ($P_\tau = e^{\tau\Delta}$), Cayley-graph working-memory sequence permutation ($C(S_n,G)$), and songbird premotor reset monoids ($R^2 = R$).
 
-This repository explores how **Track A and Track B connect through $G$-equivariant stochastic dynamics and harmonic analysis** on compact and finite groups, pairs four bridge theorems with four extensions of the existing circuit models, reports exploratory pilot analyses across **three open multi-species electrophysiology recordings** (plus six UTSW BioHPC computational studies), and outlines open questions across **Systems Neuroscience and NeuroAI** ([`OPEN_QUESTIONS.md`](./OPEN_QUESTIONS.md)).
+This repository explores how **Track A and Track B connect through $G$-equivariant stochastic dynamics and harmonic analysis** on compact and finite groups, pairs four bridge theorems with four extensions of the existing circuit models, reports exploratory pilot analyses across **three open multi-species electrophysiology recordings** alongside **nine completed UTSW BioHPC computational studies (Waves 1–3)**, provides **three browser-native interactive circuit labs** (16-ring Explorer, Task Lab 2.0, and a decoupled $2\times 2$ Differentiable Recurrent Plasticity Lab), and outlines open questions across **Systems Neuroscience and NeuroAI** ([`OPEN_QUESTIONS.md`](./OPEN_QUESTIONS.md)).
 
 ![Figure 1: The Algebraic-Bayesian Unification Architecture](./figures/fig1_unification_architecture.png)
 
@@ -90,9 +90,13 @@ This repository explores how **Track A and Track B connect through $G$-equivaria
 - **Exp 2A (UTSW BioHPC 32-CPU, 38s):** All 3 Gardner rats ($9$ module-days, $1{,}330$ grid cells) using prior-free periodic torus decoding + position/speed Poisson path replay + injected $1/u$ power control ($52\text{--}98\%$ recovery, $Q_1/Q_5=1.55\text{--}3.40\times$) + zero-speed `sleep_box` replay. Shared toroidal drift exceeds Poisson replay on **$8/9$ module-days** ($+3$ to $+104\text{ cm}^2$) and **rises with gain $u$ in both foraging and zero-speed sleep**; constant diffusion predicted held-out foraging data better than inverse-gain scaling on $8/9$ module-days (the mechanism remains open).
 - **Exp 2B (UTSW BioHPC 32-CPU, 17s):** All 5 Alleman macaque sessions individually improve continuous report-angle mixture likelihood (pooled $\Delta\mathrm{LL}=+43.6\text{ nats}, z=5.09$), while the 750-neuron synthetic observation pipeline shows late-delay $d_{\mathrm{sel}}$ cannot distinguish $T=1$ mechanisms ($41.7\%$ blind accuracy) whereas pre-selection cue evidence $d_{\mathrm{ev}}$ lifts blind accuracy to **79.2%** (nulling cue-selection error).
 - **Exp 3 (UTSW BioHPC 16-CPU, 7s):** 64 connected $24\times 24$ 2-cell-wall mazes confirm the **fixed- vs. geometric-horizon crossover** ($97\text{--}100\%$ full-state wins, persisting under 64-landmark compression), and trivial-irrep radial evidence $-\log Z(y)$ achieves **27.7% TPR @ 5% FPR** ($4.4\times$ higher than orientation entropy, $9.3\times$ over Euclidean distance) on distance-matched shortcut violations under unknown $C_4$ rotations.
-- **Exp 4 (Wave 2 — Blackwell GPU, 9 topologies $\times$ 64 seeds):** Confirms the **Working-Memory Jamming Inversion** (`+23.4 pp` on jammed $P_3$: moving all 3 items beats swapping 2 outer items) and identifies a **$12\times$ Workspace Hub cliff**: one uncued degree-$\ge 3$ hub buffer (`Star4`, 3 edges) lifts `321` recall from $28.1\%$ to **$75.0\%$** ($+0.8\text{ pp}$ inversion), whereas a 1D-chain buffer (`P4`, 3 edges) drops to **$6.2\%$**.
-- **Exp 5 (Wave 2 — 16-CPU, 47s):** Exact boxcar lag-curve math (agreeing with quadrature to $7.8\times 10^{-16}$) separates clock, precision, and sweeps at $33.6$ spikes/split/$20\text{ ms}$ but breaks down at Allen V1's $3.36$ spikes/split; real open-field Gardner MEC peaks at **$60\text{ ms}$** ($240/120=0.767$) vs. strict tracked-zero sleep at **$100\text{ ms}$** ($1.065$), illustrating the finite-spike identifiability limit for V1 model ID.
-- **Exp 6A/6B (Wave 2 — 100$\times$-contrast circuits + 5 optotagged Allen `VISp` NWB sessions):** Linear PV contrast fits cut optotagged PV+ RMSE by **$48\%$** vs. quadratic PV across both evaluable Pvalb sessions; naive scalar E/PV fails OOD in both circuits ($5.55\%$ TPR) and the 5-session V1 benchmark ($\mathrm{AUROC}=0.27\text{--}0.53$), whereas **manifold-subspace projection/coherence** dominates both ($73.4\text{--}75.1\%$ TPR in rings; **$\mathrm{AUROC}=0.926\text{--}0.986$** on V1 dot motion and movies).
+- **Exp 4 (Wave 2 — Blackwell GPU, 9 topologies $\times$ 64 seeds):** Confirms the **Working-Memory Jamming Inversion** (`+23.4 pp` on jammed $P_3$) and refines the **common-vacant-neighbor law**: one uncued degree-$\ge 3$ hub buffer (`Star4`, 3 edges) lifts `321` recall from $28.1\%$ to **$75.0\%$** ($+0.8\text{ pp}$ inversion), whereas a 1D-chain buffer (`P4`, 3 edges) drops to **$6.25\%$** on `321` while matching `Star4` (**$79.7\%$**) on `213` (where the swapped leaves share the vacant center).
+- **Exp 5 (Wave 2 — 16-CPU, 47s):** Exact boxcar lag-curve math (agreeing with quadrature to $7.8\times 10^{-16}$) separates clock, precision, and sweeps at $33.6$ spikes/split/$20\text{ ms}$ but breaks down at Allen V1's $3.36$ spikes/split (`0.647` pop-vec / `0.683` Poisson dip); real open-field Gardner MEC peaks at **$60\text{ ms}$** ($240/120=0.767$) vs. strict tracked-zero sleep at **$100\text{ ms}$** ($1.065$).
+- **Exp 6A/6B (Wave 2 — 100$\times$-contrast circuits + 5 optotagged Allen `VISp` NWB sessions):** Linear PV contrast fits cut optotagged PV+ RMSE by **$48\%$** vs. quadratic PV across both evaluable Pvalb sessions; naive scalar E/PV fails OOD in both circuits ($5.55\%$ TPR) and the 5-session V1 benchmark ($\mathrm{AUROC}=0.27\text{--}0.53$), whereas **manifold-subspace projection/coherence** dominates both ($73.4\text{--}75.1\%$ TPR in rings; **$\mathrm{AUROC}=0.926$** all, **$0.959$** exact spike-matched $n=779$, **$0.986$** exact $c=1$+spikes $n=187$ on V1 dot motion).
+- **Exp 7 (Wave 3 — Blackwell GPU, 64 seeds $\times$ 40 cells, 198s):** Subcritical bistable `OFF/BUMP` rings ($J=0.75, B=0.125, C=0.0625$) suppress hub ghost re-ignition **$3{,}000\times$** (`0.0003` vs `0.958` peak rate; $100/100$ isolated relays continuously vacant through $2\text{ s}$) and achieve **$64/64 = 100.0\%$ strict physical-vacancy recall** on `Star4 321` at both $\eta=0.05$ and $\eta=0.15$ (vs. `0/64` supercritical), while confirming the **$+87.5\text{ pp}$ common-vacant-neighbor interaction** against `P4_center` (`90.6%` on `213` vs. `6.25%` on `321`; `+50.0 pp` even under Exp 4's fixed $\kappa=6$ control).
+- **Exp 8 (Wave 3 — 5 optotagged Allen `VISp` NWBs, full QC & strict `good`-only):** Variance-stabilized `poisson_z_residual` cuts contrast-FPR tilt by $>2\times$ ($12.33\to \mathbf{5.67\text{ pp}}$ full QC; $\mathbf{5.33\text{ pp}}$ `good`-only), while square-root `anscombe_residual` reaches **$\mathrm{AUROC}=0.971$ / $70.4\%$ calibrated TPR** (`0.967` / `66.3%` `good`-only, $n=730$) and rate-conditioned $q_{95}$ Anscombe reaches **$\mathrm{AUROC}=0.956$ / $72.8\%$ TPR** (`0.955` / `71.0%` `good`-only; `+21–23 pp` TPR over raw vs. `0.26–0.74` scalar E/PV).
+- **Exp 9 (Wave 3 — all 9 real Gardner MEC module-days, 3 rats):** Dissects the $60\text{ ms}$ foraging peak: population rate half-period is $61.3\text{ ms}$ with a secondary $160\text{ ms}$ rebound, yet independent theta-phase Poisson replay removes only **$4.5\%$** ($25.11\to 23.99\text{ cm}^2$ at $45.4\text{ cm/s}$), while disjoint cross-split adjacent velocity autocorrelation is already **negative at the first non-overlapping $40\text{ ms}$ step ($r=-0.0260$) and deepens at $60\text{ ms}$ ($r=-0.0401, -13.16\text{ cm}^2$)** and vanishes at rest ($240/120$ rises $0.304\to 1.063$)—ruling out both independent single-cell theta rate artifacts and unbounded ballistic drift (consistent with a **speed-gated, bounded collective reversing sweep**).
+- **Differentiable Plasticity Lab (`learn.html`) & Executable Counterexamples (`counterexamples.js`):** Decoupling memory identity and turn sign in an **Independent 2×2** steering task eliminates pre-instruction $4\tau$ drift (`+26.41°/−26.70°` $\to$ **`+0.07°/−0.51°`**; $6.04^\circ$ unseen-time MAE vs. $44.99^\circ$ frozen local kernels; `0/24` failures at scale `1200`), alongside 5 runnable boundary-condition counterexamples (`20/20` JS tests) and 5 independent Python theory audits (`5/5` pass).
 
 ![Figure 6: Exploratory Pilot Across Three Open Recordings](./figures/fig6_real_neural_data_teaser.png)
 
@@ -101,29 +105,33 @@ This repository explores how **Track A and Track B connect through $G$-equivaria
 ## Repository Structure & Quick Reproduction
 
 ```text
-├── Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf   # Compiled 21-page note (+ Waves 1 & 2 BioHPC)
+├── Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf   # Compiled 25-page note (Waves 1–3 BioHPC)
 ├── Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf           # Compiled 15-slide conceptual & BioHPC deck
-├── circuit-bench/                                                    # Interactive 1-16 ring browser lab + Task Lab 2.0 + WebMCP
-├── main.tex / main.bbl / references.bib / slides.tex                 # LaTeX manuscript & Beamer sources
+├── circuit-bench/                                                    # Explorer + Task Lab 2.0 + 2×2 Plasticity Lab + Counterexamples
+├── main.tex / references.bib / slides.tex                            # LaTeX manuscript & Beamer sources
 ├── OPEN_QUESTIONS.md                                                 # Open neuroscience & NeuroAI follow-up questions
 ├── LICENSE                                                           # MIT License
 ├── docs/
-│   ├── index.html / living-paper.css / living-paper.js               # Pure-light Interactive Discussion Note (GitHub Pages ready)
-│   ├── bench/                                                        # Embedded Circuit Bench v3.1 3D Explorer & Task Lab 2.0
-│   ├── data/paper-bundle.js                                          # Pre-bundled verified BioHPC Exp 1-6B dataset (132 KB)
-│   └── assets/                                                       # Figures, 15 slide PNGs, & downloadable PDFs
-├── data/biohpc/                                                      # Complete BioHPC Exp 1-6B outputs
-├── scripts/biohpc/                                                   # BioHPC experiment, SLURM, & plotting scripts
-├── figures/                                                          # Vector PDFs + 300-DPI PNGs (Figs 1-6 + BioHPC 0-6)
+│   ├── index.html / living-paper.css / living-paper.js               # Pure-light Interactive Discussion Note v2 (GitHub Pages)
+│   ├── bench/                                                        # Embedded Explorer, Task Lab 2.0, Train Circuits & Counterexamples
+│   ├── data/paper-bundle.js                                          # Pre-bundled verified BioHPC Exp 1–9 dataset (162 KB)
+│   └── assets/                                                       # Figures (Waves 1–3), 15 slide PNGs, & downloadable PDFs
+├── data/biohpc/                                                      # Complete BioHPC Exp 1–9 outputs (Waves 1–3)
+├── scripts/biohpc/                                                   # BioHPC Exp 1–9, unit test, SLURM, & plotting scripts
+├── scripts/verify_full_theory/                                       # 5 independent Python theory & data audit scripts
+├── figures/                                                          # Vector PDFs + 300-DPI PNGs (Figs 1–6 + BioHPC 0–9)
 ├── data/                                                             # All 18 CSV, JSON & NPZ datasets
 └── scripts/                                                          # Standalone NumPy + Matplotlib pipelines
 ```
 
-### Reproduce Simulations, Verification & Figures (`numpy` + `matplotlib` only)
+### Reproduce Simulations, Audits & Browser Tests
 
 ```bash
-# 1. Run numerical checks of selected identities
+# 1. Run all 5 browser-lab & counterexample Node suites + 5 independent Python theory audits
+(cd circuit-bench && node test/engine.cjs && node test/task.cjs && node test/v3_upgrades.cjs && node test/plastic.cjs && node test/counterexamples.cjs)
+python3 scripts/verify_full_theory/run_all_checks.py
 python3 scripts/verify_hardened_math.py
+python3 scripts/build_living_paper_site.py --check
 
 # 2. Regenerate simulation and enumerated S_3..S_8 combinatorial datasets
 python3 scripts/generate_all_data.py

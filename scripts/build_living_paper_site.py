@@ -357,6 +357,168 @@ def build_exp3():
     }
 
 
+def build_exp7():
+    d7 = json.loads((BIOHPC / "exp7" / "exp7_bistable_results.json").read_text())
+    per_target = {}
+    with open(BIOHPC / "exp7" / "exp7_per_target.csv") as f:
+        for row in csv.DictReader(f):
+            pol = row["policy"]
+            cond = row["condition"]
+            dyn = row["dynamics"]
+            eta = str(float(row["eta"]))
+            tgt = row["target"]
+            if cond == "P3_jammed_kc6":
+                continue
+            key = f"{pol}|{dyn}|{eta}"
+            per_target.setdefault(key, {}).setdefault(cond, {})[tgt] = {
+                "cued": rnum(float(row["cued_mean"]) * 100.0, 2),
+                "strict": rnum(float(row["strict_mean"]) * 100.0, 2) if row["strict_mean"] else None,
+                "strictLo": rnum(float(row["strict_lo"]) * 100.0, 2) if row["strict_lo"] else None,
+                "strictHi": rnum(float(row["strict_hi"]) * 100.0, 2) if row["strict_hi"] else None,
+                "common": row["common_vacant_route"] == "True",
+            }
+    contrasts = {}
+    for c in d7["topology_contrasts"]:
+        key = f"{c['policy']}|{c['dynamics']}|{float(c['eta'])}"
+        contrasts[key] = {
+            "strict321Gap": rnum(c["strict"]["star_minus_center_321"]["mean"] * 100.0, 2),
+            "strictInteraction": rnum(c["strict"]["interaction_321_minus_213"]["mean"] * 100.0, 2),
+            "strictInteractionLo": rnum(c["strict"]["interaction_321_minus_213"]["lo"] * 100.0, 2),
+            "strictInteractionHi": rnum(c["strict"]["interaction_321_minus_213"]["hi"] * 100.0, 2),
+        }
+    z = np.load(BIOHPC / "exp7" / "exp7_hero_rasters.npz", allow_pickle=True)
+    # Downsample 401 -> 101 points (every 20 ms across 0..2000 ms) for compact bundle
+    t_ms = [round(float(x) * 1000.0, 1) for x in z["t"][::4]]
+    hub_sup = [rnum(float(v), 5) for v in z["ring_r"][1, 0, ::4, 0, :].max(axis=-1)]
+    hub_bis = [rnum(float(v), 5) for v in z["ring_r"][1, 1, ::4, 0, :].max(axis=-1)]
+    return {
+        "nSeeds": int(d7["n_seeds"]),
+        "hardware": "UTSW BioHPC RTX PRO 6000 Blackwell",
+        "elapsedS": rnum(d7["elapsed_s"], 1),
+        "rOffThresh": rnum(float(z["r_off_thresh"]), 3),
+        "topologies": [
+            {"id": "Star4_empty_hub_buf", "label": "Star4 · Hub (deg 3)"},
+            {"id": "C4_empty_buf", "label": "C4 · Cycle (deg 2)"},
+            {"id": "P4_center_empty_buf", "label": "P4 · Center buf (deg 2)"},
+            {"id": "P4_end_empty_buf", "label": "P4 · End buf (deg 2)"},
+        ],
+        "perms": ["123", "132", "213", "231", "312", "321"],
+        "matrix": per_target,
+        "contrasts": contrasts,
+        "hubTrace": {
+            "tMs": t_ms,
+            "supercritical": hub_sup,
+            "bistable": hub_bis,
+        },
+    }
+
+
+def build_exp8():
+    d8 = json.loads((BIOHPC / "exp8" / "exp8_v1_variance_stabilized_ood_results.json").read_text())
+    scores = [
+        "raw_residual",
+        "poisson_z_residual",
+        "anscombe_residual",
+        "rate_conditioned_quantile_raw",
+        "rate_conditioned_quantile_anscombe",
+        "anscombe_residual_centered",
+    ]
+    cfpr = {"full_qc": {}, "good_only": {}}
+    with open(BIOHPC / "exp8" / "exp8_contrast_fpr.csv") as f:
+        for row in csv.DictReader(f):
+            if row["session"] == "session_macro" and row["contrast"] != "pooled" and row["score"] in scores:
+                cfpr[row["qc"]].setdefault(row["score"], []).append(
+                    (float(row["contrast"]), rnum(float(row["fpr"]) * 100.0, 2))
+                )
+    contrasts = sorted({pt[0] for pt in cfpr["full_qc"]["raw_residual"]})
+    cfpr_clean = {
+        qc: {sc: [p[1] for p in sorted(pts)] for sc, pts in mp.items()}
+        for qc, mp in cfpr.items()
+    }
+    flat = {"full_qc": {}, "good_only": {}}
+    with open(BIOHPC / "exp8" / "exp8_fpr_summary.csv") as f:
+        for row in csv.DictReader(f):
+            if row["session"] == "session_macro" and row["score"] in scores:
+                flat[row["qc"]][row["score"]] = {
+                    "lowC": rnum(float(row["low_c_fpr"]) * 100.0, 2),
+                    "highC": rnum(float(row["high_c_fpr"]) * 100.0, 2),
+                    "pooled": rnum(float(row["pooled_fpr"]) * 100.0, 2),
+                    "flatness": rnum(float(row["fpr_flatness"]) * 100.0, 2),
+                }
+    macro_ood = {"full_qc": {}, "good_only": {}}
+    all_scores = scores + ["scalar_epv_high"]
+    for qc in ("full_qc", "good_only"):
+        for subset in ("all", "exact_spikes", "exact_contrast=1+spikes"):
+            sub_out = {}
+            for sc in all_scores:
+                sess = "tagged_PV_sessions_macro" if sc.startswith("scalar_") else "session_macro"
+                rows = [
+                    r for r in d8["pooled"]["ood"]
+                    if r["session"] == sess and r["qc"] == qc and r["subset"] == subset and r["score"] == sc
+                ]
+                aurocs = [float(r["auroc"]) for r in rows if r["auroc"] is not None]
+                tprs = [float(r["tpr"]) * 100.0 for r in rows if r["tpr"] is not None]
+                sub_out[sc] = {
+                    "auroc": rnum(np.mean(aurocs), 4) if aurocs else None,
+                    "tprPct": rnum(np.mean(tprs), 2) if tprs else None,
+                    "nTarget": int(sum(r["n_target"] or 0 for r in rows)),
+                }
+            macro_ood[qc][subset] = sub_out
+    return {
+        "contrasts": contrasts,
+        "contrastFpr": cfpr_clean,
+        "flatness": flat,
+        "macroOod": macro_ood,
+    }
+
+
+def build_exp9():
+    d9 = json.loads((BIOHPC / "exp9" / "exp9_mec_theta_vs_momentum_results.json").read_text())
+    lags = [int(x) for x in d9["lags_ms"]]
+    deltas = [int(x) for x in d9["signed_deltas_ms"]]
+    by_state = defaultdict(list)
+    for r in d9["summary"]["equal_rat_curves"]:
+        by_state[f"{r['epoch']}|{r['state']}"].append(r)
+    states_out = {}
+    for key, rows in by_state.items():
+        rows.sort(key=lambda x: x["lag_ms"])
+        states_out[key] = {
+            "speedCmS": rnum(rows[0]["speed_cm_s"], 2),
+            "halfPeriodMs": rnum(rows[0]["total_half_period_ms"], 2),
+            "obs": [rnum(r.get("observed_cm2"), 3) for r in rows],
+            "excess": [rnum(r.get("excess_cm2"), 3) for r in rows],
+            "thetaExcess": [rnum(r.get("theta_excess_cm2"), 3) for r in rows],
+            "thetaContrib": [
+                rnum(r["theta_replay_cm2"] - r["replay_cm2"], 3)
+                if r.get("theta_replay_cm2") is not None and r.get("replay_cm2") is not None
+                else None
+                for r in rows
+            ],
+            "signedCorr": [rnum(r.get("observed_residual_signed_corr"), 4) for r in rows if r["lag_ms"] in deltas],
+            "thetaNullCorr": [rnum(r.get("theta_replay_residual_signed_corr"), 4) for r in rows if r["lag_ms"] in deltas],
+            "adjCm2": [rnum(r.get("observed_adjacent_cm2"), 3) for r in rows if r["lag_ms"] in deltas],
+        }
+    summary_out = {}
+    for r in d9["summary"]["equal_rat"]:
+        k = f"{r['epoch']}|{r['state']}"
+        summary_out[k] = {
+            "speedCmS": rnum(r["speed_cm_s"], 2),
+            "halfPeriodMs": rnum(r["total_half_period_ms"], 2),
+            "peakMs": int(r["excess_peak_ms"]) if r.get("excess_peak_ms") is not None else int(r["observed_peak_ms"]),
+            "ratio240_120": rnum(r.get("excess_ratio240_120"), 3),
+            "thetaRatio240_120": rnum(r.get("theta_excess_ratio240_120"), 3),
+            "fracRemoved60": rnum(r.get("fraction_removed_60") * 100.0, 2) if r.get("fraction_removed_60") is not None else None,
+            "excess60": rnum(r.get("excess_60_cm2"), 2),
+            "thetaExcess60": rnum(r.get("theta_excess_60_cm2"), 2),
+        }
+    return {
+        "lagsMs": lags,
+        "deltasMs": deltas,
+        "states": states_out,
+        "summary": summary_out,
+    }
+
+
 def verify_scientific_invariants(bundle: dict):
     """Independent assertions preventing silent column/endpoint extraction bugs."""
     e4 = { (c["id"], c["eta"]): c for c in bundle["exp4"]["conditions"] }
@@ -389,6 +551,30 @@ def verify_scientific_invariants(bundle: dict):
     z3 = bundle["exp3"]["ood"]["full"][0]
     assert abs(z3["tprPct"] - 27.7) < 0.2, f"Exp3 -log Z TPR wrong: {z3}"
 
+    # Wave-3 Exp 7 strict bistable vacancy & common-neighbor interaction
+    e7 = bundle["exp7"]
+    s7_321 = e7["matrix"]["vacancy_gain|subcritical_bistable|0.05"]["Star4_empty_hub_buf"]["321"]["strict"]
+    p7_213 = e7["matrix"]["vacancy_gain|subcritical_bistable|0.05"]["P4_center_empty_buf"]["213"]["strict"]
+    p7_321 = e7["matrix"]["vacancy_gain|subcritical_bistable|0.05"]["P4_center_empty_buf"]["321"]["strict"]
+    sup7 = e7["matrix"]["exp4_fixed_k6|supercritical_exp4|0.05"]["Star4_empty_hub_buf"]["321"]["strict"]
+    assert abs(s7_321 - 100.0) < 0.1, f"Exp7 Star4 strict 321 wrong: {s7_321}"
+    assert abs(p7_213 - 90.62) < 0.2 and abs(p7_321 - 6.25) < 0.2, f"Exp7 P4 213/321 wrong: {p7_213}/{p7_321}"
+    assert abs(sup7 - 0.0) < 0.1, f"Exp7 supercritical strict must be 0: {sup7}"
+
+    # Wave-3 Exp 8 calibrated V1 OOD & good_only robustness
+    e8 = bundle["exp8"]
+    assert abs(e8["flatness"]["full_qc"]["raw_residual"]["flatness"] - 12.33) < 0.1
+    assert abs(e8["flatness"]["full_qc"]["poisson_z_residual"]["flatness"] - 5.67) < 0.1
+    assert abs(e8["macroOod"]["full_qc"]["exact_contrast=1+spikes"]["anscombe_residual"]["auroc"] - 0.9714) < 0.002
+    assert abs(e8["macroOod"]["good_only"]["exact_contrast=1+spikes"]["anscombe_residual"]["auroc"] - 0.9670) < 0.002
+
+    # Wave-3 Exp 9 MEC 60 ms dissection
+    e9 = bundle["exp9"]
+    hi9 = e9["summary"]["open_field_1|high"]
+    assert hi9["peakMs"] == 60 and abs(hi9["fracRemoved60"] - 4.47) < 0.2, f"Exp9 high summary wrong: {hi9}"
+    hi9_r60 = e9["states"]["open_field_1|high"]["signedCorr"][2]  # delta = 60 ms
+    assert hi9_r60 < -0.035, f"Exp9 high 60 ms velocity corr should be strongly negative: {hi9_r60}"
+
 
 def sync_assets():
     bench_dst = DOCS / "bench"
@@ -407,6 +593,9 @@ def sync_assets():
         REPO / "figures" / "biohpc" / "fig_biohpc_4_wm_jamming_workspace.png",
         REPO / "figures" / "biohpc" / "fig_biohpc_5_lag_curve_triad.png",
         REPO / "figures" / "biohpc" / "fig_biohpc_6_epv_manifold_ood.png",
+        REPO / "figures" / "biohpc" / "fig_biohpc_7_bistable_vacancy.png",
+        REPO / "figures" / "biohpc" / "fig_biohpc_8_v1_calibrated_ood.png",
+        REPO / "figures" / "biohpc" / "fig_biohpc_9_mec_theta_vs_momentum.png",
     ]:
         shutil.copy2(src, fig_dst / src.name)
 
@@ -442,11 +631,14 @@ def main():
     args = ap.parse_args()
 
     bundle = {
-        "version": "1.1",
+        "version": "2.0",
         "exp4": build_exp4(),
         "exp6": build_exp6(),
         "exp5": build_exp5(),
         "exp3": build_exp3(),
+        "exp7": build_exp7(),
+        "exp8": build_exp8(),
+        "exp9": build_exp9(),
     }
     verify_scientific_invariants(bundle)
     js_payload = "globalThis.PAPER_DATA = " + json.dumps(bundle, separators=(",", ":")) + ";\n"
@@ -460,7 +652,10 @@ def main():
         assert (DOCS / "index.html").exists(), "Missing docs/index.html"
         assert (DOCS / "bench" / "index.html").exists(), "Missing docs/bench/index.html"
         assert (DOCS / "bench" / "tasks.html").exists(), "Missing docs/bench/tasks.html"
+        assert (DOCS / "bench" / "learn.html").exists(), "Missing docs/bench/learn.html"
+        assert (DOCS / "bench" / "counterexamples.js").exists(), "Missing docs/bench/counterexamples.js"
         assert (DOCS / "bench" / "app.js").read_text() == (REPO / "circuit-bench" / "dist" / "app.js").read_text(), "docs/bench/app.js out of sync"
+        assert (DOCS / "bench" / "plastic.js").read_text() == (REPO / "circuit-bench" / "dist" / "plastic.js").read_text(), "docs/bench/plastic.js out of sync"
         print(f"PASS Living Paper build parity, scientific invariants & hygiene ({len(js_payload)/1024:.1f} KB bundle, 0 leaks)")
         return
 
