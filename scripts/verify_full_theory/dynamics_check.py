@@ -61,28 +61,56 @@ def covariance(h, a=2.2, b=1.1, q=0.85**2):
     return rate, frequency, ee, es, ss
 
 
+def reverse_paths(protocol):
+    """Start at pi_T and prepend states using the equilibrium adjoint of each K_t."""
+    final = protocol[-1][0]
+    paths = {(x,): p for x, p in enumerate(final)}
+    for target, kernel in reversed(protocol):
+        # Reverse the transition at beta_t BEFORE undoing the annealing step.
+        reverse = [[px * kernel[x][y] / py for x, px in enumerate(target)]
+                   for y, py in enumerate(target)]
+        for row in reverse:
+            close(sum(row), 1, 1e-14)
+        paths = {(x,) + path: mass * prob
+                 for path, mass in paths.items() for x, prob in enumerate(reverse[path[0]])}
+    return paths
+
+
 def check_ais(cue):
-    # Enumerate the two-state forward path law with a lazy conditional refresh.
+    # Enumerate full trajectories so the two path laws can be compared pointwise.
     prior, likelihood = [0.75, 0.25], [0.2 * cue, 0.8 * cue]
-    paths = [(x, p, 0.0) for x, p in enumerate(prior)]
+    protocol = []
+    paths = {(x,): (p, 0.0) for x, p in enumerate(prior)}
     last = 0.0
     for beta in (0.25, 0.65, 1.0):
         target = normalized([p * L**beta for p, L in zip(prior, likelihood)])
-        paths = [(y, prob * (0.7 * (x == y) + 0.3 * target[y]),
-                  work - (beta - last) * log(likelihood[x]))
-                 for x, prob, work in paths for y in range(2)]
+        kernel = [[0.7 * (x == y) + 0.3 * target[y] for y in range(2)] for x in range(2)]
+        protocol.append((target, kernel))
+        paths = {path + (y,): (mass * prob, work - (beta - last) * log(likelihood[path[-1]]))
+                 for path, (mass, work) in paths.items() for y, prob in enumerate(kernel[path[-1]])}
         last = beta
-    Z = sum(p * L for p, L in zip(prior, likelihood))
-    assert len(paths) == 16
-    close(sum(p for _, p, _ in paths), 1)
-    close(sum(p * exp(-w) for _, p, w in paths), Z)
+    reverse = reverse_paths(protocol)
+    assert len(paths) == 16 and paths.keys() == reverse.keys()
+    close(sum(p for p, _ in paths.values()), 1, 1e-14)
+    close(sum(reverse.values()), 1, 1e-14)
+
+    ratio = sum(p * L for p, L in zip(prior, likelihood)) / sum(prior)
+    close(sum(p * exp(-w) for p, w in paths.values()), ratio, 1e-14)
     for state, mass in enumerate(target):
-        close(sum(p * exp(-w) for x, p, w in paths if x == state), Z * mass)
-    mean_work = sum(p * w for _, p, w in paths)
-    kl = sum(p * log(p / (p * exp(-w) / Z)) for _, p, w in paths)
+        weighted = sum(p * exp(-w) for path, (p, w) in paths.items() if path[-1] == state)
+        close(weighted, ratio * mass, 1e-14)
+
+    # Crooks: log(P_F/P_R) = W - delta_F, with delta_F = -log(Z_T/Z_0).
+    delta_f = -log(ratio)
+    for path, (p, w) in paths.items():
+        close(log(p / reverse[path]), w - delta_f, 1e-14)
+    mean_work = sum(p * w for p, w in paths.values())
+    kl = sum(p * log(p / reverse[path]) for path, (p, _) in paths.items())
     assert kl > 0
-    close(-mean_work + kl, log(Z))
-    return log(Z), target[1]
+    close(kl, mean_work - delta_f, 1e-14)
+    print(f"AIS cue {cue} over {len(paths)} paths, Z_T/Z_0 {ratio:.6f}, "
+          f"mean work {mean_work:.9f}, KL {kl:.9f}")
+    return log(ratio), target[1]
 
 
 def read_csv(folder, name, expected_rows, width):

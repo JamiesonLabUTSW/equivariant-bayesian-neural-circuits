@@ -125,9 +125,14 @@ class SmokeTests(unittest.TestCase):
     def test_spiking_factorial_and_contrasts(self):
         with (self.out / "exp12_spiking_summary.csv").open(newline="") as f:
             rows = list(csv.DictReader(f))
-        self.assertEqual(len(rows), 4 + 16)
         graphs = ["Star4_empty_hub_buf", "P4_center_empty_buf"]
         self.assertEqual(self.a["target_order"], ["213", "321"])
+        # Each population size has one preflight and every graph/target pair.
+        self.assertCountEqual(
+            [int(r["M"]) for r in rows if r["test"] == "preflight"], e.M_VALUES
+        )
+        n_cells = len(e.M_VALUES) * len(graphs) * len(self.a["target_order"])
+        self.assertEqual(len(rows), len(e.M_VALUES) + n_cells)
         self.assertEqual(self.a["policy"], "vacancy_gain")
         raw = {(c["M"], c["condition"]): c["by_target_seed"] for c in self.a["conditions"]}
         self.assertEqual(set(raw), set(itertools.product(e.M_VALUES, graphs)))
@@ -135,6 +140,7 @@ class SmokeTests(unittest.TestCase):
         for row in rows:
             if row["test"] == "preflight":
                 continue
+            self.assertEqual(row["test"], "permutation")
             key = int(row["M"]), row["condition"]
             t = self.a["target_order"].index(row["target"])
             cell = raw[key]
@@ -144,7 +150,7 @@ class SmokeTests(unittest.TestCase):
             np.testing.assert_array_equal(ok, cell["strict"][t])
             self.assertEqual(float(row["strict_recall"]), ok.mean())
             strict[key, t] = ok.astype(int)
-        self.assertEqual(len(strict), 16)
+        self.assertEqual(len(strict), n_cells)
         clean = []
         for contrast in self.a["contrasts"]:
             m = contrast["M"]
