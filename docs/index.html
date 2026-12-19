@@ -6,7 +6,7 @@
   <title>Equivariant Probabilistic Neural Circuits · Interactive Discussion Note · Jamieson Lab</title>
   <meta name="description" content="Interactive research discussion note exploring connections between algebraic group representations and stochastic Bayesian microcircuits, with browser simulations, optotagged mouse V1 benchmarks, and UTSW BioHPC stress tests. Jamieson Lab (UT Southwestern), building on published work by Wen-Hao Zhang and colleagues.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-21 -21 42 42' fill='none' stroke='%230f766e' stroke-width='2.6'%3E%3Cellipse rx='17' ry='7.5' transform='rotate(-32)'/%3E%3Cellipse rx='17' ry='7.5' transform='rotate(32)'/%3E%3Ccircle r='3.6' fill='%230f766e'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="living-paper.css">
+  <link rel="stylesheet" href="living-paper.css?v=4">
 </head>
 <body class="mode-concept">
 
@@ -29,8 +29,8 @@
       <a class="nav-link accent-pill" href="bench/index.html">Explorer</a>
       <a class="nav-link accent-pill" href="bench/tasks.html">Task Lab 2.0</a>
       <a class="nav-link accent-pill" href="bench/learn.html">Train Circuits</a>
-      <a class="nav-link" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf" target="_blank" rel="noopener">29-Page PDF</a>
-      <a class="nav-link" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf" target="_blank" rel="noopener">21 Slides</a>
+      <a class="nav-link" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf" target="_blank" rel="noopener">34-Page PDF</a>
+      <a class="nav-link" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf" target="_blank" rel="noopener">24 Slides</a>
       <a class="nav-link" href="https://github.com/JamiesonLabUTSW/equivariant-bayesian-neural-circuits" target="_blank" rel="noopener">GitHub</a>
       <div class="depth-switch" role="group" aria-label="Reading depth">
         <button id="modeConcept" aria-pressed="true">Concept</button>
@@ -49,7 +49,7 @@
       </div>
       <h1>Equivariant Probabilistic Neural Circuits</h1>
       <p class="hero-subtitle">
-        Exploring mathematical bridges between algebraic group representations and stochastic Bayesian microcircuits—tested interactively across three browser labs (Explorer, Task Lab 2.0, Differentiable BPTT Trainer) and twelve UTSW BioHPC computational studies (Waves 1–4) on Blackwell GPU rate and spiking circuits, multi-rat grid-cell tori, macaque prefrontal working memory, and an 8-area Allen mouse visual cortical hierarchy.
+        Exploring mathematical bridges between algebraic group representations and stochastic Bayesian microcircuits—tested interactively across three browser labs (Explorer, Task Lab 2.0, Differentiable BPTT Trainer) and fifteen UTSW BioHPC computational studies (Waves 1–5) spanning Dale’s-law conductance-LIF spiking circuits, zero-relay BPTT emergent hubs, 7 simultaneous multi-module grid-cell pairs, macaque prefrontal working memory, and 15 Allen mouse visual pathway NWB sessions.
       </p>
       <div class="credit-callout">
         <strong>Scientific Foundation &amp; Independence:</strong> Andrew R. Jamieson prepared this independent synthesis, simulation suite, and open-data reanalysis (<a href="https://labs.utsouthwestern.edu/jamieson-lab" target="_blank" rel="noopener">Jamieson Lab</a>, UT Southwestern). It builds on two published theoretical programs by <strong>Wen-Hao Zhang and colleagues</strong> (UT Southwestern Bioinformatics &amp; O’Donnell Brain Institute, with collaborators including Si Wu, Ying Nian Wu, and Todd Roberts):
@@ -62,14 +62,14 @@
       <div class="byline">
         <span><strong>Author:</strong> Andrew R. Jamieson, Ph.D.</span>
         <span><strong>Affiliation:</strong> Lyda Hill Dept. of Bioinformatics, UT Southwestern Medical Center</span>
-        <span><strong>Data:</strong> Gardner MEC · Alleman PFC · 8-Area Allen Visual NWBs · BioHPC Blackwell</span>
+        <span><strong>Data:</strong> Gardner Multi-Module MEC · Alleman PFC · 15 Allen Visual NWBs · BioHPC GPUs</span>
       </div>
       <div class="hero-actions">
-        <a class="btn primary" href="#ch6-wave4">Explore Wave-4 Results ↓</a>
+        <a class="btn primary" href="#ch6-wave5">Explore Wave-5 Validation ↓</a>
         <a class="btn teal" href="bench/learn.html">Train Circuits (2×2 BPTT)</a>
         <a class="btn" href="bench/tasks.html">Task Lab 2.0</a>
         <a class="btn" href="bench/index.html">16-Ring Explorer</a>
-        <a class="btn" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf" target="_blank" rel="noopener">29-Page PDF</a>
+        <a class="btn" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf" target="_blank" rel="noopener">34-Page PDF</a>
       </div>
     </div>
 
@@ -120,15 +120,16 @@
       <li><a href="#ch5">5. Hidden-Horizon Mazes &amp; −log Z</a></li>
       <li><a href="#ch6-wave3">6. Wave-3 Dissection &amp; Plasticity</a></li>
       <li><a href="#ch6-wave4">7. Wave-4 Scaling &amp; Spiking</a></li>
-      <li><a href="#ch6">8. 21-Slide Deck &amp; Figures</a></li>
-      <li><a href="#refs">9. References &amp; Reproducibility</a></li>
+      <li><a href="#ch6-wave5">8. Wave-5 Biophysical Validation</a></li>
+      <li><a href="#ch6">9. 24-Slide Deck &amp; Figures</a></li>
+      <li><a href="#refs">10. References &amp; Reproducibility</a></li>
     </ul>
     <div class="toc-meta">
       <strong>Interactive Labs</strong>
       <a href="bench/index.html">→ 16-Ring Circuit Explorer</a>
       <a href="bench/tasks.html">→ Task Lab 2.0 (Recall &amp; Gate)</a>
       <a href="bench/learn.html">→ Train Circuits (2×2 BPTT)</a>
-      <a href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf" target="_blank" rel="noopener">→ Full 29-Page PDF</a>
+      <a href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf" target="_blank" rel="noopener">→ Full 34-Page PDF</a>
       <div class="webmcp-badge" id="webmcpStatus"><i></i>WebMCP Agent API Ready</div>
     </div>
   </aside>
@@ -149,7 +150,7 @@
           <span class="cite-inline">(<a href="#ref-xu2025">Xu et al., 2025</a>; <a href="#ref-zhao2025hd">Zhao et al., 2025a</a>, <a href="#ref-zhao2025place">2025b</a>; <a href="#ref-bien2026">Bien, Zuo &amp; Zhang, 2026</a>; <a href="#ref-trusel2026">Trusel et al., 2026</a>)</span>.
         </p>
         <p>
-          Rather than treating these as separate theories, this note explores how they connect through <strong>G-equivariant stochastic dynamics and Peter–Weyl harmonic analysis</strong>, then subjects the resulting predictions to twelve UTSW BioHPC computational studies (Waves 1–4) across GPU rate and spiking circuits, three Gardner MEC rats, five Alleman macaque prefrontal sessions, and eight areas across five optotagged Allen Visual Coding Neuropixels recordings.
+          Rather than treating these as separate theories, this note explores how they connect through <strong>G-equivariant stochastic dynamics and Peter–Weyl harmonic analysis</strong>, then subjects the resulting predictions to fifteen UTSW BioHPC computational studies (Waves 1–5) across GPU conductance-LIF and learned BPTT circuits, simultaneous multi-module Gardner MEC rats, five Alleman macaque prefrontal sessions, and 15 Allen Visual Coding Neuropixels recordings.
           Every interactive widget below runs directly on archived BioHPC outputs or interactive browser simulations.
         </p>
       </div>
@@ -636,22 +637,83 @@
         </div>
         <div class="inst-foot">
           <span>Every Wave-4 chart reads archived UTSW BioHPC outputs (<code>data/biohpc/exp10–12/</code>) checked by <code>build_living_paper_site.py --check</code>.</span>
-          <a href="#ch6">Browse All 21 Slides &amp; 14 Manuscript Figures ↓</a>
+          <a href="#ch6-wave5">Explore Wave-5 Confound Dissection &amp; Biophysical Validation ↓</a>
         </div>
       </div>
     </section>
 
-    <!-- CHAPTER 8: 21-SLIDE DECK & MANUSCRIPT FIGURES -->
-    <section class="chapter" id="ch6">
-      <div class="ch-kicker">Chapter 8 · Visual Deck &amp; Manuscript Figures</div>
-      <h2>21-Slide Conceptual Overview &amp; Complete BioHPC Figure Gallery (Waves 1–4)</h2>
+    <!-- CHAPTER 8-WAVE5: WAVE-5 CONFOUND DISSECTION & BIOPHYSICAL VALIDATION -->
+    <section class="chapter" id="ch6-wave5">
+      <div class="ch-kicker">Chapter 8 · Wave-5 BioHPC Validation · Exp 13–15 (15 Allen Sessions · Multi-Module MEC · Conductance LIF &amp; BPTT)</div>
+      <h2>Thalamocortical Recurrence, Global Multi-Module MEC Locking &amp; Conductance-LIF / BPTT Hubs</h2>
       <div class="prose">
         <p>
-          Browse the complete 21-slide conceptual deck inline covering Waves 1–4 (focus the viewer and use <code>←</code> / <code>→</code> keys or click any thumbnail below), or click any of the 14 manuscript figures to inspect full-resolution plates.
+          Wave 5 attacked the three biggest remaining confounds and modeling assumptions from Waves 1–4 head-on:
+          (1) <strong>Exp 13 (15 Allen Visual Coding NWB sessions, <em>n</em>=8 <code>LGd</code>, <em>n</em>=13 <code>LP</code>)</strong> shows that the dominant structure is a sharp <strong>thalamocortical step</strong> (<strong>+0.190</strong> full / <strong>+0.222</strong> <em>N</em>=30, <em>p</em> = 0.0002, separating both <code>LGd</code> and higher-order thalamus <code>LP</code> from all 6 cortical areas), proves via exact trial-level <strong>binomial spike thinning</strong> (0 spike-count gap across equal 50 ms windows) that higher visual cortex sharpens strongly from 30–80 ms into 80–130 ms (<strong><code>VISam</code> +0.055 <em>c</em>=1+spikes / +0.124 all, <em>p</em> ≤ 0.0001</strong>; <code>VISl</code>/<code>VISal</code>/<code>VISpm</code> +0.036 to +0.049) while thalamus declines, and confirms running sharpens 6/6 cortical areas (up to 0.997 in <code>VISam</code>, keeping <em>J</em> &lt; <em>J<sub>c</sub></em> intact);
+          (2) <strong>Exp 14 (7 simultaneous Gardner MEC module pairs + 2D toroidal grid CAN)</strong> proves both axes lock globally across zero-shared-neuron anatomical modules (<strong>PLV<sub>⊥</sub> = 0.611</strong>, 8.4× above replay, max 0.821; <strong>3.96×</strong> split at 120 ms; <strong>3.35×</strong> 2θ rebound at 240 ms), honestly refutes positive same-side open-field turn prediction (past-controlled movement <em>r</em> = −0.055, <em>p</em> ≤ 0.05 in 7/7 pairs), and builds a 2D E–PV–adaptation grid CAN predicting an asymmetric medial-septum pacing law (8→10 Hz locks to <em>f<sub>θ</sub></em>/2 = 4.97 Hz; 8→6 Hz pins near a ~4 Hz floor and weakens 2.6×); and
+          (3) <strong>Exp 15 (A100 GPU, 68.4 s)</strong> shows Dale’s-law conductance LIF with slow 80 ms NMDA slashes 2 s phase drift <strong>15–23×</strong> and cuts the neuron count for ≥90% common-neighbor routing <strong>16×</strong> (<strong><em>M</em>=16 NMDA = 96.9%</strong> matching <em>M</em>=256 AMPA; conductance-LIF <code>DH6</code> is <strong>2.49× faster</strong> at 582 vs 1,452 ms with <strong>98.8%</strong> Hub-0 lesion survival), while <strong>zero-hand-coded-relay BPTT</strong> spontaneously exhibits a <strong>+54–68 pp jamming inversion</strong> at <em>K=N</em>=3, recruits a 4th free hub to hit <strong>100% <code>321</code> recall</strong>, and lifts dominant-hub lesion angular survival <strong>+74.2 pp</strong> under dropout (17.6% → 91.8%, balance 0.72 → 0.89; while exposing an honest 13% amplitude-support gap without Part-A bistability).
+        </p>
+      </div>
+      <div class="math-block">
+        <div class="math-title">Wave-5 Exact Validation Receipts (Exp 13, Exp 14 &amp; Exp 15)</div>
+        <div class="eq">
+          Exp 13 (15 Allen NWBs):  Cortex − Thalamus = +0.190 full / +0.222 N=30 (p=0.0002) | Thinned 80−130 vs 30−80 ms: VISam +0.055/+0.124 (p≤0.0001) | Running ↑ in 6/6 cortex<br>
+          Exp 14 (7 MEC Pairs):    Cross-module PLV_⊥=0.611 (8.4× null), 120 ms ⊥/∥=3.96×, 240 ms 3.35× rebound | Open-field turn partial r=−0.055 | CAN pacing: 6/8/10 Hz → 4.03/4.00/4.97 Hz<br>
+          Exp 15 (LIF &amp; BPTT):     NMDA cuts drift 15–23× &amp; critical M 16× (M=16 = 96.9%), LIF DH6 2.49× (582 vs 1452 ms, 98.8% surv) | Zero-relay BPTT: +68 pp jam, 100% hub, +74.2 pp dropout
+        </div>
+      </div>
+
+      <div class="instrument" id="widgetWave5">
+        <div class="inst-head">
+          <div class="inst-title">
+            <span>Wave-5 BioHPC Validation (Exp 13–15 · 15 Allen NWBs · 7 MEC Module Pairs · Conductance LIF &amp; Zero-Relay BPTT)</span>
+            <h3 id="w5Title">Exp 13 · 15-Session Thalamocortical Step &amp; Spike-Thinned 50 ms Recurrence</h3>
+          </div>
+          <div class="inst-controls">
+            <div class="seg" role="group" aria-label="Wave-5 module">
+              <button id="w5TabExp13" aria-pressed="true" class="teal-active">Exp 13 · 15-Sess Recurrence</button>
+              <button id="w5TabExp14" aria-pressed="false">Exp 14 · Multi-Mod MEC</button>
+              <button id="w5TabExp15" aria-pressed="false">Exp 15 · LIF &amp; BPTT</button>
+            </div>
+            <div class="seg" id="w5SubControls" role="group" aria-label="Wave-5 view options"></div>
+          </div>
+        </div>
+        <div class="inst-grid">
+          <div class="inst-pane">
+            <div class="pane-head">
+              <h4 id="w5LeftTitle">15-Session Anscombe OOD AUROC: Thalamus (n=8 LGd, 13 LP) vs 6 Cortical Areas</h4>
+              <span id="w5LeftMeta">Cortex − Thalamus Δ = +0.190 full / +0.222 N=30 (p = 0.0002)</span>
+            </div>
+            <canvas id="w5LeftCanvas" class="chart" height="275" aria-label="Wave-5 primary interactive plot"></canvas>
+            <div class="hover-readout" id="w5Readout">Switch across Wave-5 validation studies (Exp 13–15) and sub-views above to inspect archived UTSW BioHPC outputs.</div>
+          </div>
+          <div class="inst-pane">
+            <div class="pane-head">
+              <h4 id="w5RightTitle">Spike-Thinned 80–130 minus 30–80 ms Sharpening (0 Spike-Count Gap)</h4>
+              <span id="w5RightMeta">Higher visual cortex surges significantly; thalamus declines</span>
+            </div>
+            <canvas id="w5RightCanvas" class="chart" height="275" aria-label="Wave-5 secondary mechanism plot"></canvas>
+            <div class="kpi-strip" id="w5Kpis"></div>
+          </div>
+        </div>
+        <div class="inst-foot">
+          <span>Every Wave-5 chart reads archived UTSW BioHPC outputs (<code>data/biohpc/exp13–15/</code>) checked by <code>build_living_paper_site.py --check</code>.</span>
+          <a href="#ch6">Browse All 24 Slides &amp; 17 Manuscript Figures ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 9: 24-SLIDE DECK & MANUSCRIPT FIGURES -->
+    <section class="chapter" id="ch6">
+      <div class="ch-kicker">Chapter 9 · Visual Deck &amp; Manuscript Figures</div>
+      <h2>24-Slide Conceptual Overview &amp; Complete BioHPC Figure Gallery (Waves 1–5)</h2>
+      <div class="prose">
+        <p>
+          Browse the complete 24-slide conceptual deck inline covering Waves 1–5 (focus the viewer and use <code>←</code> / <code>→</code> keys or click any thumbnail below), or click any of the 17 manuscript figures to inspect full-resolution plates.
         </p>
       </div>
 
-      <div class="slide-stage" id="slideStage" tabindex="0" aria-label="21-slide conceptual deck viewer. Focus and press left or right arrow keys to navigate slides.">
+      <div class="slide-stage" id="slideStage" tabindex="0" aria-label="24-slide conceptual deck viewer. Focus and press left or right arrow keys to navigate slides.">
         <div class="slide-frame">
           <img id="slideImg" src="assets/slides/slide-01.png" alt="Slide 1 preview">
         </div>
@@ -660,19 +722,19 @@
             <button class="btn" id="slidePrev" style="padding:7px 12px">← Previous</button>
             <button class="btn" id="slideNext" style="padding:7px 12px">Next →</button>
           </div>
-          <span id="slideCounter" style="font:600 .84rem var(--mono);color:var(--ink-2)">Slide 1 / 21</span>
-          <a class="btn" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf" target="_blank" rel="noopener" style="padding:7px 12px">Download 21-Slide PDF</a>
+          <span id="slideCounter" style="font:600 .84rem var(--mono);color:var(--ink-2)">Slide 1 / 24</span>
+          <a class="btn" href="assets/pdfs/Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf" target="_blank" rel="noopener" style="padding:7px 12px">Download 24-Slide PDF</a>
         </div>
         <div class="slide-thumbs" id="slideThumbs" aria-label="Slide thumbnails"></div>
       </div>
 
-      <h3 style="font:600 1.05rem var(--sans);margin:26px 0 6px">Manuscript Figures (14 Full-Resolution Plates · Click Any Plate to Zoom)</h3>
+      <h3 style="font:600 1.05rem var(--sans);margin:26px 0 6px">Manuscript Figures (17 Full-Resolution Plates · Click Any Plate to Zoom)</h3>
       <div class="fig-grid" id="figGrid"></div>
     </section>
 
-    <!-- CHAPTER 9: REFERENCES & REPRODUCIBILITY -->
+    <!-- CHAPTER 10: REFERENCES & REPRODUCIBILITY -->
     <section class="chapter" id="refs">
-      <div class="ch-kicker">Chapter 9 · Attribution, References &amp; Reproducibility</div>
+      <div class="ch-kicker">Chapter 10 · Attribution, References &amp; Reproducibility</div>
       <h2>Key References &amp; Open-Science Artifacts</h2>
       <div class="prose">
         <p>
@@ -742,7 +804,7 @@
 <script src="bench/readout.js"></script>
 <script src="bench/reference-study.js"></script>
 <script src="bench/counterexamples.js"></script>
-<script src="data/paper-bundle.js"></script>
-<script src="living-paper.js"></script>
+<script src="data/paper-bundle.js?v=4"></script>
+<script src="living-paper.js?v=4"></script>
 </body>
 </html>

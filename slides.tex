@@ -6,7 +6,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{tcolorbox}
-\hypersetup{pdftitle={Equivariant Probabilistic Neural Circuits (21-Slide Deck)},pdfauthor={Andrew R. Jamieson}}
+\hypersetup{pdftitle={Equivariant Probabilistic Neural Circuits (24-Slide Deck)},pdfauthor={Andrew R. Jamieson}}
 
 \definecolor{Navy}{HTML}{1B365D}
 \definecolor{AccentBlue}{HTML}{0072B2}
@@ -252,11 +252,11 @@
 % ==============================================================================
 % SLIDE 8: BIOHPC STRESS-TEST SUITE — THREE FALSIFIABLE EXPERIMENTS
 % ==============================================================================
-\begin{frame}{BioHPC Validation Suite: Twelve Falsifiable Studies (Waves 1--4)}{Moving from exploratory pilots to iterative GPU and multi-CPU mechanism dissections}
+\begin{frame}{BioHPC Validation Suite: Fifteen Falsifiable Studies (Waves 1--5)}{Moving from exploratory pilots to iterative GPU and multi-CPU mechanism dissections}
   \vspace{-0.12cm}
   \centering
   \includegraphics[width=0.95\textwidth,height=0.68\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_0_setup_overview.pdf}\\[3pt]
-  {\footnotesize\color{Muted} Executed on UTSW BioHPC (RTX PRO 6000 Blackwell GPU and 512\,GB multi-CPU nodes; Wave-1 architecture extended across Exps~4--12).}
+  {\footnotesize\color{Muted} Executed on UTSW BioHPC (RTX PRO 6000 Blackwell / A100 GPUs and 512\,GB multi-CPU nodes; Wave-1 architecture extended across Exps~4--15).}
 \end{frame}
 
 % ==============================================================================
@@ -380,36 +380,66 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 21: EMERGENT PRIMITIVE & OPEN DIRECTIONS
+% SLIDE 21: WAVE-5 EXP 13 — 15-SESSION ALLEN RECURRENCE & THALAMOCORTICAL STEP
 % ==============================================================================
-\begin{frame}{Emergent Primitive: ``Lift to Move, Resonate to Verify, Commit to Store''}{What twelve BioHPC studies (Waves 1--4) and our browser labs suggest next}
+\begin{frame}{Wave-5 Exp 13: 15-Session Allen Visual Recurrence \& Thalamocortical Step}{Sharp $+0.19$--$0.22$ cortex--thalamus step ($p=0.0002$) \& spike-thinned $80$--$130\text{ ms}$ HVA surge}
+  \vspace{-0.14cm}
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.66\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_13_allen_recurrence.pdf}\\[3pt]
+  {\scriptsize\color{Ink!90} \textbf{Key Finding:} Scaling \texttt{LGd} ($n=8$) and \texttt{LP} ($n=13$) proves subspace OOD is a \textbf{cortical microcircuit step} ($p=0.0002$); exact binomial spike thinning confirms HVA sharpens in $80$--$130\text{ ms}$ (\texttt{VISam} $+0.055$/$+0.124, p\le 0.0001$) and running sharpens all 6 cortical areas ($J<J_c$ intact).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 22: WAVE-5 EXP 14 — MULTI-MODULE MEC LOCKING & 2D GRID CAN PACING
+% ==============================================================================
+\begin{frame}{Wave-5 Exp 14: Global Multi-Module MEC Locking \& 2D Grid CAN Pacing}{Zero-shared-neuron locking ($\mathrm{PLV}_\perp=0.611$, $3.96\times$ split) \& asymmetric medial-septum prediction}
+  \vspace{-0.14cm}
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.66\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_14_mec_multimodule_can.pdf}\\[3pt]
+  {\scriptsize\color{Ink!90} \textbf{Key Finding:} All 7 simultaneous module pairs lock tightly ($\mathrm{PLV}_\perp=0.611$, max $0.821$; $3.35\times$ $2\theta$ rebound), open-field sweeps show no same-side turn bias (partial $r=-0.055$), and a 2D E--PV--adaptation CAN predicts $8\to 10\text{ Hz}\Rightarrow 4.97\text{ Hz}$ vs.\ a $\sim 4\text{ Hz}$ floor at $6\text{ Hz}$.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 23: WAVE-5 EXP 15 — CONDUCTANCE LIF (NMDA 16x) & ZERO-RELAY BPTT HUBS
+% ==============================================================================
+\begin{frame}{Wave-5 Exp 15: Conductance LIF (Slow NMDA $16\times$) \& Zero-Relay BPTT Hubs}{Realistic NMDA reaches minicolumn scale ($M=16$) \& gradient descent invents hubs spontaneously}
+  \vspace{-0.14cm}
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.66\textheight,keepaspectratio]{figures/biohpc/fig_biohpc_15_lif_and_bptt_hubs.pdf}\\[3pt]
+  {\scriptsize\color{Ink!90} \textbf{Key Finding:} Slow $80\text{ ms}$ NMDA cuts LIF drift $15$--$23\times$ ($M=16$ hits \textbf{96.9\%}, matching $M=256$ AMPA; \texttt{DH6} \textbf{2.49$\times$} faster, \textbf{98.8\%} lesion survival); zero-relay BPTT shows a $+54$--$68\text{ pp}$ jamming inversion at $K=N=3$, recruits a 4th hub ($100\%$), and balances dual hubs under dropout ($+74\text{ pp}$).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 24: EMERGENT PRIMITIVE & OPEN DIRECTIONS
+% ==============================================================================
+\begin{frame}{Emergent Primitive: ``Lift to Move, Resonate to Verify, Commit to Store''}{What fifteen BioHPC studies (Waves 1--5) and our browser labs suggest next}
   \vspace{-0.18cm}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
-      \begin{pillcard}[Navy]{Three Hypotheses Across Waves 1--4}
+      \begin{pillcard}[Navy]{Three Hypotheses Across Waves 1--5}
         \scriptsize
         \begin{itemize}\setlength{\itemsep}{2pt}
-          \item \textbf{Lift to Move:} Subcritical bistable hubs suppress ghosts $3{,}000\times$, survive spiking ($M\ge 256$), and parallelize in \texttt{DH6} ($2.28\times$, $100\%$ lesion survival); foraging MEC splits into $8.16\text{ Hz}$ forward \& $4.1\text{ Hz}$ lateral sweeps ($R^2=+0.624$)
-          \item \textbf{Resonate to Verify:} Variance-stabilized subspace resonance ($\hat{\alpha}>1$) beats scalar E/PV ($0.971$ AUROC, $72.8\%$ TPR) and climbs monotonically along the 8-area mouse visual hierarchy ($\rho=+0.786, p=0.028$)
+          \item \textbf{Lift to Move:} Conductance-LIF NMDA hubs work at minicolumn scale ($M=16$, $16\times$ savings; \texttt{DH6} $2.49\times$, $98.8\%$ lesion survival), zero-relay BPTT discovers jamming \& hubs spontaneously; real MEC sweeps lock across 7 module pairs ($\mathrm{PLV}_\perp=0.611$) via 2D adaptation dynamics
+          \item \textbf{Resonate to Verify:} Across 15 Allen sessions ($n=8$ \texttt{LGd}), subspace OOD is a sharp thalamocortical step ($p=0.0002$), sharpens in $80$--$130\text{ ms}$ HVA after spike thinning, and improves across 6/6 cortical areas during running ($J<J_c$)
           \item \textbf{Commit to Store:} Evidence ($d_{\mathrm{ev}}$) and lag ID live in pre-commitment / high-yield windows; decoupled $2\times 2$ BPTT eliminates pre-instruction steering drift ($+0.07^\circ$ vs.\ $+26.4^\circ$)
         \end{itemize}
       \end{pillcard}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \begin{pillcard}[Teal]{Candidate Follow-Up Experiments}
+      \begin{pillcard}[Teal]{Incisive Wet-Lab \& NeuroAI Follow-Ups}
         \scriptsize
         \begin{itemize}\setlength{\itemsep}{2pt}
-          \item \textbf{Primate Jamming \& Parallelism:} Test endpoint swaps vs.\ 3-cycles at $K=N$ vs.\ $K=N-1$, and commuting double swaps $(2\,3)(4\,5)$ vs.\ serial swaps (Tian et al.\ \emph{Science} 2024)
-          \item \textbf{Conductance Spiking \& Multi-Probe V1:} Test full LIF/NMDA spiking \texttt{DH6} circuits and Neuropixels~2.0 high-yield V1 lag curves ($\ge 30$ spikes/split)
-          \item \textbf{Post-Transformer NeuroAI:} Variance-stabilized hierarchical subspace-resonance abstention gates in clinical VLMs \& dual-hub parallel 3D surgical routing
+          \item \textbf{Primate / Human Jamming \& Parallelism:} Test \texttt{321} vs.\ 3-cycles at $K=N$ vs.\ $K=N-1$, and commuting \texttt{(12)(34)} vs.\ serial swaps (Tian et al.\ \emph{Science} 2024)
+          \item \textbf{Medial Septum Pacing \& V1 Disinhibition:} Pace MEC theta at $6$ vs.\ $10\text{ Hz}$ (hybrid floor vs.\ $f_\theta/2$) and titrate V1 PV/VIP gain across $J_c$; test HVC 2-pulse monoids
+          \item \textbf{Post-Transformer NeuroAI:} Variance-stabilized subspace-resonance abstention gates in clinical VLMs \& bistable dual-hub parallel 3D surgical routing
         \end{itemize}
       \end{pillcard}
     \end{column}
   \end{columns}
   \vspace{0.02cm}
   \begin{center}
-    {\scriptsize\color{Ink!85}\emph{Interactive Living Paper, 3 Browser Labs (Explorer, Task Lab 2.0, Train Circuits) \& 12 BioHPC studies:}}\\[1pt]
-    {\scriptsize\color{Muted} 29-page note, 21-slide deck \& code: \textbf{\color{Navy}\texttt{jamiesonlabutsw.github.io/equivariant-bayesian-neural-circuits/}}}
+    {\scriptsize\color{Ink!85}\emph{Interactive Living Paper v4, 3 Browser Labs (Explorer, Task Lab 2.0, Train Circuits) \& 15 BioHPC studies:}}\\[1pt]
+    {\scriptsize\color{Muted} 34-page note, 24-slide deck \& code: \textbf{\color{Navy}\texttt{jamiesonlabutsw.github.io/equivariant-bayesian-neural-circuits/}}}
   \end{center}
 \end{frame}
 

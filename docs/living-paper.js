@@ -1799,10 +1799,374 @@
   renderW4SubControls();
 
   /* =========================================================================
-   * 6. 21-SLIDE DECK VIEWER (SCOPED KEYBOARD), FIGURE LIGHTBOX & BIBTEX COPY
+   * 5D. WAVE-5 INTERACTIVE BENCH (EXP 13, EXP 14 & EXP 15)
+   * ========================================================================= */
+  let w5Tab = 'exp13';
+  let w5Exp13View = 'thalamo';
+  let w5Exp14View = 'locking';
+  let w5Exp15View = 'lif';
+
+  function renderW5SubControls() {
+    const box = $('w5SubControls');
+    if (!box) return;
+    let items = [];
+    if (w5Tab === 'exp13') {
+      items = [
+        { id: 'thalamo', label: 'Thalamocortical & Thinned' },
+        { id: 'timecourse', label: '50 ms Wave & Running' },
+      ];
+    } else if (w5Tab === 'exp14') {
+      items = [
+        { id: 'locking', label: '7-Pair Locking & Rebound' },
+        { id: 'turns', label: 'Turn Control & CAN Pacing' },
+      ];
+    } else {
+      items = [
+        { id: 'lif', label: 'Part A · Conductance LIF' },
+        { id: 'bptt', label: 'Part B · Zero-Relay BPTT' },
+      ];
+    }
+    box.innerHTML = '';
+    items.forEach(it => {
+      const b = document.createElement('button');
+      const active = (w5Tab === 'exp13' && w5Exp13View === it.id)
+        || (w5Tab === 'exp14' && w5Exp14View === it.id)
+        || (w5Tab === 'exp15' && w5Exp15View === it.id);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (active) b.className = 'teal-active';
+      b.textContent = it.label;
+      b.onclick = () => {
+        if (w5Tab === 'exp13') w5Exp13View = it.id;
+        else if (w5Tab === 'exp14') w5Exp14View = it.id;
+        else w5Exp15View = it.id;
+        renderW5SubControls();
+        paintWave5();
+      };
+      box.appendChild(b);
+    });
+  }
+
+  function paintWave5() {
+    if (!$('w5LeftCanvas') || !D.exp13) return;
+    const L = prep('w5LeftCanvas', 275), R = prep('w5RightCanvas', 275);
+    if (!L || !R) return;
+    const gl = L.g, gr = R.g;
+
+    if (w5Tab === 'exp13') {
+      const e13 = D.exp13, areas = e13.areas;
+      $('w5Title').textContent = 'Exp 13 · 15-Session Allen Visual Pathway: Thalamocortical Step & Spike-Thinned Recurrence';
+      if (w5Exp13View === 'thalamo') {
+        $('w5LeftTitle').textContent = '15-Session Anscombe OOD AUROC: Thalamus (n=8 LGd, 13 LP) vs 6 Cortical Areas';
+        $('w5LeftMeta').textContent = `Cortex − Thalamus Δ = +${e13.cortexMinusThalFull.toFixed(3)} full / +${e13.cortexMinusThalM30.toFixed(3)} N=30 (p=${e13.cortexMinusThalFullP.toFixed(4)})`;
+        $('w5RightTitle').textContent = 'Binomial-Thinned ΔAUROC (80–130 minus 30–80 ms · 0 Spike-Count Gap)';
+        $('w5RightMeta').textContent = 'Higher visual cortex sharpens significantly; thalamus declines';
+
+        const pL = 42, pR = 12, pT = 28, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
+        const bw = pw / areas.length, sy = v => pT + (1 - (v - 0.55) / 0.50) * ph;
+        [0.6, 0.7, 0.8, 0.9, 1.0].forEach(v => {
+          const y = sy(v); gl.strokeStyle = COL.grid; gl.beginPath(); gl.moveTo(pL, y); gl.lineTo(L.w - pR, y); gl.stroke();
+          txt(gl, pL - 6, y + 3.5, v.toFixed(1), COL.muted, 'right', 9.2, false, true);
+        });
+        const xDiv = pL + 2 * bw;
+        gl.save(); gl.setLineDash([4, 3]); gl.strokeStyle = COL.muted; gl.beginPath(); gl.moveTo(xDiv, pT); gl.lineTo(xDiv, L.h - pB); gl.stroke(); gl.restore();
+        areas.forEach((a, i) => {
+          const x = pL + i * bw + 4, cw = (bw - 8) / 2;
+          gl.fillStyle = i < 2 ? COL.slate : COL.ink;
+          gl.fillRect(x, sy(a.fullC1), cw - 1, L.h - pB - sy(a.fullC1));
+          gl.fillStyle = i < 2 ? '#94a3b8' : COL.teal;
+          gl.fillRect(x + cw, sy(a.m30C1), cw - 1, L.h - pB - sy(a.m30C1));
+          txt(gl, x + cw, L.h - 12, a.area, COL.ink2, 'center', 8.6, true);
+        });
+        txt(gl, pL + 4, 13, '■ Full c=1+spikes   ■ N=30 matched (c=1+spikes)', COL.teal, 'left', 9.0, true);
+
+        const rL = 46, rR = 12, rT = 26, rB = 34, rw = R.w - rL - rR, rh = R.h - rT - rB;
+        const rbw = rw / areas.length, syr = v => rT + (1 - (v + 0.06) / 0.21) * rh;
+        [-0.04, 0, 0.05, 0.10, 0.14].forEach(v => {
+          const y = syr(v); gr.strokeStyle = v === 0 ? COL.ink2 : COL.grid; gr.beginPath(); gr.moveTo(rL, y); gr.lineTo(R.w - rR, y); gr.stroke();
+          txt(gr, rL - 5, y + 3.5, v.toFixed(2), COL.muted, 'right', 8.8, false, true);
+        });
+        const y0 = syr(0);
+        areas.forEach((a, i) => {
+          const x = rL + i * rbw + 4, cw = (rbw - 8) / 2;
+          const drawB = (val, x0, col) => {
+            const yv = syr(val);
+            gr.fillStyle = col;
+            gr.fillRect(x0, Math.min(y0, yv), cw - 1, Math.abs(yv - y0));
+          };
+          drawB(a.thinDeltaAll, x, COL.teal);
+          drawB(a.thinDeltaC1, x + cw, COL.cobalt);
+          txt(gr, x + cw, R.h - 12, a.area, COL.ink2, 'center', 8.6, true);
+        });
+        txt(gr, rL + 4, 12, '■ All trials (thinned)   ■ c=1+spikes (thinned)', COL.cobalt, 'left', 9.0, true);
+        $('w5Readout').textContent = '15-session replication (n=8 LGd, n=13 LP) shows subspace OOD is a sharp thalamocortical step (+0.190 full / +0.222 N=30, p=0.0002), and exact trial-level binomial spike thinning confirms higher visual cortex sharpens strongly into 80–130 ms (VISam +0.055 c=1 / +0.124 all, p≤0.0001).';
+        $('w5Kpis').innerHTML = `
+          <div class="kpi"><span>Cortex − Thal</span><strong class="teal">+0.190 / +0.222</strong></div>
+          <div class="kpi"><span>Thinned VISam</span><strong class="teal">+0.055 / +0.124</strong></div>
+          <div class="kpi"><span>Sessions</span><strong>15 (n=8 LGd)</strong></div>
+          <div class="kpi"><span>Running Cortex</span><strong class="teal">6 / 6 Areas ↑</strong></div>`;
+      } else {
+        $('w5LeftTitle').textContent = 'Equal-Duration 50 ms Time-Course (c=1+spikes): Thalamus Early vs HVA Surge';
+        $('w5LeftMeta').textContent = '30–80 → 80–130 → 130–180 → 180–230 ms';
+        $('w5RightTitle').textContent = 'Behavioral State: Stationary vs Running Anscombe OOD (All 8 Areas)';
+        $('w5RightMeta').textContent = 'Locomotion sharpens 6/6 cortical areas (VISam 0.997, J < Jc intact)';
+
+        const pL = 44, pR = 30, pT = 26, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
+        const sx = i => pL + (i / 3) * pw, sy = v => pT + (1 - (v - 0.56) / 0.44) * ph;
+        [0.6, 0.7, 0.8, 0.9, 1.0].forEach(v => {
+          const y = sy(v); gl.strokeStyle = COL.grid; gl.beginPath(); gl.moveTo(pL, y); gl.lineTo(L.w - pR, y); gl.stroke();
+          txt(gl, pL - 6, y + 3.5, v.toFixed(1), COL.muted, 'right', 9.2, false, true);
+        });
+        [['LGd', COL.verm, true], ['LP', COL.ochre, true], ['VISp', COL.ink, false], ['VISal', COL.cobalt, false], ['VISam', COL.teal, false]].forEach(([nm, col, dash]) => {
+          const a = areas.find(x => x.area === nm);
+          gl.save(); if (dash) gl.setLineDash([4, 3]);
+          gl.strokeStyle = col; gl.lineWidth = 2.1; gl.beginPath();
+          a.winC1.forEach((v, i) => { i ? gl.lineTo(sx(i), sy(v)) : gl.moveTo(sx(i), sy(v)); });
+          gl.stroke(); gl.restore();
+          a.winC1.forEach((v, i) => { gl.fillStyle = col; gl.beginPath(); gl.arc(sx(i), sy(v), 3.1, 0, Math.PI * 2); gl.fill(); });
+        });
+        e13.windows.forEach((wl, i) => txt(gl, sx(i), L.h - 12, wl, COL.muted, 'center', 8.5, false, true));
+        txt(gl, L.w - pR - 2, 12, '— VISam/VISal/VISp   -- LGd/LP', COL.teal, 'right', 8.8, true);
+
+        const rL = 44, rR = 12, rT = 26, rB = 34, rw = R.w - rL - rR, rh = R.h - rT - rB;
+        const rbw = rw / areas.length, syr = v => rT + (1 - (v - 0.70) / 0.34) * rh;
+        [0.75, 0.85, 0.95, 1.0].forEach(v => {
+          const y = syr(v); gr.strokeStyle = COL.grid; gr.beginPath(); gr.moveTo(rL, y); gr.lineTo(R.w - rR, y); gr.stroke();
+          txt(gr, rL - 5, y + 3.5, v.toFixed(2), COL.muted, 'right', 8.8, false, true);
+        });
+        areas.forEach((a, i) => {
+          const x = rL + i * rbw + 4, cw = (rbw - 8) / 2;
+          gr.fillStyle = COL.slate; gr.fillRect(x, syr(a.statAuroc), cw - 1, R.h - rB - syr(a.statAuroc));
+          gr.fillStyle = COL.verm; gr.fillRect(x + cw, syr(a.runAuroc), cw - 1, R.h - rB - syr(a.runAuroc));
+          txt(gr, x + cw, R.h - 12, a.area, COL.ink2, 'center', 8.6, true);
+        });
+        txt(gr, rL + 4, 12, '■ Stationary   ■ Running (6/6 cortical areas ↑)', COL.verm, 'left', 9.0, true);
+        $('w5Readout').textContent = 'Equal-duration 50 ms wave separates thalamus (peaking at 30–80 ms) from higher visual cortex (surging at 80–130 ms: VISam 0.846 → 0.954, VISal 0.872 → 0.949). Active running boosts OOD AUROC across all 6 cortical areas (VISp 0.911 → 0.948, VISam 0.959 → 0.997) while LGd remains flat.';
+        $('w5Kpis').innerHTML = `
+          <div class="kpi"><span>VISam 30→130</span><strong class="teal">0.846→0.954</strong></div>
+          <div class="kpi"><span>VISal 30→130</span><strong class="teal">0.872→0.949</strong></div>
+          <div class="kpi"><span>Running VISam</span><strong class="teal">0.997</strong></div>
+          <div class="kpi"><span>Running LGd</span><strong>0.800→0.788</strong></div>`;
+      }
+    } else if (w5Tab === 'exp14') {
+      const e14 = D.exp14;
+      $('w5Title').textContent = 'Exp 14 · Simultaneous Multi-Module MEC Locking (7 Pairs), Turn Control & 2D Grid CAN';
+      if (w5Exp14View === 'locking') {
+        $('w5LeftTitle').textContent = 'Zero-Shared-Neuron Cross-Module PLV (7 Simultaneous Anatomical Pairs)';
+        $('w5LeftMeta').textContent = `PLV_⊥ = ${e14.locking.highObs.plvPerp.toFixed(3)} (8.4× null) · max 0.821`;
+        $('w5RightTitle').textContent = 'Cross-Module Lateral Correlation Rebound (0 → 120 → 240 ms)';
+        $('w5RightMeta').textContent = '3.35× 2θ rebound (0.048 → 0.162) across disjoint modules';
+
+        const pL = 44, pR = 30, pT = 26, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
+        const cats = [
+          ['Fast Obs', e14.locking.highObs.plvPar, e14.locking.highObs.plvPerp],
+          ['Immobile', e14.locking.immObs.plvPar, e14.locking.immObs.plvPerp],
+          ['θ-Replay Null', e14.locking.highNull.plvPar, e14.locking.highNull.plvPerp],
+        ];
+        const bw = pw / cats.length, sy = v => pT + (1 - v / 0.82) * ph;
+        [0, 0.2, 0.4, 0.6, 0.8].forEach(v => {
+          const y = sy(v); gl.strokeStyle = COL.grid; gl.beginPath(); gl.moveTo(pL, y); gl.lineTo(L.w - pR, y); gl.stroke();
+          txt(gl, pL - 6, y + 3.5, v.toFixed(1), COL.muted, 'right', 9.2, false, true);
+        });
+        cats.forEach(([lab, vp, vq], i) => {
+          const x = pL + i * bw + 14, cw = (bw - 28) / 2;
+          gl.fillStyle = COL.verm; gl.fillRect(x, sy(vp), cw - 2, L.h - pB - sy(vp));
+          gl.fillStyle = COL.cobalt; gl.fillRect(x + cw, sy(vq), cw - 2, L.h - pB - sy(vq));
+          txt(gl, x + cw / 2 - 1, sy(vp) - 7, vp.toFixed(2), COL.verm, 'center', 8.8, true, true);
+          txt(gl, x + cw * 1.5 - 1, sy(vq) - 7, vq.toFixed(2), COL.cobalt, 'center', 8.8, true, true);
+          txt(gl, x + cw, L.h - 12, lab, COL.ink2, 'center', 9.0, true);
+        });
+        txt(gl, L.w - pR - 2, 12, '■ PLV ∥ (8.16 Hz)   ■ PLV ⊥ (~4.1 Hz)', COL.cobalt, 'right', 8.8, true);
+
+        const rL = 46, rR = 18, rT = 24, rB = 34, rw = R.w - rL - rR, rh = R.h - rT - rB;
+        const sx = ms => rL + (ms / 240) * rw, syr = v => rT + (1 - v / 0.42) * rh;
+        [0, 0.1, 0.2, 0.3, 0.4].forEach(v => {
+          const y = syr(v); gr.strokeStyle = COL.grid; gr.beginPath(); gr.moveTo(rL, y); gr.lineTo(R.w - rR, y); gr.stroke();
+          txt(gr, rL - 6, y + 3.5, v.toFixed(1), COL.muted, 'right', 9.0, false, true);
+        });
+        const drawC = (arr, col, dash) => {
+          gr.save(); if (dash) gr.setLineDash([4, 3]);
+          gr.strokeStyle = col; gr.lineWidth = 2.2; gr.beginPath();
+          arr.forEach((v, i) => { i ? gr.lineTo(sx(e14.cycLagsMs[i]), syr(v)) : gr.moveTo(sx(e14.cycLagsMs[i]), syr(v)); });
+          gr.stroke(); gr.restore();
+          if (!dash) arr.forEach((v, i) => { gr.fillStyle = col; gr.beginPath(); gr.arc(sx(e14.cycLagsMs[i]), syr(v), 3.4, 0, Math.PI * 2); gr.fill(); });
+        };
+        drawC(e14.cycFast, COL.teal, false);
+        drawC(e14.cycNull, COL.ochre, true);
+        drawC(e14.cycImm, COL.slate, true);
+        e14.cycLagsMs.forEach(ms => txt(gr, sx(ms), R.h - 12, `${ms} ms`, COL.muted, 'center', 9.0, false, true));
+        txt(gr, R.w - rR - 4, rT + 12, '● Fast obs (3.35× 2θ rebound)', COL.teal, 'right', 9.0, true);
+        txt(gr, R.w - rR - 4, rT + 25, '-- θ-replay null / Immobile', COL.ochre, 'right', 9.0, true);
+        $('w5Readout').textContent = 'Zero-shared-neuron cross-module decoding across 7 pairs proves both axes lock globally across anatomical grid modules (PLV_⊥=0.611, max 0.821; 120 ms ⊥/∥ split = 3.96×; 240 ms cross-module rebound = 3.35× vs monotone replay).';
+        $('w5Kpis').innerHTML = `
+          <div class="kpi"><span>Cross-Mod PLV_⊥</span><strong class="teal">0.611 (8.4×)</strong></div>
+          <div class="kpi"><span>Max Pair PLV_⊥</span><strong class="teal">0.821</strong></div>
+          <div class="kpi"><span>120 ms ⊥ / ∥</span><strong>3.96×</strong></div>
+          <div class="kpi"><span>240 ms Rebound</span><strong class="teal">3.35×</strong></div>`;
+      } else {
+        const tr = e14.turns, cp = e14.canPacing;
+        $('w5LeftTitle').textContent = 'Behavioral Control: Open-Field Lateral Sweep vs Future Turn Horizon τ';
+        $('w5LeftMeta').textContent = 'No positive same-side turn bias (movement partial r = −0.055 at 200 ms)';
+        $('w5RightTitle').textContent = '2D Toroidal E–PV–Adaptation Grid CAN: 6 / 8 / 10 Hz Pacing Prediction';
+        $('w5RightMeta').textContent = '8→10 Hz locks to f_θ/2 (4.97 Hz); 8→6 Hz hits ~4 Hz floor';
+
+        const pL = 48, pR = 24, pT = 24, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
+        const sx = t => pL + ((t - 60) / 340) * pw, sy = v => pT + (1 - (v + 0.08) / 0.16) * ph;
+        [-0.06, -0.03, 0, 0.03, 0.06].forEach(v => {
+          const y = sy(v); gl.strokeStyle = v === 0 ? COL.ink2 : COL.grid; gl.beginPath(); gl.moveTo(pL, y); gl.lineTo(L.w - pR, y); gl.stroke();
+          txt(gl, pL - 6, y + 3.5, v.toFixed(2), COL.muted, 'right', 8.8, false, true);
+        });
+        const drawT = (arr, col, dash) => {
+          gl.save(); if (dash) gl.setLineDash([4, 3]);
+          gl.strokeStyle = col; gl.lineWidth = 2.1; gl.beginPath();
+          arr.forEach((v, i) => { i ? gl.lineTo(sx(tr.tausMs[i]), sy(v)) : gl.moveTo(sx(tr.tausMs[i]), sy(v)); });
+          gl.stroke(); gl.restore();
+        };
+        drawT(tr.azRaw, COL.ochre, true);
+        drawT(tr.movNull, COL.slate, true);
+        drawT(tr.azPart, COL.teal, false);
+        drawT(tr.movPart, COL.verm, false);
+        [60, 150, 200, 300, 400].forEach(t => txt(gl, sx(t), L.h - 12, `${t} ms`, COL.muted, 'center', 8.8, false, true));
+        txt(gl, L.w - pR - 4, pT + 10, '-- Azimuth raw / θ-null', COL.ochre, 'right', 8.8, true);
+        txt(gl, L.w - pR - 4, L.h - pB - 8, '— Movement partial r (−0.055)', COL.verm, 'right', 8.8, true);
+
+        const rL = 48, rR = 36, rT = 24, rB = 34, rw = R.w - rL - rR, rh = R.h - rT - rB;
+        const sxp = i => rL + (i / 2) * rw, syp = v => rT + (1 - (v - 0.5) / 5.5) * rh;
+        [1, 2, 3, 4, 5].forEach(v => {
+          const y = syp(v); gr.strokeStyle = v === 4 ? COL.ochre : COL.grid;
+          gr.save(); if (v === 4) gr.setLineDash([3, 3]);
+          gr.beginPath(); gr.moveTo(rL, y); gr.lineTo(R.w - rR, y); gr.stroke(); gr.restore();
+          txt(gr, rL - 6, y + 3.5, `${v} Hz`, COL.muted, 'right', 8.8, false, true);
+        });
+        gr.save(); gr.setLineDash([4, 3]); gr.strokeStyle = COL.cobalt; gr.lineWidth = 1.4;
+        gr.beginPath(); gr.moveTo(sxp(0), syp(3)); gr.lineTo(sxp(2), syp(5)); gr.stroke(); gr.restore();
+        const drawP = (arr, col, dash) => {
+          gr.save(); if (dash) gr.setLineDash([4, 3]);
+          gr.strokeStyle = col; gr.lineWidth = 2.3; gr.beginPath();
+          arr.forEach((v, i) => { i ? gr.lineTo(sxp(i), syp(v)) : gr.moveTo(sxp(i), syp(v)); });
+          gr.stroke(); gr.restore();
+          arr.forEach((v, i) => { gr.fillStyle = col; gr.beginPath(); gr.arc(sxp(i), syp(v), 4.0, 0, Math.PI * 2); gr.fill(); });
+        };
+        drawP(cp.adaptPeakHz, COL.teal, false);
+        drawP(cp.ablatePeakHz, COL.slate, true);
+        cp.hz.forEach((f, i) => {
+          txt(gr, sxp(i), R.h - 12, `${f} Hz θ`, COL.ink2, 'center', 9.0, true);
+          txt(gr, sxp(i), syp(cp.adaptPeakHz[i]) - 11, `${cp.adaptPeakHz[i].toFixed(2)} Hz`, COL.teal, 'center', 8.8, true, true);
+        });
+        txt(gr, rL + 6, rT + 10, '● Adaptive CAN (g=0.078)  -- f_θ/2 & g=0', COL.teal, 'left', 8.8, true);
+        $('w5Readout').textContent = 'Honest turn control: controlling past curvature eliminates naive azimuth correlation and reveals a negative movement-frame partial r (−0.055 at 200 ms, 7/7 pairs). Our 2D toroidal E–PV–adaptation CAN reproduces all 4 Exp 10 curves and predicts 8→10 Hz locks to 4.97 Hz while 8→6 Hz hits a ~4 Hz floor.';
+        $('w5Kpis').innerHTML = `
+          <div class="kpi"><span>Turn Partial r</span><strong class="verm">−0.055</strong></div>
+          <div class="kpi"><span>CAN @ 8 Hz</span><strong class="teal">4.00 Hz</strong></div>
+          <div class="kpi"><span>CAN @ 10 Hz</span><strong class="teal">4.97 Hz (f/2)</strong></div>
+          <div class="kpi"><span>CAN @ 6 Hz</span><strong>4.03 Hz floor</strong></div>`;
+      }
+    } else {
+      const e15 = D.exp15;
+      $('w5Title').textContent = 'Exp 15 · Dale’s-Law Conductance LIF (Slow NMDA 16×) & Zero-Relay BPTT Emergent Hubs';
+      if (w5Exp15View === 'lif') {
+        const lf = e15.lif;
+        $('w5LeftTitle').textContent = 'Conductance LIF 4-Ring Routing: Slow NMDA (M=16) Matches AMPA (M=256)';
+        $('w5LeftMeta').textContent = '16× fewer neurons · 15–23× lower 2 s Goldstone phase drift';
+        $('w5RightTitle').textContent = 'Conductance-LIF 6-Ring DH6 vs Star6 (M=64, NMDA, 32 Seeds)';
+        $('w5RightMeta').textContent = `${lf.dh6Speedup}× faster (${lf.dh6LockMs} vs ${lf.star6LockMs} ms) · ${lf.dh6Lesion}% lesion survival`;
+
+        const pL = 44, pR = 30, pT = 26, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
+        const sx = i => pL + (i / 3) * pw, sy = v => pT + (1 - v / 115) * ph;
+        [0, 25, 50, 75, 100].forEach(v => {
+          const y = sy(v); gl.strokeStyle = COL.grid; gl.beginPath(); gl.moveTo(pL, y); gl.lineTo(L.w - pR, y); gl.stroke();
+          txt(gl, pL - 6, y + 3.5, `${v}%`, COL.muted, 'right', 9.0, false, true);
+        });
+        const drawL = (arr, col) => {
+          gl.strokeStyle = col; gl.lineWidth = 2.4; gl.beginPath();
+          arr.forEach((v, i) => { i ? gl.lineTo(sx(i), sy(v)) : gl.moveTo(sx(i), sy(v)); });
+          gl.stroke();
+          arr.forEach((v, i) => { gl.fillStyle = col; gl.beginPath(); gl.arc(sx(i), sy(v), 3.8, 0, Math.PI * 2); gl.fill(); });
+        };
+        drawL(lf.routeNmda, COL.teal);
+        drawL(lf.routeAmpa, COL.verm);
+        lf.mA2.forEach((m, i) => txt(gl, sx(i), L.h - 12, `M=${m}`, COL.ink2, 'center', 9.0, true, true));
+        txt(gl, pL + 6, pT + 10, '● NMDA (80 ms): 96.9% at M=16', COL.teal, 'left', 9.0, true);
+        txt(gl, pL + 6, pT + 23, '● AMPA (5 ms): 21.9% at M=16 → 96.9% at M=256', COL.verm, 'left', 9.0, true);
+
+        const rL = 86, rR = 64, rT = 30, rB = 26, rw = R.w - rL - rR, rh = (R.h - rT - rB) / 2;
+        txt(gr, rL, 14, 'Dark = Intact S₄ · Teal = Hub-0 Lesion · Right = Lock ms', COL.muted, 'left', 9.0, true);
+        [['Star6 (ν=1)', lf.star6Intact, lf.star6Lesion, lf.star6LockMs], ['DH6 (ν=2)', lf.dh6Intact, lf.dh6Lesion, lf.dh6LockMs]].forEach(([lab, vi, vl, ms], i) => {
+          const y = rT + i * rh;
+          txt(gr, rL - 8, y + rh / 2, lab, COL.ink, 'right', 10.2, true);
+          gr.fillStyle = COL.ink; gr.fillRect(rL, y + 10, rw * (vi / 100), rh * 0.34);
+          gr.fillStyle = vl > 0 ? COL.teal : COL.verm; gr.fillRect(rL, y + 14 + rh * 0.38, Math.max(4, rw * (vl / 100)), rh * 0.34);
+          txt(gr, R.w - 4, y + rh / 2 - 6, `${vl.toFixed(1)}% surv`, vl > 0 ? COL.teal : COL.verm, 'right', 9.2, true, true);
+          txt(gr, R.w - 4, y + rh / 2 + 10, `${ms} ms`, COL.ochre, 'right', 9.2, true, true);
+        });
+        $('w5Readout').textContent = `Dale’s-law conductance LIF (64×M E-cells + shunting PV, 2 ms refractory): slow 80 ms NMDA slashes 2 s Goldstone drift 15–23× (M=16: 20.95° → 1.17°) and cuts required neurons 16× (M=16 NMDA hits 96.9%, matching M=256 AMPA), while LIF DH6 runs ${lf.dh6Speedup}× faster (${lf.dh6LockMs} vs ${lf.star6LockMs} ms) with ${lf.dh6Lesion}% Hub-0 lesion survival.`;
+        $('w5Kpis').innerHTML = `
+          <div class="kpi"><span>NMDA Savings</span><strong class="teal">16× Neurons</strong></div>
+          <div class="kpi"><span>M=16 Drift</span><strong class="teal">1.17° vs 21.0°</strong></div>
+          <div class="kpi"><span>LIF DH6 Speedup</span><strong class="teal">${lf.dh6Speedup}×</strong></div>
+          <div class="kpi"><span>DH6 Survival</span><strong class="teal">${lf.dh6Lesion}%</strong></div>`;
+      } else {
+        const bp = e15.bptt;
+        $('w5LeftTitle').textContent = 'Zero-Relay BPTT (S₃): Emergent Jamming Inversion & 4th-Ring Rescue';
+        $('w5LeftMeta').textContent = 'NO hand-coded relays · 321 jumps 21–22% → 100% with 1 free ring';
+        $('w5RightTitle').textContent = 'Zero-Relay BPTT (S₄ 6-Ring): Single-Hub Dropout (+74.2 pp Survival)';
+        $('w5RightMeta').textContent = 'Angular survival 17.6% → 91.8% (honest 13% amplitude-support caveat)';
+
+        const lItems = [
+          ['3-Ring All (321)', bp.jamAll.acc321, COL.verm],
+          ['3-Ring All (Cyc)', bp.jamAll.accCyc, COL.cobalt],
+          ['3-Ring Loc (321)', bp.jamLocal.acc321, COL.verm],
+          ['4-Ring Free (321)', bp.freeLocal0.acc321, COL.teal],
+          ['4-Ring Silenced', bp.freeLocal0.domLesionPct, COL.slate],
+        ];
+        const bL = 114, bR = 46, bT = 22, bB = 18, bw = L.w - bL - bR, bh = (L.h - bT - bB) / lItems.length;
+        lItems.forEach(([lab, val, col], i) => {
+          const y = bT + i * bh;
+          txt(gl, bL - 6, y + bh / 2 + 3, lab, COL.ink, 'right', 9.4, true);
+          gl.fillStyle = col; gl.fillRect(bL, y + 6, bw * (val / 100), bh - 12);
+          txt(gl, bL + bw * (val / 100) + 5, y + bh / 2 + 3, `${val.toFixed(1)}%`, col, 'left', 9.4, true, true);
+        });
+
+        const rItems = [
+          ['Loc+2Hubs (p=0)', bp.s4Local0.domLesionPct, bp.s4Local0.balance, COL.slate],
+          ['Loc+2Hubs (p=.25)', bp.s4LocalDrop.domLesionPct, bp.s4LocalDrop.balance, COL.teal],
+          ['All-to-All (p=0)', bp.s4All0.domLesionPct, bp.s4All0.balance, COL.slate],
+          ['All-to-All (p=.25)', bp.s4AllDrop.domLesionPct, bp.s4AllDrop.balance, COL.cobalt],
+        ];
+        const rL = 118, rR = 62, rT = 28, rB = 20, rw = R.w - rL - rR, rh = (R.h - rT - rB) / rItems.length;
+        txt(gr, rL, 14, 'Dominant-Hub Lesion Angular Recall (%) · Right = Balance', COL.muted, 'left', 8.8, true);
+        rItems.forEach(([lab, val, bal, col], i) => {
+          const y = rT + i * rh;
+          txt(gr, rL - 6, y + rh / 2 + 3, lab, COL.ink, 'right', 9.3, true);
+          gr.fillStyle = col; gr.fillRect(rL, y + 7, rw * (val / 100), rh - 14);
+          txt(gr, R.w - 4, y + rh / 2 + 3, `${val.toFixed(1)}% (${bal.toFixed(2)})`, col, 'right', 8.9, true, true);
+        });
+        $('w5Readout').textContent = 'Zero-hand-coded-relay BPTT spontaneously produces a +68 pp / +54 pp jamming inversion at K=N=3 (321 = 21–22% vs 3-cycles = 75–90%), hits 100% by recruiting a 4th free ring (50–65% spoke weight), and lifts 6-ring dominant-hub lesion survival +74.2 pp under dropout (17.6% → 91.8%, bal 0.72 → 0.89), while needing Part-A bistability for amplitude support.';
+        $('w5Kpis').innerHTML = `
+          <div class="kpi"><span>BPTT Jamming</span><strong class="verm">+68 / +54 pp</strong></div>
+          <div class="kpi"><span>+1 Free Hub</span><strong class="teal">100.0%</strong></div>
+          <div class="kpi"><span>Dropout Gain</span><strong class="teal">+74.2 pp</strong></div>
+          <div class="kpi"><span>Hub Balance</span><strong>0.72 → 0.89</strong></div>`;
+      }
+    }
+  }
+
+  ['Exp13', 'Exp14', 'Exp15'].forEach(tag => {
+    const el = $('w5Tab' + tag);
+    if (!el) return;
+    el.onclick = () => {
+      w5Tab = tag.toLowerCase();
+      setPressed(['w5TabExp13', 'w5TabExp14', 'w5TabExp15'], 'w5Tab' + tag);
+      renderW5SubControls();
+      paintWave5();
+    };
+  });
+  renderW5SubControls();
+
+  /* =========================================================================
+   * 6. 24-SLIDE DECK VIEWER (SCOPED KEYBOARD), FIGURE LIGHTBOX & BIBTEX COPY
    * ========================================================================= */
   let slideIdx = 1;
-  const totalSlides = 21, thumbBox = $('slideThumbs');
+  const totalSlides = 24, thumbBox = $('slideThumbs');
   for (let i = 1; i <= totalSlides; i++) {
     const num = String(i).padStart(2, '0');
     const btn = document.createElement('button');
@@ -1842,7 +2206,10 @@
     { tag: 'Wave-3 Exp 9', title: 'MEC 60 ms Peak: Collective Reversing Sweep vs Momentum', src: 'assets/figures/fig_biohpc_9_mec_theta_vs_momentum.png' },
     { tag: 'Wave-4 Exp 10', title: 'Two-Axis MEC Sweeps (8.16 Hz Forward vs 4.1 Hz Lateral)', src: 'assets/figures/fig_biohpc_10_mec_heading_sweeps.png' },
     { tag: 'Wave-4 Exp 11', title: 'Gamma–Poisson Calibration & 8-Area Visual Hierarchy', src: 'assets/figures/fig_biohpc_11_gamma_poisson_hierarchy.png' },
-    { tag: 'Wave-4 Exp 12', title: 'Spiking Phase Boundaries (M=1..1024) & 6-Ring DoubleHub DH6', src: 'assets/figures/fig_biohpc_12_spiking_and_dh6.png' }
+    { tag: 'Wave-4 Exp 12', title: 'Spiking Phase Boundaries (M=1..1024) & 6-Ring DoubleHub DH6', src: 'assets/figures/fig_biohpc_12_spiking_and_dh6.png' },
+    { tag: 'Wave-5 Exp 13', title: '15-Session Allen Visual Pathway: Thalamocortical Step & Thinned Recurrence', src: 'assets/figures/fig_biohpc_13_allen_recurrence.png' },
+    { tag: 'Wave-5 Exp 14', title: '7 Simultaneous MEC Module Pairs, Turn Control & 2D Grid CAN Pacing', src: 'assets/figures/fig_biohpc_14_mec_multimodule_can.png' },
+    { tag: 'Wave-5 Exp 15', title: 'Dale’s-Law Conductance LIF (NMDA 16×) & Zero-Relay BPTT Emergent Hubs', src: 'assets/figures/fig_biohpc_15_lif_and_bptt_hubs.png' }
   ];
   const fg = $('figGrid'), lb = $('lightbox');
   figs.forEach(f => {
@@ -1867,7 +2234,7 @@
     const reg = (name, description, inputSchema, execute) => {
       try { Promise.resolve(document.modelContext.registerTool({ name, description, inputSchema, execute, annotations: { readOnlyHint: true } })).catch(console.warn); } catch {}
     };
-    reg('query_paper_findings', 'Return verified headline quantitative findings across BioHPC Exp 1-12 (Waves 1-4), Task Lab 2.0, and 2x2 Plasticity Lab.', { type: 'object', properties: {}, additionalProperties: false }, async () => ({
+    reg('query_paper_findings', 'Return verified headline quantitative findings across BioHPC Exp 1-15 (Waves 1-5), Task Lab 2.0, and 2x2 Plasticity Lab.', { type: 'object', properties: {}, additionalProperties: false }, async () => ({
       exp4_workspace_hub: { p3_jammed_321_pct: 28.12, p3_inversion_pp: 23.44, star4_hub_cued_321_pct: 75.0, star4_hub_strict_vacant_pct: 0.0, p4_line_213_pct: 79.69, p4_line_321_pct: 6.25 },
       exp5_lag_triad: { mec_foraging_peak_ms: 60, mec_sleep_peak_ms: 100, visp_spikes_per_split: 3.36, tested_clean_spikes_per_split: 33.6 },
       exp6_optotagged_v1: { pv_linear_vs_quad_rmse_reduction_pct: 48, subspace_dot_motion_auroc_exact_spikes: 0.959, subspace_dot_motion_auroc_matched: 0.986, same_2pv_sessions_dots_matched: D.exp6.exp6b.samePvDotsMatched },
@@ -1877,6 +2244,9 @@
       exp10_mec_two_axis: { forward_amp_cm: 3.74, forward_null_cm: 0.15, perp_to_par_120ms_ratio: 3.05, lateral_2theta_rebound_pct: 40, bounded_oscillator_r2: 0.624, diffusion_r2: -2.19, ballistic_r2: -3.21 },
       exp11_gamma_poisson_hierarchy: { visp_alpha: 6.07, visp_nb_z_eb_tilt_pp: 4.06, visp_nb_z_eb_n50_tilt_pp: 1.87, visp_nb_z_eb_auroc: 0.681, visp_anscombe_auroc: 0.9714, visp_rate_q95_nb_vs_tpr_pct: 72.7, hierarchy_nb_vs_c1_spearman_rho: 0.786, hierarchy_p_exact: 0.0279 },
       exp12_spiking_and_dh6: { off_barrier_m_min: 4, m1024_drift_deg: 4.54, m1024_star4_321_pct: 98.44, m1024_p4_213_pct: 89.06, m1024_p4_321_pct: 6.25, m1024_interaction_pp: 82.81, dh6_double_swap_ms: 164.0, star6_double_swap_ms: 374.0, dh6_speedup: 2.28, dh6_hub0_lesion_pct: 100.0, star6_hub0_lesion_pct: 0.0 },
+      exp13_allen_15sess_recurrence: { n_sessions: 15, n_lgd: 8, cortex_minus_thalamus_full: 0.190, cortex_minus_thalamus_m30: 0.222, p_sign_flip: 0.0002, thinned_visam_c1_delta: 0.055, thinned_visam_all_delta: 0.124, running_cortical_areas_improved: 6 },
+      exp14_mec_multimodule_can: { n_pairs: 7, plv_par: 0.512, plv_perp: 0.611, max_pair_plv_perp: 0.821, cross_mod_120ms_ratio: 3.96, cross_mod_240ms_rebound_ratio: 3.35, open_field_turn_partial_r_200ms: -0.055, can_pacing_hz: { '6Hz': 4.03, '8Hz': 4.00, '10Hz': 4.97 } },
+      exp15_lif_and_bptt_hubs: { nmda_critical_m: 16, ampa_critical_m: 256, nmda_neuron_savings_x: 16, m16_drift_deg: { ampa: 20.95, nmda: 1.17 }, lif_dh6_speedup: 2.49, lif_dh6_lesion_pct: 98.8, bptt_jam_321_all_pct: 22.0, bptt_free_321_pct: 100.0, bptt_dropout_local_gain_pp: 74.2 },
       plasticity_lab_indep_2x2: { coupled_drift_4tau_deg: [26.41, -26.70], indep_drift_4tau_deg: [0.07, -0.51], indep_test_mae_deg: 6.04, frozen_test_mae_deg: 44.99, indep_scale1200_fail_rate_24seeds: 0.0 },
       task_lab_2: { intact_err_deg: 4.42, cut_err_deg: 30.35, uniform_activity_matched_err_deg: 90.68, equivariant_fourier_refit_deg: 28.99, unconstrained_refit_deg: 56.99 }
     }));
@@ -1889,8 +2259,8 @@
       const f1 = B.simulate({ world: 'conflict', count: 1, split: 0.5, angle, recurrent, noise: 0, drive: 0 }, { continuum }).frames.at(-1).rings[0];
       return { regime: B.regime({ recurrent }, continuum), massAligned: f0.mass, massConflict: f1.mass, massDropPct: 100 * (f1.mass - f0.mass) / f0.mass, orderConflict: f1.order };
     });
-    reg('inspect_biohpc_experiment', 'Return packed BioHPC dataset summary for exp3 through exp12.', {
-      type: 'object', properties: { exp: { type: 'string', enum: ['exp3', 'exp4', 'exp5', 'exp6', 'exp7', 'exp8', 'exp9', 'exp10', 'exp11', 'exp12'] } }, required: ['exp'], additionalProperties: false
+    reg('inspect_biohpc_experiment', 'Return packed BioHPC dataset summary for exp3 through exp15.', {
+      type: 'object', properties: { exp: { type: 'string', enum: ['exp3', 'exp4', 'exp5', 'exp6', 'exp7', 'exp8', 'exp9', 'exp10', 'exp11', 'exp12', 'exp13', 'exp14', 'exp15'] } }, required: ['exp'], additionalProperties: false
     }, async ({ exp }) => exp === 'exp4' ? { ...D.exp4, heroRaster: { tMsLen: D.exp4.heroRaster.tMs.length, targetDeg: D.exp4.heroRaster.targetDeg, checkpointMs: D.exp4.heroRaster.checkpointMs } } : D[exp]);
     reg('run_counterexample', 'Execute one of the five live browser counterexamples from counterexamples.js.', {
       type: 'object', properties: { which: { type: 'string', enum: ['twoFlashRing', 'gaussianPooling', 'harmonicClockWalk', 'threeSlotSinkhorn', 'monotoneVacancyRoute'] } }, required: ['which'], additionalProperties: false
@@ -1913,6 +2283,7 @@
     paintExp3();
     paintWave3();
     paintWave4();
+    paintWave5();
   }
   paintAll();
   let rTimer = 0;

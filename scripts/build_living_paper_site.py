@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build and verify the self-contained public Living Paper static site in docs/.
 
-Extracts exact verified BioHPC experiment receipts (Exp 3-12, Waves 1-4) into
+Extracts exact verified BioHPC experiment receipts (Exp 3-15, Waves 1-5) into
 docs/data/paper-bundle.js, syncs Circuit Bench v3.2 into docs/bench/, and stages
-14 publication figures, 21 slide previews, and standalone PDFs into docs/assets/.
+17 publication figures, 24 slide previews, and standalone PDFs into docs/assets/.
 
 Usage:
   python3 scripts/build_living_paper_site.py          # build / refresh docs/
@@ -732,6 +732,164 @@ def build_exp12():
     }
 
 
+def build_exp13():
+    d13 = json.loads((BIOHPC / "exp13" / "exp13_allen_recurrence_results.json").read_text())
+    areas_ord = ["LGd", "LP", "VISp", "VISl", "VISrl", "VISal", "VISpm", "VISam"]
+    h_map = {(r["qc"], r["mode"], r["detector"], r["subset"], r["area"]): r for r in d13["hierarchy"]}
+    hc_map = {(r["qc"], r["mode"], r["detector"], r["subset"], r["contrast"]): r for r in d13["hierarchy_contrasts"]}
+    tc_map = {(r["area"], r["window"], r["matching"], r["detector"], r["subset"]): r for r in d13["timecourse"]}
+    wc_map = {(r["area"], r["window"], r["matching"], r["detector"], r["subset"]): r for r in d13["window_contrasts"]}
+    beh_map = {(r["area"], r["metric"]): r for r in d13["behavior"]}
+
+    wins = ["w0_ff", "w1_early", "w2_sust", "w3_late"]
+    areas_out = []
+    for a in areas_ord:
+        hf = h_map[("full_qc", "full", "anscombe_residual", "exact_contrast=1+spikes", a)]
+        h30c = h_map[("full_qc", "matched_30", "anscombe_residual", "exact_contrast=1+spikes", a)]
+        h30a = h_map[("full_qc", "matched_30", "anscombe_residual", "all", a)]
+        w_c1 = [rnum(tc_map[(a, w, "unthinned", "anscombe_residual", "exact_contrast=1+spikes")]["auroc"], 3) for w in wins]
+        d_c1 = wc_map[(a, "w1_early", "binomial_thinned", "anscombe_residual", "exact_contrast=1+spikes")]
+        d_all = wc_map[(a, "w1_early", "binomial_thinned", "anscombe_residual", "all")]
+        ba = beh_map[(a, "anscombe_auroc")]
+        areas_out.append({
+            "area": a,
+            "nSess": int(hf["n_sessions"]),
+            "fullC1": rnum(hf["auroc"], 3),
+            "m30C1": rnum(h30c["auroc"], 3),
+            "m30All": rnum(h30a["auroc"], 3),
+            "winC1": w_c1,
+            "thinDeltaC1": rnum(d_c1["delta"], 3),
+            "thinPC1": rnum(d_c1["p_sign_flip"], 4),
+            "thinDeltaAll": rnum(d_all["delta"], 3),
+            "thinPAll": rnum(d_all["p_sign_flip"], 4),
+            "statAuroc": rnum(ba["mean_a"], 3),
+            "runAuroc": rnum(ba["mean_b"], 3),
+            "nBeh": int(ba["n_sessions"]),
+        })
+    ct_f = hc_map[("full_qc", "full", "anscombe_residual", "exact_contrast=1+spikes", "cortex_minus_thalamus")]
+    ct_30 = hc_map[("full_qc", "matched_30", "anscombe_residual", "exact_contrast=1+spikes", "cortex_minus_thalamus")]
+    return {
+        "nSessions": int(d13["n_sessions"]),
+        "windows": ["30-80 ms", "80-130 ms", "130-180 ms", "180-230 ms"],
+        "areas": areas_out,
+        "cortexMinusThalFull": rnum(ct_f["delta"], 3),
+        "cortexMinusThalFullP": rnum(ct_f["p_sign_flip"], 4),
+        "cortexMinusThalM30": rnum(ct_30["delta"], 3),
+        "cortexMinusThalM30P": rnum(ct_30["p_sign_flip"], 4),
+    }
+
+
+def build_exp14():
+    d14 = json.loads((BIOHPC / "exp14" / "exp14_mec_multimodule_results.json").read_text())
+    eq_lock = {(r["state"], r["control"]): r for r in d14["cross_module"] if r["level"] == "equal_rat" and r["measure"] == "locking"}
+    pairs = [
+        {
+            "label": f"{r['recording']} {r['unit'].replace('spikes_', '')}",
+            "plvPar": rnum(r["plv_parallel"], 3),
+            "plvPerp": rnum(r["plv_perp"], 3),
+            "rPerp": rnum(r["r_perp"], 3),
+            "reb": rnum(r["rebound_120_to_240"], 3),
+        }
+        for r in d14["cross_module"]
+        if r["level"] == "unit" and r["measure"] == "locking" and r["state"] == "high" and r["control"] == "observed"
+    ]
+    inc_hi = sorted([r for r in d14["cross_module"] if r["level"] == "equal_rat" and r["measure"] == "increment" and r["state"] == "high" and r["control"] == "theta_excess"], key=lambda r: r["lag_ms"])
+    cyc_hi = sorted([r for r in d14["cross_module"] if r["level"] == "equal_rat" and r["measure"] == "cycle" and r["state"] == "high" and r["control"] == "observed"], key=lambda r: r["lag_ms"])
+    cyc_nu = sorted([r for r in d14["cross_module"] if r["level"] == "equal_rat" and r["measure"] == "cycle" and r["state"] == "high" and r["control"] == "theta_replay"], key=lambda r: r["lag_ms"])
+    cyc_im = sorted([r for r in d14["cross_module"] if r["level"] == "equal_rat" and r["measure"] == "cycle" and r["state"] == "immobile" and r["control"] == "observed"], key=lambda r: r["lag_ms"])
+    tp = {(r["kind"], r["frame"], r["state"], r["control"], r["stratum"], int(r["tau_ms"])): r for r in d14["turn_prediction"]}
+    taus = [60, 100, 150, 200, 300, 400]
+    pc = {(r["g_adapt"], float(r["theta_hz"])): r for r in d14["pacing_comparison"]}
+    return {
+        "nPairs": len(pairs),
+        "locking": {
+            "highObs": {"plvPar": rnum(eq_lock[("high", "observed")]["plv_parallel"], 3), "plvPerp": rnum(eq_lock[("high", "observed")]["plv_perp"], 3), "rPerp": rnum(eq_lock[("high", "observed")]["r_perp"], 3)},
+            "immObs": {"plvPar": rnum(eq_lock[("immobile", "observed")]["plv_parallel"], 3), "plvPerp": rnum(eq_lock[("immobile", "observed")]["plv_perp"], 3)},
+            "highNull": {"plvPar": rnum(eq_lock[("high", "theta_replay")]["plv_parallel"], 3), "plvPerp": rnum(eq_lock[("high", "theta_replay")]["plv_perp"], 3)},
+            "pairs": pairs,
+        },
+        "lagsMs": [int(r["lag_ms"]) for r in inc_hi],
+        "incPar": [rnum(r["cov_parallel_cm2"], 2) for r in inc_hi],
+        "incPerp": [rnum(r["cov_perp_cm2"], 2) for r in inc_hi],
+        "cycLagsMs": [int(r["lag_ms"]) for r in cyc_hi],
+        "cycFast": [rnum(r["r_ab_perp"], 4) for r in cyc_hi],
+        "cycNull": [rnum(r["r_ab_perp"], 4) for r in cyc_nu],
+        "cycImm": [rnum(r["r_ab_perp"], 4) for r in cyc_im],
+        "turns": {
+            "tausMs": taus,
+            "movPart": [rnum(tp[("consensus", "movement", "high", "observed", "all", t)]["partial_r"], 4) for t in taus],
+            "movNull": [rnum(tp[("consensus", "movement", "high", "theta_replay", "all", t)]["partial_r"], 4) for t in taus],
+            "azRaw": [rnum(tp[("consensus", "azimuth", "high", "observed", "all", t)]["raw_r"], 4) for t in taus],
+            "azPart": [rnum(tp[("consensus", "azimuth", "high", "observed", "all", t)]["partial_r"], 4) for t in taus],
+        },
+        "canPacing": {
+            "hz": [6, 8, 10],
+            "adaptPeakHz": [rnum(pc[(0.078, float(f))]["mean_peak_hz"], 2) for f in (6, 8, 10)],
+            "adaptFrac": [rnum(pc[(0.078, float(f))]["lateral_peak_fraction"], 3) for f in (6, 8, 10)],
+            "ablatePeakHz": [rnum(pc[(0.0, float(f))]["mean_peak_hz"], 2) for f in (6, 8, 10)],
+        },
+    }
+
+
+def build_exp15():
+    d15 = json.loads((BIOHPC / "exp15" / "exp15_lif_bptt_results.json").read_text())
+    pa, pb = d15["part_a"], d15["part_b"]
+    a1 = {(r["synapse"], r["M"]): r for r in pa["rows"] if r["test"] == "A1"}
+    c2 = {(c["synapse"], c["M"]): c for c in pa["contrasts"]}
+    a3_sum = {(r["topology"], r["status"]): rnum(r["nonidentity_strict_recall"] * 100.0, 1) for r in pa["A3"]["summary"]}
+    a3_3254 = {(r["topology"], r["status"]): r for r in pa["A3"]["rows"] if r["target"] == "3254"}
+    cells = {(c["K"], c["N"], c["graph"], c["p_drop"], c["silence"]): c for c in pb["cells"]}
+
+    def b_cell(k):
+        c = cells[k]
+        inc = c["evaluation"]["intact"]
+        dom = c["evaluation"].get("dominant_lesion", {}).get("mean", {})
+        both = c["evaluation"].get("both_lesion", {}).get("mean", {})
+        bt = inc["by_target"]
+        return {
+            "intactPct": rnum(inc["mean"]["joint_accuracy"] * 100.0, 1),
+            "supPct": rnum(inc["mean"]["supported_joint_accuracy"] * 100.0, 1),
+            "acc321": rnum(bt["321"]["joint_accuracy"] * 100.0, 1) if "321" in bt else None,
+            "accCyc": rnum(0.5 * (bt["231"]["joint_accuracy"] + bt["312"]["joint_accuracy"]) * 100.0, 1) if "231" in bt else None,
+            "domLesionPct": rnum(dom["joint_accuracy"] * 100.0, 1) if dom else None,
+            "domSupPct": rnum(dom["supported_joint_accuracy"] * 100.0, 1) if dom else None,
+            "bothLesionPct": rnum(both["joint_accuracy"] * 100.0, 1) if both else None,
+            "spokePct": rnum(c["wiring"]["spoke_fraction"] * 100.0, 1),
+            "balance": rnum(c["wiring"].get("hub_balance_index"), 3),
+        }
+
+    return {
+        "hardware": d15.get("hardware", "A100 GPU"),
+        "elapsedS": rnum(d15["elapsed_s"], 1),
+        "lif": {
+            "mAll": [1, 4, 16, 64, 256],
+            "mA2": [4, 16, 64, 256],
+            "driftAmpa": [rnum(a1[("AMPA", m)]["bump_median_drift_deg"], 2) for m in (1, 4, 16, 64, 256)],
+            "driftNmda": [rnum(a1[("NMDA", m)]["bump_median_drift_deg"], 2) for m in (1, 4, 16, 64, 256)],
+            "routeAmpa": [rnum(c2[("AMPA", m)]["min_common_strict"] * 100.0, 1) for m in (4, 16, 64, 256)],
+            "routeNmda": [rnum(c2[("NMDA", m)]["min_common_strict"] * 100.0, 1) for m in (4, 16, 64, 256)],
+            "dh6Speedup": rnum(pa["A3"]["median_star_over_dh_speedup"], 2),
+            "star6Intact": a3_sum[("Star6", "intact")],
+            "star6Lesion": a3_sum[("Star6", "hub0_lesion")],
+            "dh6Intact": a3_sum[("DH6", "intact")],
+            "dh6Lesion": a3_sum[("DH6", "hub0_lesion")],
+            "star6LockMs": rnum(a3_3254[("Star6", "intact")]["t_converge_ms"], 0),
+            "dh6LockMs": rnum(a3_3254[("DH6", "intact")]["t_converge_ms"], 0),
+        },
+        "bptt": {
+            "jamAll": b_cell((3, 3, "all", 0.0, 0.0)),
+            "jamLocal": b_cell((3, 3, "local", 0.0, 0.0)),
+            "freeAll0": b_cell((3, 4, "all", 0.0, 0.0)),
+            "freeLocal0": b_cell((3, 4, "local", 0.0, 0.0)),
+            "freeLocalSil": b_cell((3, 4, "local", 0.0, 0.1)),
+            "s4Local0": b_cell((4, 6, "local", 0.0, 0.0)),
+            "s4LocalDrop": b_cell((4, 6, "local", 0.25, 0.0)),
+            "s4All0": b_cell((4, 6, "all", 0.0, 0.0)),
+            "s4AllDrop": b_cell((4, 6, "all", 0.25, 0.0)),
+        },
+    }
+
+
 def verify_scientific_invariants(bundle: dict):
     """Independent assertions preventing silent column/endpoint extraction bugs."""
     e4 = { (c["id"], c["eta"]): c for c in bundle["exp4"]["conditions"] }
@@ -816,6 +974,26 @@ def verify_scientific_invariants(bundle: dict):
     assert g12["Star6"]["lesionPct"] == 0.0 and g12["DH6"]["lesionPct"] == 100.0 and g12["C6"]["lesionPct"] == 100.0
     assert abs(g12["DH6"]["doubleSwapMs"] - 164.0) < 1.0 and abs(g12["Star6"]["doubleSwapMs"] - 374.0) < 1.0
 
+    # Wave-5 Exp 13 15-session Allen recurrence & thalamocortical step
+    e13 = bundle["exp13"]
+    assert e13["nSessions"] == 15 and abs(e13["cortexMinusThalFull"] - 0.190) < 0.005 and e13["cortexMinusThalFullP"] < 0.001
+    visam13 = [a for a in e13["areas"] if a["area"] == "VISam"][0]
+    assert visam13["thinDeltaC1"] > 0.05 and visam13["thinPC1"] < 0.001 and visam13["runAuroc"] > 0.99
+
+    # Wave-5 Exp 14 multi-module MEC locking, turn control & 2D CAN pacing
+    e14 = bundle["exp14"]
+    assert e14["nPairs"] == 7 and abs(e14["locking"]["highObs"]["plvPerp"] - 0.611) < 0.01
+    assert e14["cycFast"][4] > 3.0 * e14["cycFast"][2], "Exp14 cross-module 240 ms rebound wrong"
+    assert e14["turns"]["movPart"][3] < -0.04, "Exp14 200 ms movement partial_r should be negative"
+    assert abs(e14["canPacing"]["adaptPeakHz"][2] - 4.97) < 0.15
+
+    # Wave-5 Exp 15 conductance LIF NMDA 16x savings & zero-relay BPTT emergent hubs
+    e15 = bundle["exp15"]
+    assert e15["lif"]["routeNmda"][1] > 95.0 and e15["lif"]["routeAmpa"][1] < 30.0
+    assert abs(e15["lif"]["dh6Speedup"] - 2.49) < 0.05 and e15["lif"]["dh6Lesion"] > 95.0 and e15["lif"]["star6Lesion"] == 0.0
+    assert e15["bptt"]["jamAll"]["acc321"] < 30.0 and e15["bptt"]["freeAll0"]["acc321"] == 100.0
+    assert e15["bptt"]["s4LocalDrop"]["domLesionPct"] - e15["bptt"]["s4Local0"]["domLesionPct"] > 70.0
+
 
 def sync_assets():
     bench_dst = DOCS / "bench"
@@ -840,6 +1018,9 @@ def sync_assets():
         REPO / "figures" / "biohpc" / "fig_biohpc_10_mec_heading_sweeps.png",
         REPO / "figures" / "biohpc" / "fig_biohpc_11_gamma_poisson_hierarchy.png",
         REPO / "figures" / "biohpc" / "fig_biohpc_12_spiking_and_dh6.png",
+        REPO / "figures" / "biohpc" / "fig_biohpc_13_allen_recurrence.png",
+        REPO / "figures" / "biohpc" / "fig_biohpc_14_mec_multimodule_can.png",
+        REPO / "figures" / "biohpc" / "fig_biohpc_15_lif_and_bptt_hubs.png",
     ]:
         shutil.copy2(src, fig_dst / src.name)
 
@@ -875,7 +1056,7 @@ def main():
     args = ap.parse_args()
 
     bundle = {
-        "version": "3.0",
+        "version": "4.0",
         "exp4": build_exp4(),
         "exp6": build_exp6(),
         "exp5": build_exp5(),
@@ -886,6 +1067,9 @@ def main():
         "exp10": build_exp10(),
         "exp11": build_exp11(),
         "exp12": build_exp12(),
+        "exp13": build_exp13(),
+        "exp14": build_exp14(),
+        "exp15": build_exp15(),
     }
     verify_scientific_invariants(bundle)
     js_payload = "globalThis.PAPER_DATA = " + json.dumps(bundle, separators=(",", ":")) + ";\n"

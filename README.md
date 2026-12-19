@@ -10,9 +10,9 @@
 
 ## Quick Links
 
-- **Interactive Research Discussion Note (Self-Contained Web Site):** [`docs/index.html`](./docs/index.html) *(pure-light interactive site v3 with Waves 1–4 BioHPC Exp 1–12 sandboxes, live counterexamples, 21-slide theater, 14 zoomable figures, WebMCP API, and embedded 3D Circuit Bench; live at `https://jamiesonlabutsw.github.io/equivariant-bayesian-neural-circuits/`)*
-- **Discussion Note (29-Page PDF with Waves 1–4 BioHPC Suite):** [`Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf`](./Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf)
-- **21-Slide Conceptual & BioHPC Deck (16:9 PDF):** [`Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf`](./Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf)
+- **Interactive Research Discussion Note (Self-Contained Web Site):** [`docs/index.html`](./docs/index.html) *(pure-light interactive site v4 with Waves 1–5 BioHPC Exp 1–15 sandboxes, live counterexamples, 24-slide theater, 17 zoomable figures, WebMCP API, and embedded 3D Circuit Bench; live at `https://jamiesonlabutsw.github.io/equivariant-bayesian-neural-circuits/`)*
+- **Discussion Note (34-Page PDF with Waves 1–5 BioHPC Suite):** [`Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf`](./Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf)
+- **24-Slide Conceptual & BioHPC Deck (16:9 PDF):** [`Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf`](./Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf)
 - **Interactive Browser Laboratories (`Circuit Bench v3.2` — Explorer, Task Lab 2.0 & 2×2 Recurrent Plasticity Lab):** [`circuit-bench/README.md`](./circuit-bench/README.md) · [`dist/index.html`](./circuit-bench/dist/index.html) · [`dist/tasks.html`](./circuit-bench/dist/tasks.html) · [`dist/learn.html`](./circuit-bench/dist/learn.html) · [`LEARNING.md`](./circuit-bench/LEARNING.md)
 - **Open Questions & Candidate Follow-Up Studies:** [`OPEN_QUESTIONS.md`](./OPEN_QUESTIONS.md)
 - **Executable Counterexamples & Independent Audits:** [`circuit-bench/dist/counterexamples.js`](./circuit-bench/dist/counterexamples.js) · [`scripts/verify_full_theory/run_all_checks.py`](./scripts/verify_full_theory/run_all_checks.py) · [`scripts/verify_hardened_math.py`](./scripts/verify_hardened_math.py)
@@ -25,13 +25,13 @@ Normative theories of neural circuit computation have largely evolved along two 
 1. **Track A — Stochastic Bayesian Microcircuits:** E–PV–SOM canonical continuous attractor networks (CANs) implementing Langevin and Hamiltonian posterior sampling, Fisher natural-gradient adaptation, resting-to-evoked annealing, concurrent model evidence computation, and Gamma scale-mixture heavy-tailed sampling.
 2. **Track B — Algebraic Group & Diffusion Representations:** $U(1)$ head-direction Lie-algebra path integration, conformal isometric $\mathbb{T}^2$ hexagonal grid tori, multi-scale random-walk heat-kernel place fields ($P_\tau = e^{\tau\Delta}$), Cayley-graph working-memory sequence permutation ($C(S_n,G)$), and songbird premotor reset monoids ($R^2 = R$).
 
-This repository explores how **Track A and Track B connect through $G$-equivariant stochastic dynamics and harmonic analysis** on compact and finite groups, pairs four bridge theorems with four extensions of the existing circuit models, reports exploratory pilot analyses across **three open multi-species electrophysiology recordings** alongside **twelve completed UTSW BioHPC computational studies (Waves 1–4)**, provides **three browser-native interactive circuit labs** (16-ring Explorer, Task Lab 2.0, and a decoupled $2\times 2$ Differentiable Recurrent Plasticity Lab), and outlines open questions across **Systems Neuroscience and NeuroAI** ([`OPEN_QUESTIONS.md`](./OPEN_QUESTIONS.md)).
+This repository explores how **Track A and Track B connect through $G$-equivariant stochastic dynamics and harmonic analysis** on compact and finite groups, pairs four bridge theorems with four extensions of the existing circuit models, reports exploratory pilot analyses across **three open multi-species electrophysiology recordings** alongside **fifteen completed UTSW BioHPC computational studies (Waves 1–5)**, provides **three browser-native interactive circuit labs** (16-ring Explorer, Task Lab 2.0, and a decoupled $2\times 2$ Differentiable Recurrent Plasticity Lab), and outlines open questions across **Systems Neuroscience and NeuroAI** ([`OPEN_QUESTIONS.md`](./OPEN_QUESTIONS.md)).
 
 ![Figure 1: The Algebraic-Bayesian Unification Architecture](./figures/fig1_unification_architecture.png)
 
 ---
 
-## 21-Slide Conceptual & BioHPC Overview (Waves 1–4)
+## 24-Slide Conceptual & BioHPC Overview (Waves 1–5)
 
 | Slide 1: Cover | Slide 2: Two Tracks, One Circuit |
 | :---: | :---: |
@@ -73,9 +73,13 @@ This repository explores how **Track A and Track B connect through $G$-equivaria
 | :---: | :---: |
 | ![Slide 19](./figures/slides_preview/slide-19.png) | ![Slide 20](./figures/slides_preview/slide-20.png) |
 
-| Slide 21: Emergent Primitive ("Lift, Resonate, Commit") | |
+| Slide 21: Wave-5 Exp 13 — 15-Session Visual Recurrence | Slide 22: Wave-5 Exp 14 — Multi-Module MEC & 2D CAN |
 | :---: | :---: |
-| ![Slide 21](./figures/slides_preview/slide-21.png) | |
+| ![Slide 21](./figures/slides_preview/slide-21.png) | ![Slide 22](./figures/slides_preview/slide-22.png) |
+
+| Slide 23: Wave-5 Exp 15 — Conductance LIF & BPTT Hubs | Slide 24: Emergent Primitive ("Lift, Resonate, Commit") |
+| :---: | :---: |
+| ![Slide 23](./figures/slides_preview/slide-23.png) | ![Slide 24](./figures/slides_preview/slide-24.png) |
 
 ---
 
@@ -111,6 +115,9 @@ This repository explores how **Track A and Track B connect through $G$-equivaria
 - **Exp 10 (Wave 4 — all 9 real Gardner MEC module-days, 3 rats):** Heading-aligned 2D projection splits the collective sweep into two orthogonal frequencies—**$8.16\text{ Hz}$ forward theta sweeps** (**$3.74\text{ cm}$** peak-to-trough, $25\times$ above theta-phase replay; $60\text{ ms}$ peak $24.64\text{ cm}^2$ collapsing $2.74\times$ at $120\text{ ms}$) coupled to **$\sim 4.1\text{ Hz}$ alternating left–right sweeps** (perpendicular excess **$3.05\times$ larger** than parallel at $120\text{ ms}$, $+70\%$ shared lateral variance at the forward peak, and $+40\%$ cycle-to-cycle lateral rebound from $120\to 240\text{ ms}$)—well-fit by a **2D bounded restoring oscillator** (**$R^2=+0.624$** vs. $-2.19$ pure diffusion and $-3.21$ unbounded ballistic).
 - **Exp 11 (Wave 4 — 5 Allen NWB sessions $\times$ 8 visual areas, 258 fits):** Measures super-Poisson Gamma shapes **$\hat{\alpha}\in[3.93,9.83]>1$** across all eight thalamic and cortical visual areas (`LGd`, `LP`, `VISp`, `VISl`, `VISrl`, `VISal`, `VISpm`, `VISam`), reveals the quadratic-variance calibration-vs-power trade-off (`nb_z_eb` cuts `VISp` FPR tilt $3.1\times$ to **$4.06\text{ pp}$** / **$1.87\text{ pp}$** at $N=50$ while attenuating OOD to $0.681$, whereas concave `anscombe` and `rate_q95_nb_vs` preserve **$0.953$–$0.971$ AUROC** and **$70.4$–$72.7\%$ TPR**), and shows subspace OOD resonance climbs monotonically along the anatomical Siegle et al. (2021) hierarchy (**$\rho=+0.786, p_{\mathrm{exact}}=0.0279$**).
 - **Exp 12 (Wave 4 — Blackwell GPU, 64 seeds, 11.3s):** Separates two Poisson spiking phase boundaries (OFF-basin shot-noise stability requires only **$M\ge 4$** neurons/bin with $0/64$ ignitions, whereas $2\text{ s}$ continuous Goldstone drift decays as $1/\sqrt{M}$ from $74.8^\circ\to 4.5^\circ$, lifting `Star4 321` to **$98.4\%$** vs. **$6.25\%$** for `P4` at $M=1024$, **$+82.8\text{ pp}$** interaction; note `P4 213` reached $57/64=89.1\%$, 1 seed shy of $90\%$) and validates 6-ring bistable routing where **`DoubleHub DH6`** executes commuting double-swap `(23)(45)` in **$164\text{ ms}$ vs. $374\text{ ms}$** for serial `Star6` (**$2.28\times$ speedup**) while surviving single-hub lesions at **$100\%$** ($23/23$ vs. **$0\%$** for `Star6`).
+- **Exp 13 (Wave 5 — 15 Allen Visual Coding NWB sessions, $n=8$ `LGd`, $n=13$ `LP`, 24.9s):** Refines the visual-pathway gradient into a sharp **thalamocortical step** (**$+0.190$** full / **$+0.222$** $N=30$, $p=0.0002$ separating both `LGd` and higher-order thalamus `LP` from all 6 cortical areas), proves via exact trial-level **binomial spike thinning** ($0$ spike-count gap across equal $50\text{ ms}$ windows) that higher visual cortex sharpens significantly from $30$--$80\text{ ms}$ into $80$--$130\text{ ms}$ (**`VISam` $+0.055$ $c=1$+spikes / $+0.124$ all, $p\le 0.0001$**; `VISl`/`VISal`/`VISpm` $+0.036$--$+0.049$) while thalamus declines, and shows locomotion sharpens all $6/6$ cortical areas (up to $0.997$ in `VISam`, keeping $J<J_c$ intact).
+- **Exp 14 (Wave 5 — 7 simultaneous Gardner MEC module pairs + 2D toroidal grid CAN, 51.4s):** Proves both axes phase-lock globally across zero-shared-neuron anatomical modules (**$\mathrm{PLV}_\perp=0.611$**, $8.4\times$ above replay, max $0.821$; **$3.96\times$** split at $120\text{ ms}$; **$3.35\times$** $2\theta$ rebound at $240\text{ ms}$), honestly refutes positive same-side open-field turn prediction (past-controlled movement $r=-0.055, p\le 0.05$ in $7/7$ pairs), and demonstrates a 2D E–PV–adaptation grid CAN predicting an asymmetric medial-septum pacing law ($8\to 10\text{ Hz}\Rightarrow 4.97\text{ Hz}$; $8\to 6\text{ Hz}\Rightarrow 4.03\text{ Hz}$ floor).
+- **Exp 15 (Wave 5 — A100 GPU, 68.4s, 22/22 tests):** Dale's-law conductance LIF with slow $80\text{ ms}$ NMDA cuts $2\text{ s}$ phase drift **$15$--$23\times$** and slashes the neuron count for $\ge 90\%$ common-neighbor routing **$16\times$** (**$M=16$ NMDA $=96.9\%$**, matching $M=256$ AMPA; conductance-LIF `DH6` runs **$2.49\times$ faster** at $582$ vs. $1{,}452\text{ ms}$ with **$98.8\%$** Hub-0 lesion survival), while **zero-hand-coded-relay BPTT** spontaneously exhibits a **$+54$--$68\text{ pp}$ jamming inversion** at $K=N=3$, recruits a 4th free ring to hit **$100\%$ `321` recall**, and boosts 6-ring dominant-hub lesion angular survival **$+74.2\text{ pp}$** under dropout ($17.6\%\to 91.8\%$, balance $0.72\to 0.89$, while noting a $13\%$ amplitude-support gap without Part-A bistability).
 - **Differentiable Plasticity Lab (`learn.html`) & Executable Counterexamples (`counterexamples.js`):** Decoupling memory identity and turn sign in an **Independent 2×2** steering task eliminates pre-instruction $4\tau$ drift (`+26.41°/−26.70°` $\to$ **`+0.07°/−0.51°`**; $6.04^\circ$ unseen-time MAE vs. $44.99^\circ$ frozen local kernels; `0/24` failures at scale `1200`), alongside 5 runnable boundary-condition counterexamples (`20/20` JS tests) and 5 independent Python theory audits (`5/5` pass).
 
 ![Figure 6: Exploratory Pilot Across Three Open Recordings](./figures/fig6_real_neural_data_teaser.png)
@@ -120,21 +127,21 @@ This repository explores how **Track A and Track B connect through $G$-equivaria
 ## Repository Structure & Quick Reproduction
 
 ```text
-├── Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf   # Compiled 29-page note (Waves 1–4 BioHPC)
-├── Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf           # Compiled 21-slide conceptual & BioHPC deck
+├── Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf   # Compiled 34-page note (Waves 1–5 BioHPC)
+├── Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf           # Compiled 24-slide conceptual & BioHPC deck
 ├── circuit-bench/                                                    # Explorer + Task Lab 2.0 + 2×2 Plasticity Lab + Counterexamples
 ├── main.tex / references.bib / slides.tex                            # LaTeX manuscript & Beamer sources
 ├── OPEN_QUESTIONS.md                                                 # Open neuroscience & NeuroAI follow-up questions
 ├── LICENSE                                                           # MIT License
 ├── docs/
-│   ├── index.html / living-paper.css / living-paper.js               # Pure-light Interactive Discussion Note v3 (GitHub Pages)
+│   ├── index.html / living-paper.css / living-paper.js               # Pure-light Interactive Discussion Note v4 (GitHub Pages)
 │   ├── bench/                                                        # Embedded Explorer, Task Lab 2.0, Train Circuits & Counterexamples
-│   ├── data/paper-bundle.js                                          # Pre-bundled verified BioHPC Exp 1–12 dataset (173 KB)
-│   └── assets/                                                       # Figures (Waves 1–4), 21 slide PNGs, & downloadable PDFs
-├── data/biohpc/                                                      # Complete BioHPC Exp 1–12 outputs (Waves 1–4)
-├── scripts/biohpc/                                                   # BioHPC Exp 1–12, unit test, SLURM, & plotting scripts
+│   ├── data/paper-bundle.js                                          # Pre-bundled verified BioHPC Exp 1–15 dataset (178 KB)
+│   └── assets/                                                       # Figures (Waves 1–5), 24 slide PNGs, & downloadable PDFs
+├── data/biohpc/                                                      # Complete BioHPC Exp 1–15 outputs (Waves 1–5)
+├── scripts/biohpc/                                                   # BioHPC Exp 1–15, unit test, SLURM, & plotting scripts
 ├── scripts/verify_full_theory/                                       # 5 independent Python theory & data audit scripts
-├── figures/                                                          # Vector PDFs + 300-DPI PNGs (Figs 1–6 + BioHPC 0–12)
+├── figures/                                                          # Vector PDFs + 300-DPI PNGs (Figs 1–6 + BioHPC 0–15)
 ├── data/                                                             # All 18 CSV, JSON & NPZ datasets
 └── scripts/                                                          # Standalone NumPy + Matplotlib pipelines
 ```
@@ -160,7 +167,7 @@ python3 scripts/generate_all_figures.py
 python3 scripts/generate_fig6_real_teaser.py
 python3 scripts/generate_clean_slide_visuals.py
 
-# 5. Compile the discussion note and 21-slide Beamer deck
+# 5. Compile the discussion note and 24-slide Beamer deck
 pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 cp main.pdf Equivariant_Bayesian_Neural_Circuits_Preprint_Draft_Dec2026.pdf
 pdflatex slides.tex && pdflatex slides.tex
