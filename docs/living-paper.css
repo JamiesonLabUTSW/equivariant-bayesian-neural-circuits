@@ -301,9 +301,27 @@ canvas.chart { display: block; width: 100%; max-width: 100%; background: #ffffff
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
   margin-top: 12px;
 }
-#w3Kpis, #w4Kpis, #w5Kpis {
+#w3Kpis, #w4Kpis, #w5Kpis, #w6Kpis {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
 }
+#widgetWave6 .inst-controls, #widgetWave6 .pane-head {
+  flex-direction: column; align-items: flex-start; min-width: 0;
+}
+#widgetWave6 .pane-head { gap: 4px; min-height: 58px; }
+#widgetWave6 .seg button { white-space: normal; line-height: 1.25; }
+#widgetWave6 .chart-legend { min-height: 24px; }
+#widgetWave6 canvas { cursor: crosshair; }
+#widgetWave6 canvas:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+#widgetWave6 .chart-legend i.line { height: 0; width: 14px; border-top: 2px dashed; }
+#w6Readout { padding: 10px 12px; margin-top: 12px; font: .86rem/1.55 var(--sans); }
+#w6Values { flex: 1 1 60%; min-width: 0; }
+#w6Values summary { cursor: pointer; font-weight: 600; }
+#w6DataTables { overflow-x: auto; }
+#w6DataTables table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+#w6DataTables th, #w6DataTables td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--hairline); }
+#w6DataTables caption, #w6DataTables th:first-child { text-align: left; }
+#w6DataTables caption { margin-top: 12px; font-weight: 600; color: var(--ink); }
 .kpi {
   background: var(--tint); border: 1px solid var(--hairline); border-radius: 8px;
   padding: 9px 11px;
@@ -467,6 +485,9 @@ dialog.lightbox::backdrop { background: rgba(20, 28, 39, .55); backdrop-filter: 
   .inst-pane + .inst-pane { border-left: 0; border-top: 1px solid var(--hairline); }
 }
 @media (max-width: 640px) {
+  #w6Kpis .kpi strong { font-size: .94rem; overflow-wrap: anywhere; }
+  #widgetWave6 .seg { display: grid; width: 100%; }
+  #widgetWave6 .inst-controls { width: 100%; }
   .topbar-inner { padding: 10px 14px; gap: 8px; }
   .hero-inner, .primitive-ribbon, .shell { padding-left: 14px; padding-right: 14px; }
   .slider-row, .kpi-strip, .irrep-cards { grid-template-columns: minmax(0, 1fr); }

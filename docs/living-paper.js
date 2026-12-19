@@ -1,5 +1,5 @@
-/* Equivariant Probabilistic Neural Circuits — Living Paper Interactive Controller (v2.0)
- * Pure-light Nature / Distill.pub canvases powered by real BioHPC receipts + live Circuit Bench engine.js/readout.js.
+/* Equivariant Probabilistic Neural Circuits — Living Paper Interactive Controller (v5.0)
+ * Pure-light Nature / Distill.pub canvases powered by real BioHPC receipts + live Circuit Bench v3.2 engine.js/readout.js.
  */
 'use strict';
 (() => {
@@ -501,8 +501,8 @@
 
       const same = d6b.samePvDotsMatched || {};
       $('exp6RealKpis').innerHTML = `
-        <div class="kpi"><span>Dot Motion Residual (n=${resDots?.nSessions || 5})</span><strong class="teal">${resDots ? resDots.auroc.toFixed(3) : '—'} AUROC</strong></div>
-        <div class="kpi"><span>Same-2 PV Sessions (c=1)</span><strong class="teal">${same.residual?.toFixed(3) || '0.980'} vs ${same['low_broad_E/tag_PV']?.toFixed(3) || '0.337'}</strong></div>
+        <div class="kpi"><span>Dot motion · ${resDots.nTarget} ${exp6Subset === 'all' ? 'trials' : 'pairs'}</span><strong class="teal">${resDots ? resDots.auroc.toFixed(3) : '—'} AUROC</strong></div>
+        <div class="kpi"><span>E/PV vs residual · ${same.nPairs} pairs</span><strong class="teal">${same['low_broad_E/tag_PV'].toFixed(3)} vs ${same.residual.toFixed(3)}</strong></div>
         <div class="kpi"><span>Subspace Contrast CV</span><strong class="teal">${d6b.driftCV.projection_fraction?.toFixed(3) || '0.020'} (5–8× flat)</strong></div>`;
       $('exp6Hover').textContent = exp6Subset === 'all'
         ? 'Hover any stimulus row for exact AUROCs. Reference = held-out gratings (c ≥ 0.08).'
@@ -539,8 +539,8 @@
       $('exp6RealKpis').innerHTML = `
         <div class="kpi"><span>PV+ Linear vs Quad (n=${f1.nPV})</span><strong class="teal">${f1.linearRmse} vs ${f1.quadraticRmse} Hz</strong></div>
         <div class="kpi"><span>PV+ Linear vs Quad (n=${f2.nPV})</span><strong class="teal">${f2.linearRmse} vs ${f2.quadraticRmse} Hz</strong></div>
-        <div class="kpi"><span>Linear PV Advantage</span><strong class="teal">−48% RMSE</strong></div>`;
-      $('exp6Hover').textContent = '9 uneven display contrasts (0.01 to 1.0, equally spaced index axis). Linear PV beats quadratic PV across both measurable Pvalb sessions.';
+        <div class="kpi"><span>PV RMSE reductions</span><strong class="teal">${f1.reductionPct}% / ${f2.reductionPct}%</strong></div>`;
+      $('exp6Hover').textContent = '9 uneven display contrasts (0.01 to 1.0, equally spaced index axis). Mean RMSE reduction was about 48% across the two evaluable Pvalb sessions.';
     } else {
       // 6A Rings (100x contrast TPR) + 6B Contrast-Stratified FPR calibration
       $('exp6RightTitle').textContent = 'Exp 6A (100× Contrast Rings) & Exp 6B FPR Calibration';
@@ -787,7 +787,7 @@
     const pr = prep('exp5RealCanvas', 232);
     if (pr) {
       const { g, w, h } = pr;
-      const padL = 48, padR = 16, padT = 12, padB = 28, plotW = w - padL - padR, plotH = h - padT - padB;
+      const padL = 48, padR = 36, padT = 12, padB = 28, plotW = w - padL - padR, plotH = h - padT - padB;
       const isVisp = exp5Brain === 'visp';
       const lags = isVisp ? D.exp5.vispLags : D.exp5.mecLags;
       const series = isVisp ? D.exp5.visp : D.exp5.mec[exp5Brain];
@@ -810,7 +810,7 @@
       const yOf = v => padT + plotH * (1 - (v - yMin) / (yMax - yMin));
       exp5RealGeom = { lags, baseArr, q1: series.q1, q5: series.q5, unit, isVisp, xOf };
 
-      [yMin, 0, yMax * 0.5, yMax].forEach(v => {
+      [...new Set([yMin, 0, yMax * 0.5, yMax])].forEach(v => {
         g.beginPath(); g.moveTo(padL, yOf(v)); g.lineTo(w - padR, yOf(v));
         g.strokeStyle = Math.abs(v) < 1e-6 ? COL.ink2 : COL.grid; g.stroke();
         txt(g, padL - 6, yOf(v), v.toFixed(1), COL.muted, 'right', 9.5, false, true);
@@ -915,7 +915,7 @@
     if (ps) {
       const { g, w, h } = ps;
       const hz = D.exp3.horizons[exp3Rep], ood = D.exp3.ood[exp3Rep];
-      const padL = 128, padR = 46, topH = 128, plotW = w - padL - padR;
+      const padL = 116, padR = 84, topH = 128, plotW = w - padL - padR;
       txt(g, 8, 12, `A. Half-Time Win Rate (${exp3Rep === 'full' ? 'Full State' : '64 Landmarks'})`, COL.ink, 'left', 10.6, true);
       const taus = [8, 32, 128], xOf = pct => padL + pct / 100 * plotW;
       [0, 50, 100].forEach(t => {
@@ -933,19 +933,19 @@
       });
       txt(g, w - 4, 12, 'Teal=Fixed · Ochre=Geom', COL.muted, 'right', 9.2);
 
-      const botY = 152;
-      txt(g, 8, botY, 'B. Opened-Door OOD TPR @ 5% Validation FPR (Unknown C₄)', COL.ink, 'left', 10.6, true);
+      const botY = 148;
+      txt(g, 8, botY, 'B. Shortcut detection · AUROC / TPR at 5% validation FPR', COL.ink, 'left', 10.6, true);
       const xOod = v => padL + v / 35 * plotW;
       [0, 10, 20, 30].forEach(t => {
         g.beginPath(); g.moveTo(xOod(t), botY + 14); g.lineTo(xOod(t), h - 20); g.strokeStyle = COL.grid; g.stroke();
         txt(g, xOod(t), h - 8, t + '%', COL.muted, 'center', 9, false, true);
       });
       ood.forEach((row, i) => {
-        const y = botY + 28 + i * 25;
-        const c = row.id === 'neg_log_Z' ? COL.verm : row.id === 'entropy' ? COL.cobalt : COL.slate;
+        const y = botY + 24 + i * 22;
+        const c = row.id === 'neg_log_Z' ? COL.verm : row.id === 'bg_lr' ? COL.teal : row.id === 'entropy' ? COL.cobalt : COL.slate;
         txt(g, padL - 8, y, row.label, COL.ink2, 'right', 10, row.id === 'neg_log_Z');
         if (row.tprPct > 0) { g.fillStyle = c; g.fillRect(padL, y - 7, xOod(row.tprPct) - padL, 14); }
-        txt(g, w - 4, y, row.tprPct.toFixed(1) + '%', c, 'right', 10.2, true, true);
+        txt(g, w - 4, y, row.auroc.toFixed(4) + ' / ' + row.tprPct.toFixed(1) + '%', c, 'right', 9.3, true, true);
       });
     }
   }
@@ -1003,8 +1003,8 @@
     let items = [];
     if (w3Tab === 'exp7') {
       items = [
-        { id: 'vacancy_gain|subcritical_bistable|0.05', label: 'Bistable κ_vac (η=0.05)' },
-        { id: 'vacancy_gain|subcritical_bistable|0.15', label: 'Bistable κ_vac (η=0.15)' },
+        { id: 'vacancy_gain|subcritical_bistable|0.05', label: 'Bistable κ_vac=23.31 (η=0.05)' },
+        { id: 'vacancy_gain|subcritical_bistable|0.15', label: 'Bistable κ_vac=23.31 (η=0.15)' },
         { id: 'exp4_fixed_k6|subcritical_bistable|0.05', label: 'Bistable fixed κ=6' },
         { id: 'exp4_fixed_k6|supercritical_exp4|0.05', label: 'Supercritical Exp 4' },
       ];
@@ -1061,7 +1061,7 @@
       $('w3LeftTitle').textContent = 'Strict Physical-Vacancy Recall (%) Across 4 Topologies × 6 Permutations';
       $('w3LeftMeta').textContent = `${e7.nSeeds} Blackwell GPU seeds · ★ = common vacant neighbor`;
       $('w3RightTitle').textContent = 'Hub (Ring 0) Peak Firing Rate Over 2,000 ms (Log Scale)';
-      $('w3RightMeta').textContent = 'Star4 target 321 · 3,000× ghost suppression (0.958 → 0.0003)';
+      $('w3RightMeta').textContent = 'Star4 target 321 · ~2,869× endpoint rate ratio in this illustrated trace';
 
       const mat = e7.matrix[w3Exp7Key];
       const padL = 118, padT = 18, padR = 12, padB = 34;
@@ -1122,7 +1122,7 @@
       const p321 = mat.P4_center_empty_buf['321'].strict ?? 0;
       $('w3Readout').textContent = w3Exp7Key.includes('supercritical')
         ? 'Supercritical Exp 4 rings spontaneously re-ignite ghost bumps in the vacated hub → 0/64 (0%) strict physical vacancy across all topologies.'
-        : `Subcritical bistability conserves physical vacancy cleanly: Star4 321 = ${s321.toFixed(1)}%, P4 center 213 = ${p213.toFixed(1)}% vs 321 = ${p321.toFixed(1)}% (paired interaction +${cStats.strictInteraction.toFixed(1)} pp, 95% CI [+${cStats.strictInteractionLo.toFixed(1)}, +${cStats.strictInteractionHi.toFixed(1)}]).`;
+        : `Maximum OFF rate ${e7.maxOffRate} (<0.014). Star4 321 = ${s321.toFixed(1)}%, P4 center 213 = ${p213.toFixed(1)}% vs 321 = ${p321.toFixed(1)}% (paired interaction +${cStats.strictInteraction.toFixed(1)} pp, 95% CI [+${cStats.strictInteractionLo.toFixed(1)}, +${cStats.strictInteractionHi.toFixed(1)}]).`;
       $('w3Kpis').innerHTML = `
         <div class="kpi"><span>Star4 · 321 Strict</span><strong>${s321.toFixed(1)}%</strong></div>
         <div class="kpi"><span>P4 Center · 213</span><strong>${p213.toFixed(1)}%</strong></div>
@@ -1133,7 +1133,7 @@
       $('w3Title').textContent = 'Exp 8 · Variance-Stabilized Subspace OOD Calibration on Real Mouse V1';
       $('w3LeftTitle').textContent = `Contrast-Stratified FPR Across 6 Contrasts (${qc === 'full_qc' ? 'Standard QC' : "Strict 'good' QC"})`;
       $('w3LeftMeta').textContent = 'Nominal 5% calibration dashed · lower tilt = flatter';
-      $('w3RightTitle').textContent = 'Exact c=1 & Spike-Matched Macro OOD AUROC & TPR@5%FPR';
+      $('w3RightTitle').textContent = 'Exact c=1 and spike-matched macro AUROC and TPR';
 
       const cf = e8.contrastFpr[qc], cs = e8.contrasts;
       const pL = 44, pR = 14, pT = 22, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
@@ -1170,7 +1170,7 @@
       cs.forEach(c => txt(gl, sx(c), L.h - 12, String(c), COL.muted, 'center', 9, false, true));
 
       const mo = e8.macroOod[qc]['exact_contrast=1+spikes'];
-      $('w3RightMeta').textContent = `5 Allen VISp NWB sessions · n=${mo.anscombe_residual.nTarget} matched pairs`;
+      $('w3RightMeta').textContent = `${mo.anscombe_residual.nSupported} targets · ${mo.anscombe_residual.nTarget} pairs · Anscombe FPR ${mo.anscombe_residual.fprPct}%`;
       const rows = [
         ['anscombe_residual', 'Anscombe (sqrt)', COL.teal],
         ['rate_conditioned_quantile_anscombe', 'Rate-q95 Ans.', COL.ochre],
@@ -1179,7 +1179,7 @@
         ['scalar_epv_high', 'Scalar E/PV', COL.verm],
       ];
       const bL = 108, bR = 46, bT = 26, bB = 20, bw = R.w - bL - bR, bh = (R.h - bT - bB) / rows.length;
-      txt(gr, bL, 14, 'Dark = AUROC (0–1)  ·  Light = Calibrated TPR@5%FPR (%)', COL.muted, 'left', 9.5, true);
+      txt(gr, bL, 14, 'Dark = AUROC · Light = TPR at validation threshold', COL.muted, 'left', 9.5, true);
       rows.forEach(([sc, lab, col], i) => {
         const y = bT + i * bh;
         const au = mo[sc].auroc ?? 0, tp = (mo[sc].tprPct ?? 0) / 100;
@@ -1194,10 +1194,10 @@
       });
 
       const fl = e8.flatness[qc];
-      $('w3Readout').textContent = `Under ${qc === 'full_qc' ? 'standard QC' : "strict Allen quality=='good'"}, Poisson-z cuts contrast-FPR tilt from ${fl.raw_residual.flatness.toFixed(2)} pp to ${fl.poisson_z_residual.flatness.toFixed(2)} pp, while Anscombe reaches ${mo.anscombe_residual.auroc.toFixed(3)} AUROC and ${mo.anscombe_residual.tprPct.toFixed(1)}% calibrated TPR (vs ${mo.scalar_epv_high.tprPct.toFixed(1)}% for scalar E/PV).`;
+      $('w3Readout').textContent = `Poisson-z reduces FPR spread from ${fl.raw_residual.flatness.toFixed(2)} to ${fl.poisson_z_residual.flatness.toFixed(2)} pp. Exp 11 NB-z (EB) reaches ${D.exp11.vispPareto[qc].find(r => r.id === 'nb_z_eb_residual').tiltPP.toFixed(2)} pp. Anscombe detection reaches ${mo.anscombe_residual.auroc.toFixed(3)} AUROC and ${mo.anscombe_residual.tprPct.toFixed(1)}% TPR. The scalar E/PV comparator uses only tagged-PV sessions.`;
       $('w3Kpis').innerHTML = `
         <div class="kpi"><span>Raw Tilt</span><strong>${fl.raw_residual.flatness.toFixed(1)} pp</strong></div>
-        <div class="kpi"><span>Poisson-z Tilt</span><strong>${fl.poisson_z_residual.flatness.toFixed(1)} pp</strong></div>
+        <div class="kpi"><span>Poisson-z Tilt</span><strong>${fl.poisson_z_residual.flatness.toFixed(2)} pp</strong></div>
         <div class="kpi"><span>Anscombe AUROC</span><strong>${mo.anscombe_residual.auroc.toFixed(3)}</strong></div>
         <div class="kpi"><span>Rate-q95 TPR</span><strong>${mo.rate_conditioned_quantile_anscombe.tprPct.toFixed(1)}%</strong></div>`;
     } else if (w3Tab === 'exp9') {
@@ -1263,7 +1263,7 @@
       txt(gr, R.w - rR - 4, R.h - rB - 8, 'Reversing sweep (<0)', COL.verm, 'right', 9.5, true);
 
       const r60 = st.signedCorr[2];
-      $('w3Readout').textContent = `In ${w3Exp9Mode} locomotion (${sm.speedCmS} cm/s), 60 ms excess is ${sm.excess60} cm² with only ${sm.fracRemoved60.toFixed(1)}% removed by independent theta-phase replay (${sm.thetaExcess60} cm² retained), while first non-overlapping 40–60 ms velocity correlation is negative (r(60 ms) = ${r60.toFixed(4)}), ruling out unbounded ballistic drift (consistent with a bounded ~8 Hz collective sweep).`;
+      $('w3Readout').textContent = `Gardner MEC reanalysis at ${sm.speedCmS} cm/s. Excess was ${sm.excess60} cm² at 60 ms (${sm.thetaExcess60} cm² after theta replay) and ${st.excess[e9.lagsMs.indexOf(160)].toFixed(2)} cm² at 160 ms. Adjacent velocity r at 60 ms was ${r60.toFixed(4)}.`;
       $('w3Kpis').innerHTML = `
         <div class="kpi"><span>Peak Lag</span><strong>${sm.peakMs} ms</strong></div>
         <div class="kpi"><span>θ-Replay Removed</span><strong>${sm.fracRemoved60.toFixed(1)}%</strong></div>
@@ -1500,7 +1500,7 @@
       $('w4LeftTitle').textContent = `Theta-Excess Lag Curves: Parallel ∥ vs Perpendicular ⊥ (${w4Exp10State.toUpperCase()}, ${st.speedCmS} cm/s)`;
       $('w4LeftMeta').textContent = '∥ peaks 60/160 ms (trough 120 ms) · ⊥ peaks 100–120 ms';
       $('w4RightTitle').textContent = 'Subset-A Theta-Phase Forward Sweep e∥(φ_θ) & Cycle Rebound';
-      $('w4RightMeta').textContent = `2D Bounded Oscillator R² = +${fit.oscR2.toFixed(3)} (vs ${fit.diffR2} / ${fit.ballR2})`;
+      $('w4RightMeta').textContent = `Fast fit · in-sample R² ${fit.oscR2.toFixed(3)} · boundary damping ${fit.damping.toFixed(3)}`;
 
       const pL = 46, pR = 20, pT = 22, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
       const sx = ms => pL + ((ms - 10) / 230) * pw;
@@ -1551,11 +1551,11 @@
       const idx120 = e10.lagsMs.indexOf(120);
       const ratio120 = st.perpThetaExcess[idx120] / Math.max(0.01, st.parThetaExcess[idx120]);
       const cyc = st.cycleObsPerp;
-      $('w4Readout').textContent = `In ${w4Exp10State} (${st.speedCmS} cm/s): forward theta sweep spans ${st.forwardAmpCm} cm (null ${st.forwardNullAmpCm} cm); at 120 ms perpendicular excess is ${ratio120.toFixed(2)}× parallel (${st.perpThetaExcess[idx120]} vs ${st.parThetaExcess[idx120]} cm²), and lateral position correlation shifts ${cyc[0].toFixed(3)} → ${cyc[1].toFixed(3)} (1θ) → ${cyc[2].toFixed(3)} (2θ).`;
+      $('w4Readout').textContent = `In ${w4Exp10State} (${st.speedCmS} cm/s): forward theta sweep spans ${st.forwardAmpCm} cm (null ${st.forwardNullAmpCm} cm); at 120 ms perpendicular excess is ${ratio120.toFixed(2)}× parallel (${st.perpThetaExcess[idx120]} vs ${st.parThetaExcess[idx120]} cm²), and lateral position correlation shifts ${cyc[0].toFixed(3)} → ${cyc[1].toFixed(3)} (T_θ) → ${cyc[2].toFixed(3)} (2T_θ).`;
       $('w4Kpis').innerHTML = `
         <div class="kpi"><span>Forward Sweep</span><strong class="teal">${st.forwardAmpCm} cm</strong></div>
         <div class="kpi"><span>⊥ / ∥ at 120 ms</span><strong>${ratio120.toFixed(2)}×</strong></div>
-        <div class="kpi"><span>2θ Lateral r</span><strong>${cyc[1].toFixed(3)}→${cyc[2].toFixed(3)}</strong></div>
+        <div class="kpi"><span>2T_θ Lateral r</span><strong>${cyc[1].toFixed(3)}→${cyc[2].toFixed(3)}</strong></div>
         <div class="kpi"><span>2D Osc R²</span><strong class="teal">+${fit.oscR2.toFixed(3)}</strong></div>`;
     } else if (w4Tab === 'exp11') {
       const e11 = D.exp11;
@@ -1564,7 +1564,7 @@
         const rows = e11.vispPareto.full_qc;
         $('w4LeftTitle').textContent = 'VISp Calibration vs OOD Power Pareto (Exact c=1 + Spikes, 5 Sessions)';
         $('w4LeftMeta').textContent = 'Lower tilt (left) + higher AUROC (top) = better';
-        $('w4RightTitle').textContent = 'VISp Exact-Matched AUROC & Calibrated TPR@5%FPR by Detector';
+        $('w4RightTitle').textContent = 'VISp Exact-Matched AUROC & held-out TPR by Detector';
         $('w4RightMeta').textContent = 'Quadratic NB-z flattens FPR but shrinks high-rate OOD';
 
         const pL = 48, pR = 24, pT = 22, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
@@ -1598,7 +1598,7 @@
         });
 
         const bL = 108, bR = 46, bT = 22, bB = 16, bw = R.w - bL - bR, bh = (R.h - bT - bB) / rows.length;
-        txt(gr, bL, 12, 'Dark = AUROC · Light = Calibrated TPR@5%FPR', COL.muted, 'left', 9.2, true);
+        txt(gr, bL, 12, 'Dark = AUROC · Light = held-out TPR', COL.muted, 'left', 9.2, true);
         rows.forEach((r, i) => {
           const y = bT + i * bh, c = colMap[r.id] || COL.ink;
           txt(gr, bL - 6, y + bh / 2 + 2, r.label, COL.ink, 'right', 9.4, true);
@@ -1607,7 +1607,7 @@
           txt(gr, bL + bw * r.aurocC1 + 4, y + 3 + (bh - 8) * 0.42, r.aurocC1.toFixed(3), COL.ink, 'left', 8.8, true, true);
           txt(gr, bL + bw * (r.tprC1Pct / 100) + 4, y + 3 + (bh - 8) * 0.96, `${r.tprC1Pct.toFixed(0)}%`, COL.muted, 'left', 8.5, false, true);
         });
-        $('w4Readout').textContent = 'VISp Pareto trade-off: NB-z (EB) slashes contrast-FPR tilt 3.1× (12.33 → 4.06 pp; 1.87 pp at N=50) but quadratic variance standardization drops OOD AUROC to 0.681; concave Anscombe (0.971 / 70.4% TPR) and Rate-q95 NB-VS (0.953 / 72.7% TPR) preserve full OOD power.';
+        $('w4Readout').textContent = 'NB-z (EB) cuts contrast-FPR tilt 3.04× (12.33 → 4.06 pp; 1.87 pp at N=50) but quadratic variance standardization drops OOD AUROC to 0.681; concave Anscombe (0.971 / 70.4% TPR) and Rate-q95 NB-VS (0.953 / 72.7% TPR) retain more detection power.';
         $('w4Kpis').innerHTML = `
           <div class="kpi"><span>NB-z EB Tilt</span><strong class="teal">4.06 pp</strong></div>
           <div class="kpi"><span>NB-z EB AUROC</span><strong class="verm">0.681</strong></div>
@@ -1620,7 +1620,7 @@
         $('w4LeftTitle').textContent = `Subspace OOD AUROC Along 8-Area Visual Hierarchy (${mode === 'matched' ? 'N=50 Matched' : 'Full Populations'})`;
         $('w4LeftMeta').textContent = `NB-VS c=1 ρ = +${spC1.rho.toFixed(3)} (p = ${spC1.pExact.toFixed(4)})`;
         $('w4RightTitle').textContent = 'Gamma–Poisson Shape α̂ = 1/φ > 1 & NB-z EB Tilt Across All 8 Areas';
-        $('w4RightMeta').textContent = 'Every area sits strictly inside Theorem 0 finite-clock regime (α > 1)';
+        $('w4RightMeta').textContent = 'Fitted shapes exceed 1 · exploratory analysis';
 
         const pL = 46, pR = 20, pT = 22, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
         const sx = sc => pL + ((sc + 0.58) / 1.08) * pw;
@@ -1665,10 +1665,10 @@
           txt(gr, R.w - 4, y + bh / 2 + 2, `${a.nbEbTilt.toFixed(1)}pp`, COL.cobalt, 'right', 8.8, true, true);
         });
         const lgd = areas.find(a => a.area === 'LGd'), am = areas.find(a => a.area === 'VISam');
-        $('w4Readout').textContent = `Across 8 visual areas (${mode === 'matched' ? 'N=50 count-matched' : 'full populations'}), subspace OOD AUROC climbs from thalamus LGd (${lgd.ansAll} all / ${lgd.ansC1} c=1) to higher cortex VISam (${am.ansAll} / ${am.ansC1}; NB-VS c=1 Spearman ρ = +${spC1.rho.toFixed(3)}, p = ${spC1.pExact.toFixed(4)}).`;
+        $('w4Readout').textContent = `Across 8 visual areas (${mode === 'matched' ? 'N=50 count-matched' : 'full populations'}), subspace OOD AUROC climbs from thalamus LGd (${lgd.ansAll} all / ${lgd.ansC1} c=1) to higher cortex VISam (${am.ansAll} / ${am.ansC1}; NB-VS c=1 Spearman ρ = +${spC1.rho.toFixed(3)}, p = ${spC1.pExact.toFixed(4)}). Exploratory among ${e11.nCorrelations} correlations, superseded by Exp 13 and 16.`;
         $('w4Kpis').innerHTML = `
           <div class="kpi"><span>LGd Thalamus</span><strong>${lgd.ansC1.toFixed(3)}</strong></div>
-          <div class="kpi"><span>VISam Highest</span><strong class="teal">${am.ansC1.toFixed(3)}</strong></div>
+          <div class="kpi"><span>VISam AUROC</span><strong class="teal">${am.ansC1.toFixed(3)}</strong></div>
           <div class="kpi"><span>Spearman c=1</span><strong class="teal">ρ=+${spC1.rho.toFixed(3)}</strong></div>
           <div class="kpi"><span>Spearman All</span><strong>ρ=+${spAll.rho.toFixed(3)}</strong></div>`;
       }
@@ -1729,9 +1729,9 @@
         txt(gr, rL + 6, rT + 25, '● P4 213 (89.1%)', COL.cobalt, 'left', 9.0, true);
         txt(gr, rL + 6, rT + 38, '● P4 321 (6.2%)', COL.verm, 'left', 9.0, true);
 
-        $('w4Readout').textContent = `Two separated spiking thresholds: OFF-basin shot-noise stability holds for all M ≥ 4 (0/64 ignitions), while Goldstone drift falls as 1/√M (74.8° → 4.5°). At M=1024, Star4 hits 98.4% on both 213 and 321 vs P4 89.1% (213) / 6.25% (321) (+${pa.inter1024PP.toFixed(1)} pp interaction; P4 213 missed 90% cutoff by 1 seed: 57/64).`;
+        $('w4Readout').textContent = `At tested M ≥ 4 we saw 0/64 OFF ignitions, with ${pa.offViolations[pa.mValues.indexOf(4)]}/64 OFF violations at M=4. Meanwhile, Goldstone drift falls as 1/√M (74.8° → 4.5°). At M=1024, Star4 hits 98.4% on both 213 and 321 vs P4 89.1% (213) / 6.25% (321) (+${pa.inter1024PP.toFixed(1)} pp interaction; P4 213 missed the specified analysis criterion of 90% by 1 seed: 57/64).`;
         $('w4Kpis').innerHTML = `
-          <div class="kpi"><span>OFF Barrier</span><strong class="teal">M ≥ 4 (0%)</strong></div>
+          <div class="kpi"><span>OFF ignitions · M ≥ 4</span><strong class="teal">0/64</strong></div>
           <div class="kpi"><span>M=1024 Drift</span><strong>4.54°</strong></div>
           <div class="kpi"><span>Star4 · 321</span><strong class="teal">98.4%</strong></div>
           <div class="kpi"><span>Interaction</span><strong class="teal">+${pa.inter1024PP.toFixed(1)} pp</strong></div>`;
@@ -1766,7 +1766,7 @@
         [0, 100, 200, 300, 400, 500].forEach(ms => txt(gl, sx(ms), L.h - 12, `${ms} ms`, COL.muted, 'center', 9, false, true));
 
         const bL = 94, bR = 64, bT = 26, bB = 20, bw = R.w - bL - bR, bh = (R.h - bT - bB) / gs.length;
-        txt(gr, bL, 14, 'Dark = Intact S₄ · Teal = Hub-0 Lesion · Right = Lock ms', COL.muted, 'left', 9.0, true);
+        txt(gr, bL, 14, '5 targets · intact / Hub-0 lesion · lock time', COL.muted, 'left', 9.0, true);
         gs.forEach((g0, i) => {
           const y = bT + i * bh;
           txt(gr, bL - 8, y + bh / 2 + 2, `${g0.topology} (ν=${g0.matchingNumber})`, COL.ink, 'right', 10, true);
@@ -1854,12 +1854,12 @@
 
     if (w5Tab === 'exp13') {
       const e13 = D.exp13, areas = e13.areas;
-      $('w5Title').textContent = 'Exp 13 · 15-Session Allen Visual Pathway: Thalamocortical Step & Spike-Thinned Recurrence';
+      $('w5Title').textContent = 'Exp 13 · 15-Session Allen Visual Pathway: Thalamocortical Step & Spike-Thinned Timing';
       if (w5Exp13View === 'thalamo') {
-        $('w5LeftTitle').textContent = '15-Session Anscombe OOD AUROC: Thalamus (n=8 LGd, 13 LP) vs 6 Cortical Areas';
-        $('w5LeftMeta').textContent = `Cortex − Thalamus Δ = +${e13.cortexMinusThalFull.toFixed(3)} full / +${e13.cortexMinusThalM30.toFixed(3)} N=30 (p=${e13.cortexMinusThalFullP.toFixed(4)})`;
+        $('w5LeftTitle').textContent = 'Anscombe OOD AUROC · session counts below each area';
+        $('w5LeftMeta').textContent = `${e13.nPairedFull} paired sessions · full p=${e13.cortexMinusThalFullP.toFixed(6)} · N=30 p=${e13.cortexMinusThalM30P.toFixed(6)}`;
         $('w5RightTitle').textContent = 'Binomial-Thinned ΔAUROC (80–130 minus 30–80 ms · 0 Spike-Count Gap)';
-        $('w5RightMeta').textContent = 'Higher visual cortex sharpens significantly; thalamus declines';
+        $('w5RightMeta').textContent = 'Thinned change · all trials and c=1 plus spikes';
 
         const pL = 42, pR = 12, pT = 28, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
         const bw = pw / areas.length, sy = v => pT + (1 - (v - 0.55) / 0.50) * ph;
@@ -1875,9 +1875,10 @@
           gl.fillRect(x, sy(a.fullC1), cw - 1, L.h - pB - sy(a.fullC1));
           gl.fillStyle = i < 2 ? '#94a3b8' : COL.teal;
           gl.fillRect(x + cw, sy(a.m30C1), cw - 1, L.h - pB - sy(a.m30C1));
-          txt(gl, x + cw, L.h - 12, a.area, COL.ink2, 'center', 8.6, true);
+          txt(gl, x + cw, L.h - 21, a.area, COL.ink2, 'center', 8.6, true);
+          txt(gl, x + cw, L.h - 8, `${a.nSessFull}/${a.nSessM30}`, COL.muted, 'center', 8.5, false, true);
         });
-        txt(gl, pL + 4, 13, '■ Full c=1+spikes   ■ N=30 matched (c=1+spikes)', COL.teal, 'left', 9.0, true);
+        txt(gl, pL + 4, 13, 'Full / N=30 matched · c=1 + spikes', COL.teal, 'left', 9.0, true);
 
         const rL = 46, rR = 12, rT = 26, rB = 34, rw = R.w - rL - rR, rh = R.h - rT - rB;
         const rbw = rw / areas.length, syr = v => rT + (1 - (v + 0.06) / 0.21) * rh;
@@ -1898,17 +1899,19 @@
           txt(gr, x + cw, R.h - 12, a.area, COL.ink2, 'center', 8.6, true);
         });
         txt(gr, rL + 4, 12, '■ All trials (thinned)   ■ c=1+spikes (thinned)', COL.cobalt, 'left', 9.0, true);
-        $('w5Readout').textContent = '15-session replication (n=8 LGd, n=13 LP) shows subspace OOD is a sharp thalamocortical step (+0.190 full / +0.222 N=30, p=0.0002), and exact trial-level binomial spike thinning confirms higher visual cortex sharpens strongly into 80–130 ms (VISam +0.055 c=1 / +0.124 all, p≤0.0001).';
+        const { full, matched_30: m30 } = e13.independent;
+        const am = areas.find(a => a.area === 'VISam');
+        $('w5Readout').textContent = `After excluding the five pilot sessions, cortex − thalamus was +${full.delta.toFixed(3)} full and +${m30.delta.toFixed(3)} at N=30, both ${full.nPositive}/${full.nSessions} positive (p=${full.p.toFixed(5)}). Thinned VISam increased in both analyses (p=${am.thinPC1.toFixed(6)}). Timing cannot establish a recurrent mechanism.`;
         $('w5Kpis').innerHTML = `
-          <div class="kpi"><span>Cortex − Thal</span><strong class="teal">+0.190 / +0.222</strong></div>
-          <div class="kpi"><span>Thinned VISam</span><strong class="teal">+0.055 / +0.124</strong></div>
-          <div class="kpi"><span>Sessions</span><strong>15 (n=8 LGd)</strong></div>
-          <div class="kpi"><span>Running Cortex</span><strong class="teal">6 / 6 Areas ↑</strong></div>`;
+          <div class="kpi"><span>Cortex − thalamus</span><strong class="teal">+${e13.cortexMinusThalFull.toFixed(3)} / +${e13.cortexMinusThalM30.toFixed(3)}</strong></div>
+          <div class="kpi"><span>Thinned VISam</span><strong class="teal">+${am.thinDeltaC1.toFixed(3)} / +${am.thinDeltaAll.toFixed(3)}</strong></div>
+          <div class="kpi"><span>LP · full / N=30</span><strong>${areas[1].nSessFull} / ${areas[1].nSessM30}</strong></div>
+          <div class="kpi"><span>Independent replication</span><strong class="teal">${full.nPositive} / ${full.nSessions}</strong></div>`;
       } else {
         $('w5LeftTitle').textContent = 'Equal-Duration 50 ms Time-Course (c=1+spikes): Thalamus Early vs HVA Surge';
         $('w5LeftMeta').textContent = '30–80 → 80–130 → 130–180 → 180–230 ms';
         $('w5RightTitle').textContent = 'Behavioral State: Stationary vs Running Anscombe OOD (All 8 Areas)';
-        $('w5RightMeta').textContent = 'Locomotion sharpens 6/6 cortical areas (VISam 0.997, J < Jc intact)';
+        $('w5RightMeta').textContent = 'Descriptive cortical trend · n=4–5 · p=0.0625–0.125';
 
         const pL = 44, pR = 30, pT = 26, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
         const sx = i => pL + (i / 3) * pw, sy = v => pT + (1 - (v - 0.56) / 0.44) * ph;
@@ -1940,7 +1943,7 @@
           txt(gr, x + cw, R.h - 12, a.area, COL.ink2, 'center', 8.6, true);
         });
         txt(gr, rL + 4, 12, '■ Stationary   ■ Running (6/6 cortical areas ↑)', COL.verm, 'left', 9.0, true);
-        $('w5Readout').textContent = 'Equal-duration 50 ms wave separates thalamus (peaking at 30–80 ms) from higher visual cortex (surging at 80–130 ms: VISam 0.846 → 0.954, VISal 0.872 → 0.949). Active running boosts OOD AUROC across all 6 cortical areas (VISp 0.911 → 0.948, VISam 0.959 → 0.997) while LGd remains flat.';
+        $('w5Readout').textContent = 'Equal-duration 50 ms wave separates thalamus (peaking at 30–80 ms) from higher visual cortex (surging at 80–130 ms: VISam 0.846 → 0.954, VISal 0.872 → 0.949). Running AUROC was descriptively higher in six cortical areas (VISp 0.911 → 0.948, VISam 0.959 → 0.997) while LGd remains flat.';
         $('w5Kpis').innerHTML = `
           <div class="kpi"><span>VISam 30→130</span><strong class="teal">0.846→0.954</strong></div>
           <div class="kpi"><span>VISal 30→130</span><strong class="teal">0.872→0.949</strong></div>
@@ -1949,12 +1952,12 @@
       }
     } else if (w5Tab === 'exp14') {
       const e14 = D.exp14;
-      $('w5Title').textContent = 'Exp 14 · Simultaneous Multi-Module MEC Locking (7 Pairs), Turn Control & 2D Grid CAN';
+      $('w5Title').textContent = 'Exp 14 · Simultaneous Multi-Module MEC Locking (7 dependent pairs, 2 rats), Turn Control & 2D Grid CAN';
       if (w5Exp14View === 'locking') {
         $('w5LeftTitle').textContent = 'Zero-Shared-Neuron Cross-Module PLV (7 Simultaneous Anatomical Pairs)';
         $('w5LeftMeta').textContent = `PLV_⊥ = ${e14.locking.highObs.plvPerp.toFixed(3)} (8.4× null) · max 0.821`;
         $('w5RightTitle').textContent = 'Cross-Module Lateral Correlation Rebound (0 → 120 → 240 ms)';
-        $('w5RightMeta').textContent = '3.35× 2θ rebound (0.048 → 0.162) across disjoint modules';
+        $('w5RightMeta').textContent = '3.35× 2T_θ rebound (0.048 → 0.162) across disjoint modules';
 
         const pL = 44, pR = 30, pT = 26, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
         const cats = [
@@ -1994,20 +1997,20 @@
         drawC(e14.cycNull, COL.ochre, true);
         drawC(e14.cycImm, COL.slate, true);
         e14.cycLagsMs.forEach(ms => txt(gr, sx(ms), R.h - 12, `${ms} ms`, COL.muted, 'center', 9.0, false, true));
-        txt(gr, R.w - rR - 4, rT + 12, '● Fast obs (3.35× 2θ rebound)', COL.teal, 'right', 9.0, true);
+        txt(gr, R.w - rR - 4, rT + 12, '● Fast obs (3.35× 2T_θ rebound)', COL.teal, 'right', 9.0, true);
         txt(gr, R.w - rR - 4, rT + 25, '-- θ-replay null / Immobile', COL.ochre, 'right', 9.0, true);
-        $('w5Readout').textContent = 'Zero-shared-neuron cross-module decoding across 7 pairs proves both axes lock globally across anatomical grid modules (PLV_⊥=0.611, max 0.821; 120 ms ⊥/∥ split = 3.96×; 240 ms cross-module rebound = 3.35× vs monotone replay).';
+        $('w5Readout').textContent = `Gardner reanalysis of ${e14.nPairs} dependent pairs from ${e14.nRats} rats. Disjoint modules showed lateral phase locking. Lateral excess was ${e14.ratio120.toFixed(2)}× forward at 120 ms. Correlation rebounded 3.35× at 2T_θ.`;
         $('w5Kpis').innerHTML = `
           <div class="kpi"><span>Cross-Mod PLV_⊥</span><strong class="teal">0.611 (8.4×)</strong></div>
           <div class="kpi"><span>Max Pair PLV_⊥</span><strong class="teal">0.821</strong></div>
-          <div class="kpi"><span>120 ms ⊥ / ∥</span><strong>3.96×</strong></div>
+          <div class="kpi"><span>120 ms ⊥ / ∥</span><strong>${e14.ratio120.toFixed(2)}×</strong></div>
           <div class="kpi"><span>240 ms Rebound</span><strong class="teal">3.35×</strong></div>`;
       } else {
         const tr = e14.turns, cp = e14.canPacing;
         $('w5LeftTitle').textContent = 'Behavioral Control: Open-Field Lateral Sweep vs Future Turn Horizon τ';
         $('w5LeftMeta').textContent = 'No positive same-side turn bias (movement partial r = −0.055 at 200 ms)';
         $('w5RightTitle').textContent = '2D Toroidal E–PV–Adaptation Grid CAN: 6 / 8 / 10 Hz Pacing Prediction';
-        $('w5RightMeta').textContent = '8→10 Hz locks to f_θ/2 (4.97 Hz); 8→6 Hz hits ~4 Hz floor';
+        $('w5RightMeta').textContent = 'Rate model · see Exp 17 for the spiking comparison';
 
         const pL = 48, pR = 24, pT = 24, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
         const sx = t => pL + ((t - 60) / 340) * pw, sy = v => pT + (1 - (v + 0.08) / 0.16) * ph;
@@ -2053,7 +2056,7 @@
           txt(gr, sxp(i), syp(cp.adaptPeakHz[i]) - 11, `${cp.adaptPeakHz[i].toFixed(2)} Hz`, COL.teal, 'center', 8.8, true, true);
         });
         txt(gr, rL + 6, rT + 10, '● Adaptive CAN (g=0.078)  -- f_θ/2 & g=0', COL.teal, 'left', 8.8, true);
-        $('w5Readout').textContent = 'Honest turn control: controlling past curvature eliminates naive azimuth correlation and reveals a negative movement-frame partial r (−0.055 at 200 ms, 7/7 pairs). Our 2D toroidal E–PV–adaptation CAN reproduces all 4 Exp 10 curves and predicts 8→10 Hz locks to 4.97 Hz while 8→6 Hz hits a ~4 Hz floor.';
+        $('w5Readout').textContent = 'Raw azimuth r ranged from +0.043 to −0.009 over 60–400 ms. After controlling for past curvature, movement partial r was −0.055 at 200 ms. The ~4 Hz floor belongs to this rate model. The Exp 17 spiking CAN supersedes it.';
         $('w5Kpis').innerHTML = `
           <div class="kpi"><span>Turn Partial r</span><strong class="verm">−0.055</strong></div>
           <div class="kpi"><span>CAN @ 8 Hz</span><strong class="teal">4.00 Hz</strong></div>
@@ -2062,12 +2065,12 @@
       }
     } else {
       const e15 = D.exp15;
-      $('w5Title').textContent = 'Exp 15 · Dale’s-Law Conductance LIF (Slow NMDA 16×) & Zero-Relay BPTT Emergent Hubs';
+      $('w5Title').textContent = 'Exp 15 · Dale’s-Law Conductance LIF (NMDA-like filtering) & Zero-Relay BPTT Emergent Hubs';
       if (w5Exp15View === 'lif') {
         const lf = e15.lif;
-        $('w5LeftTitle').textContent = 'Conductance LIF 4-Ring Routing: Slow NMDA (M=16) Matches AMPA (M=256)';
-        $('w5LeftMeta').textContent = '16× fewer neurons · 15–23× lower 2 s Goldstone phase drift';
-        $('w5RightTitle').textContent = 'Conductance-LIF 6-Ring DH6 vs Star6 (M=64, NMDA, 32 Seeds)';
+        $('w5LeftTitle').textContent = 'Conductance LIF 4-Ring Routing: NMDA-like (M=16) Matches AMPA (M=256)';
+        $('w5LeftMeta').textContent = '16× fewer at endpoint · 4× with continuous vacancy';
+        $('w5RightTitle').textContent = 'Conductance-LIF 6-Ring DH6 vs Star6 (M=64, 32 seeds)';
         $('w5RightMeta').textContent = `${lf.dh6Speedup}× faster (${lf.dh6LockMs} vs ${lf.star6LockMs} ms) · ${lf.dh6Lesion}% lesion survival`;
 
         const pL = 44, pR = 30, pT = 26, pB = 34, pw = L.w - pL - pR, ph = L.h - pT - pB;
@@ -2085,67 +2088,63 @@
         drawL(lf.routeNmda, COL.teal);
         drawL(lf.routeAmpa, COL.verm);
         lf.mA2.forEach((m, i) => txt(gl, sx(i), L.h - 12, `M=${m}`, COL.ink2, 'center', 9.0, true, true));
-        txt(gl, pL + 6, pT + 10, '● NMDA (80 ms): 96.9% at M=16', COL.teal, 'left', 9.0, true);
+        txt(gl, pL + 6, pT + 10, '● NMDA-like (80 ms): 96.9% at M=16', COL.teal, 'left', 9.0, true);
         txt(gl, pL + 6, pT + 23, '● AMPA (5 ms): 21.9% at M=16 → 96.9% at M=256', COL.verm, 'left', 9.0, true);
 
         const rL = 86, rR = 64, rT = 30, rB = 26, rw = R.w - rL - rR, rh = (R.h - rT - rB) / 2;
-        txt(gr, rL, 14, 'Dark = Intact S₄ · Teal = Hub-0 Lesion · Right = Lock ms', COL.muted, 'left', 9.0, true);
+        txt(gr, rL, 14, '5 targets · intact / Hub-0 lesion · lock time', COL.muted, 'left', 9.0, true);
         [['Star6 (ν=1)', lf.star6Intact, lf.star6Lesion, lf.star6LockMs], ['DH6 (ν=2)', lf.dh6Intact, lf.dh6Lesion, lf.dh6LockMs]].forEach(([lab, vi, vl, ms], i) => {
           const y = rT + i * rh;
           txt(gr, rL - 8, y + rh / 2, lab, COL.ink, 'right', 10.2, true);
           gr.fillStyle = COL.ink; gr.fillRect(rL, y + 10, rw * (vi / 100), rh * 0.34);
           gr.fillStyle = vl > 0 ? COL.teal : COL.verm; gr.fillRect(rL, y + 14 + rh * 0.38, Math.max(4, rw * (vl / 100)), rh * 0.34);
-          txt(gr, R.w - 4, y + rh / 2 - 6, `${vl.toFixed(1)}% surv`, vl > 0 ? COL.teal : COL.verm, 'right', 9.2, true, true);
+          txt(gr, R.w - 4, y + rh / 2 - 6, `${vl.toFixed(2)}%`, vl > 0 ? COL.teal : COL.verm, 'right', 9.2, true, true);
           txt(gr, R.w - 4, y + rh / 2 + 10, `${ms} ms`, COL.ochre, 'right', 9.2, true, true);
         });
-        $('w5Readout').textContent = `Dale’s-law conductance LIF (64×M E-cells + shunting PV, 2 ms refractory): slow 80 ms NMDA slashes 2 s Goldstone drift 15–23× (M=16: 20.95° → 1.17°) and cuts required neurons 16× (M=16 NMDA hits 96.9%, matching M=256 AMPA), while LIF DH6 runs ${lf.dh6Speedup}× faster (${lf.dh6LockMs} vs ${lf.star6LockMs} ms) with ${lf.dh6Lesion}% Hub-0 lesion survival.`;
+        $('w5Readout').textContent = `With NMDA-like slow filtering, endpoint M fell from ${lf.criticalM.AMPA.joint90} to ${lf.criticalM.NMDA.joint90}. Continuous vacancy required M=${lf.criticalM.NMDA.continuous90}. DoubleHub retained ${lf.lesionSuccesses}/${lf.lesionTrials} = ${lf.dh6Lesion}% after Hub-0 lesion across ${lf.nTargets} selected targets.`;
         $('w5Kpis').innerHTML = `
-          <div class="kpi"><span>NMDA Savings</span><strong class="teal">16× Neurons</strong></div>
+          <div class="kpi"><span>Endpoint / continuous</span><strong class="teal">16× / 4×</strong></div>
           <div class="kpi"><span>M=16 Drift</span><strong class="teal">1.17° vs 21.0°</strong></div>
           <div class="kpi"><span>LIF DH6 Speedup</span><strong class="teal">${lf.dh6Speedup}×</strong></div>
           <div class="kpi"><span>DH6 Survival</span><strong class="teal">${lf.dh6Lesion}%</strong></div>`;
       } else {
         const bp = e15.bptt;
-        $('w5LeftTitle').textContent = 'Zero-Relay BPTT (S₃): Emergent Jamming Inversion & 4th-Ring Rescue';
-        $('w5LeftMeta').textContent = 'NO hand-coded relays · 321 jumps 21–22% → 100% with 1 free ring';
-        $('w5RightTitle').textContent = 'Zero-Relay BPTT (S₄ 6-Ring): Single-Hub Dropout (+74.2 pp Survival)';
-        $('w5RightMeta').textContent = 'Angular survival 17.6% → 91.8% (honest 13% amplitude-support caveat)';
-
-        const lItems = [
-          ['3-Ring All (321)', bp.jamAll.acc321, COL.verm],
-          ['3-Ring All (Cyc)', bp.jamAll.accCyc, COL.cobalt],
-          ['3-Ring Loc (321)', bp.jamLocal.acc321, COL.verm],
-          ['4-Ring Free (321)', bp.freeLocal0.acc321, COL.teal],
-          ['4-Ring Silenced', bp.freeLocal0.domLesionPct, COL.slate],
-        ];
-        const bL = 114, bR = 46, bT = 22, bB = 18, bw = L.w - bL - bR, bh = (L.h - bT - bB) / lItems.length;
-        lItems.forEach(([lab, val, col], i) => {
-          const y = bT + i * bh;
-          txt(gl, bL - 6, y + bh / 2 + 3, lab, COL.ink, 'right', 9.4, true);
-          gl.fillStyle = col; gl.fillRect(bL, y + 6, bw * (val / 100), bh - 12);
-          txt(gl, bL + bw * (val / 100) + 5, y + bh / 2 + 3, `${val.toFixed(1)}%`, col, 'left', 9.4, true, true);
-        });
-
-        const rItems = [
-          ['Loc+2Hubs (p=0)', bp.s4Local0.domLesionPct, bp.s4Local0.balance, COL.slate],
-          ['Loc+2Hubs (p=.25)', bp.s4LocalDrop.domLesionPct, bp.s4LocalDrop.balance, COL.teal],
-          ['All-to-All (p=0)', bp.s4All0.domLesionPct, bp.s4All0.balance, COL.slate],
-          ['All-to-All (p=.25)', bp.s4AllDrop.domLesionPct, bp.s4AllDrop.balance, COL.cobalt],
-        ];
-        const rL = 118, rR = 62, rT = 28, rB = 20, rw = R.w - rL - rR, rh = (R.h - rT - rB) / rItems.length;
-        txt(gr, rL, 14, 'Dominant-Hub Lesion Angular Recall (%) · Right = Balance', COL.muted, 'left', 8.8, true);
-        rItems.forEach(([lab, val, bal, col], i) => {
-          const y = rT + i * rh;
-          txt(gr, rL - 6, y + rh / 2 + 3, lab, COL.ink, 'right', 9.3, true);
-          gr.fillStyle = col; gr.fillRect(rL, y + 7, rw * (val / 100), rh - 14);
-          txt(gr, R.w - 4, y + rh / 2 + 3, `${val.toFixed(1)}% (${bal.toFixed(2)})`, col, 'right', 8.9, true, true);
-        });
-        $('w5Readout').textContent = 'Zero-hand-coded-relay BPTT spontaneously produces a +68 pp / +54 pp jamming inversion at K=N=3 (321 = 21–22% vs 3-cycles = 75–90%), hits 100% by recruiting a 4th free ring (50–65% spoke weight), and lifts 6-ring dominant-hub lesion survival +74.2 pp under dropout (17.6% → 91.8%, bal 0.72 → 0.89), while needing Part-A bistability for amplitude support.';
+        $('w5LeftTitle').textContent = 'Three- and four-ring 321 recall';
+        $('w5LeftMeta').textContent = 'Intact · angular and amplitude-supported';
+        $('w5RightTitle').textContent = 'Six rings · dominant-hub lesion';
+        $('w5RightMeta').textContent = 'S₄ dropout comparison · sil=0';
+        function pairedBars({ g, w, h }, rows, angular, supported) {
+          const pL = 116, pR = 62, pT = 27, pw = w - pL - pR, rowH = (h - pT - 5) / rows.length;
+          txt(g, pL, 11, '■ Angular', COL.cobalt, 'left', 10, true);
+          txt(g, pL + 67, 11, '■ Supported', COL.teal, 'left', 10, true);
+          rows.forEach(([label, cell], i) => {
+            const y = pT + i * rowH + rowH / 2;
+            txt(g, pL - 7, y, label, COL.ink2, 'right', 10, true);
+            [angular, supported].forEach((key, k) => {
+              const val = cell[key], color = k ? COL.teal : COL.cobalt;
+              const cy = y + (k ? 8 : -8);
+              g.fillStyle = color;
+              g.fillRect(pL, cy - 6, pw * val / 100, 12);
+              txt(g, w - 6, cy, val.toFixed(1) + '%', color, 'right', 10, true, true);
+            });
+          });
+        }
+        pairedBars(L, [
+          ['3 local', bp.jamLocal], ['3 all-to-all', bp.jamAll],
+          ['4 local', bp.freeLocal0], ['4 local, sil=0.1', bp.freeLocalSil],
+          ['4 all-to-all', bp.freeAll0], ['4 all, sil=0.1', bp.freeAllSil]
+        ], 'acc321', 'supportedAcc321');
+        pairedBars(R, [
+          ['Local', bp.s4Local0], ['Local + drop', bp.s4LocalDrop],
+          ['All-to-all', bp.s4All0], ['All + drop', bp.s4AllDrop]
+        ], 'domLesionPct', 'domSupPct');
+        const drop = bp.s4LocalDrop, gap = drop.domLesionPct - drop.domSupPct;
+        $('w5Readout').textContent = `At K=N=3, cycles beat 321. A fourth ring restored angular recall, but local sil=0.1 yielded ${bp.freeLocalSil.supportedAcc321.toFixed(1)}% supported. Under six-ring local dropout, ~${Math.round(drop.domSupPct)}% succeeded with amplitude support (${gap.toFixed(1)} pp gap). Exp 18A adds bistability and tests buffer clearance.`;
         $('w5Kpis').innerHTML = `
-          <div class="kpi"><span>BPTT Jamming</span><strong class="verm">+68 / +54 pp</strong></div>
-          <div class="kpi"><span>+1 Free Hub</span><strong class="teal">100.0%</strong></div>
-          <div class="kpi"><span>Dropout Gain</span><strong class="teal">+74.2 pp</strong></div>
-          <div class="kpi"><span>Hub Balance</span><strong>0.72 → 0.89</strong></div>`;
+          <div class="kpi"><span>Local · angular</span><strong>${drop.domLesionPct}%</strong></div>
+          <div class="kpi"><span>Local · supported</span><strong>${drop.domSupPct}%</strong></div>
+          <div class="kpi"><span>Angular gain</span><strong>+${(drop.domLesionPct - bp.s4Local0.domLesionPct).toFixed(1)} pp</strong></div>
+          <div class="kpi"><span>Angular − supported</span><strong>${gap.toFixed(1)} pp</strong></div>`;
       }
     }
   }
@@ -2163,26 +2162,308 @@
   renderW5SubControls();
 
   /* =========================================================================
-   * 6. 24-SLIDE DECK VIEWER (SCOPED KEYBOARD), FIGURE LIGHTBOX & BIBTEX COPY
+   * 9. WAVE 6 — ALLEN, MEC, BISTABLE RECALL AND MACAQUE PFC
    * ========================================================================= */
+  const w6Views = {
+    Exp16: ['Laminar Depth & RS/FS', '5 Stimuli & Intact vs Shuffled'],
+    Exp17: ['cm vs rad Scale & Wall Control', 'Natural θ Tertiles & Spiking CAN'],
+    Exp18: ['Bistable BPTT & 4-Ring Rescue', 'LIF Capacity K=3..5 & Macaque PFC']
+  };
+  let w6Tab = 'Exp16', w6View = 0;
+  const w6Tabs = Object.keys(w6Views).map(tag => 'w6Tab' + tag);
+  function selectWave6(tag) {
+    w6Tab = tag;
+    w6View = 0;
+    setPressed(w6Tabs, 'w6Tab' + tag);
+    const box = $('w6SubControls');
+    box.replaceChildren(...w6Views[tag].map((name, i) => {
+      const button = document.createElement('button');
+      button.textContent = name;
+      button.setAttribute('aria-pressed', i === w6View);
+      button.onclick = () => {
+        w6View = i;
+        [...box.children].forEach((el, j) => el.setAttribute('aria-pressed', j === i));
+        paintWave6();
+      };
+      return button;
+    }));
+  }
+  w6Tabs.forEach(id => {
+    $(id).onclick = () => { selectWave6(id.slice('w6Tab'.length)); paintWave6(); };
+  });
+  selectWave6(w6Tab);
+
+  // Keep the same series and units in the canvas, keyboard readout and data table.
+  const num = (v, d = 2) => v.toLocaleString('en-US', {
+    minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: false
+  }).replace('-', '−');
+  const signed = (v, d) => (v > 0 ? '+' : '') + num(v, d);
+  const pct = v => num(v * 100, 1) + '%';
+  const ratio = v => num(v) + '×';
+  const pValue = v => v < .0001 ? v.toExponential(1) : String(+v.toPrecision(2));
+
+  function wavePlot(side, spec) {
+    const { title, meta, labels, series, ticks, format, xs, caption, note } = spec;
+    const id = 'w6' + side;
+    $(id + 'Title').textContent = title;
+    $(id + 'Meta').textContent = meta;
+    const legend = $(id + 'Legend');
+    legend.innerHTML = series.map(s => {
+      const shape = s.dash ? 'line' : s.shape || (s.line ? 'dot' : 'square');
+      return `<span><i class="${shape}" style="color:${s.color};background:${s.color}"></i>${s.name}</span>`;
+    }).join('');
+    const { g, w, h, c } = prep(id + 'Canvas', 250);
+    const pL = 54, pR = 38, pT = 18, pB = 50;
+    const width = w - pL - pR, height = h - pT - pB;
+    const step = width / labels.length;
+    const x = i => pL + (xs ? width * (xs[i] - xs[0]) / (xs.at(-1) - xs[0]) : (i + .5) * step);
+    const y = v => pT + height * (ticks.at(-1) - v) / (ticks.at(-1) - ticks[0]);
+    const segment = (x0, y0, x1, y1, color, weight = 1) => {
+      g.strokeStyle = color; g.lineWidth = weight;
+      g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+    };
+    ticks.forEach(v => {
+      segment(pL, y(v), w - pR, y(v), v === 0 ? COL.axis : COL.grid);
+      txt(g, pL - 8, y(v), spec.tick ? spec.tick(v) : String(v).replace('-', '−'), COL.muted, 'right', 10, false, true);
+    });
+    const axisTicks = spec.axisTicks || labels.map((_, i) => i);
+    axisTicks.forEach(i => {
+      labels[i].split('\n').forEach((line, j) => {
+        txt(g, x(i), h - pB + 14 + j * 13, line, COL.ink2, 'center', width / axisTicks.length < 54 ? 9 : 11, true, !!xs);
+      });
+    });
+    if (caption) txt(g, w / 2, h - 8, caption, COL.muted, 'center', 10, true);
+
+    const slots = spec.slots || series.filter(s => !s.line).length;
+    const slotWidth = Math.min(44, .84 * step / Math.max(1, slots));
+    series.forEach((s, j) => {
+      const offset = s.line ? 0 : ((s.slot ?? j) - (slots - 1) / 2) * slotWidth;
+      if (s.sem) {
+        g.fillStyle = s.color + '24';
+        g.beginPath();
+        s.values.forEach((v, i) => g.lineTo(x(i), y(v + s.sem[i])));
+        for (let i = s.values.length - 1; i >= 0; --i) g.lineTo(x(i), y(s.values[i] - s.sem[i]));
+        g.closePath(); g.fill();
+      }
+      if (s.line) {
+        g.save();
+        if (s.dash) g.setLineDash([5, 4]);
+        g.strokeStyle = s.color; g.lineWidth = s.dash ? 1.6 : 2.4;
+        g.beginPath();
+        if (!xs) g.moveTo(pL, y(s.values[0]));
+        s.values.forEach((v, i) => g.lineTo(x(i), y(v)));
+        if (!xs) g.lineTo(w - pR, y(s.values.at(-1)));
+        g.stroke(); g.restore();
+      }
+      s.values.forEach((v, i) => {
+        const cx = x(i) + offset, cy = y(v);
+        const bar = !s.line && !s.shape;
+        if (bar) {
+          g.fillStyle = s.color;
+          g.fillRect(cx - slotWidth * .44, cy, slotWidth * .88, y(0) - cy);
+          if (v === 0) segment(cx - slotWidth * .44, cy, cx + slotWidth * .44, cy, s.color, 2);
+        } else if (!s.dash) {
+          if (s.ci) {
+            const [a, b] = s.ci[i].map(y);
+            segment(cx, a, cx, b, s.color, 1.7);
+            [a, b].forEach(end => segment(cx - 4, end, cx + 4, end, s.color, 1.7));
+          } else if (!s.line && s.slot == null) {
+            segment(cx, y(ticks[0]), cx, cy, s.color + '55', 2.5);
+          }
+          drawShape(g, s.shape || 'dot', cx, cy, s.sem ? 2.8 : 5, s.color);
+        }
+        if (s.annotate && (s.line || slotWidth >= 38)) {
+          const inside = bar && y(0) - cy >= 32;
+          const ty = cy + (inside || s.line ? 17 : -12);
+          const align = s.line && i === 0 ? 'left' : s.line && i === labels.length - 1 ? 'right' : 'center';
+          txt(g, cx, ty, s.annotate(v), inside ? '#fff' : s.color, align, 10, true, true);
+        }
+      });
+    });
+
+    const value = (s, i) => {
+      const v = format(s.values[i]);
+      if (s.n) return `${v} (n=${s.n[i]})`;
+      if (s.ci) return `${v} [${s.ci[i].map(format).join(', ')}]`;
+      if (s.sem) return `${v} ± ${format(s.sem[i])}`;
+      return v;
+    };
+    const rowName = i => labels[i].replace('\n', ' ');
+    const read = i => rowName(i) + ' · ' + series.map(s => s.name + ' ' + value(s, i)).join(' · ');
+    let current = 0;
+    c.tabIndex = 0;
+    const show = i => {
+      current = Math.max(0, Math.min(i, labels.length - 1));
+      $(id + 'Meta').textContent = read(current);
+    };
+    c.onpointermove = c.onpointerdown = event => {
+      const px = event.clientX - c.getBoundingClientRect().left;
+      show(labels.reduce((best, _, i) => Math.abs(x(i) - px) < Math.abs(x(best) - px) ? i : best, 0));
+    };
+    c.onfocus = () => show(current);
+    c.onblur = c.onpointerleave = () => { $(id + 'Meta').textContent = meta; };
+    c.onkeydown = event => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        show(current + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    };
+    const table = document.createElement('table');
+    table.innerHTML = `<caption>${title} · ${meta}${note ? ' · ' + note : ''}</caption>
+      <thead><tr><th scope="col">${spec.axis || 'Group'}</th>${series.map(s => `<th scope="col">${s.name}</th>`).join('')}</tr></thead>
+      <tbody>${labels.map((_, i) => `<tr><th scope="row">${rowName(i)}</th>${series.map(s => `<td>${value(s, i)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    $('w6DataTables').appendChild(table);
+  }
+
+  function paintWave6() {
+    $('w6DataTables').replaceChildren();
+    $('w6Title').textContent = w6Views[w6Tab][w6View];
+    const show = (readout, kpis) => {
+      $('w6Readout').textContent = readout;
+      $('w6Kpis').innerHTML = kpis.map(([label, value]) =>
+        `<div class="kpi"><span>${label}</span><strong class="teal">${value}</strong></div>`).join('');
+    };
+    const left = spec => wavePlot('Left', spec);
+    const right = spec => wavePlot('Right', spec);
+    const recall = { ticks: [0, .25, .5, .75, 1], tick: v => v * 100 + '%', format: pct };
+    const auroc = { ticks: [.5, .6, .7, .8, .9, 1], format: v => num(v, 3) };
+    const wiring = (local, all) => [
+      { name: 'Local', color: COL.teal, values: local, annotate: v => num(v * 100, 1) },
+      { name: 'All-to-all', color: COL.cobalt, values: all, annotate: v => num(v * 100, 1) }
+    ];
+
+    if (w6Tab === 'Exp16') {
+      const e = D.exp16, deep = e.deepMinusMid, fs = e.fsMinusRs;
+      if (!w6View) {
+        const areas = ['VISp', 'HVA', 'cortex'];
+        const byArea = (data, names) => names.map((name, j) => ({
+          name, shape: ['square', 'dot', 'diamond'][j], color: [COL.cobalt, COL.teal, COL.verm][j],
+          values: areas.map(a => data[a].auroc[j]), n: areas.map(a => data[a].nSessions[j])
+        }));
+        const common = { ...auroc, labels: areas, axis: 'Area', note: 'n counts sessions' };
+        left({ ...common, title: 'Depth thirds · matched AUROC',
+          meta: `N=${e.nUnits} units per group · c=1 and spike matched`,
+          series: byArea(e.layers, ['L2/3', 'L4', 'L5/6']) });
+        right({ ...common, title: 'Waveform class · matched AUROC',
+          meta: `N=${e.nUnits} units · regular (RS) and fast (FS) spiking`,
+          series: byArea(e.cells, ['RS', 'FS']) });
+        show(`Cortical L5/6 exceeded L4 (p=${pValue(deep.p)}). FS exceeded RS (p=${pValue(fs.p)}). The superficial group had ${e.layers.cortex.nSessions[0]} sessions. Pvalb validation covered ${e.pv.n} units. The RMSE ratios compare linear with quadratic fits across full waveform classes.`, [
+          ['Cortex · L5/6 − L4', signed(deep.delta, 3)], ['Cortex · FS − RS', signed(fs.delta, 3)],
+          ['Pvalb sensitivity / specificity', pct(e.pv.sensitivity) + ' / ' + pct(e.pv.specificity)],
+          ['RMSE ratio · RS / FS', num(e.rmseRatio.RS, 3) + ' / ' + num(e.rmseRatio.FS, 3)]
+        ]);
+      } else {
+        const shifts = e.movieShift, areas = Object.keys(shifts), cortex = shifts.cortex;
+        const labels = { dots: 'Dots', gabor: 'Gabor', movie_intact: 'Intact\nmovie', movie_shuffled: 'Shuffled\nmovie', flash: 'Flash' };
+        left({ ...auroc, title: 'Stimulus vs gratings · AUROC', meta: 'All trials · full populations', axis: 'Stimulus',
+          labels: e.stimuli.map(t => labels[t]), series: Object.entries(e.movieOod).map(([name, r], j) => ({
+            name, color: [COL.slate, COL.cobalt, COL.teal][j], shape: ['square', 'dot', 'diamond'][j],
+            values: r.auroc, n: r.nSessions
+          })) });
+        right({ title: 'Residual shift · shuffled − intact', meta: 'Exact spike matching · 95% session intervals',
+          labels: areas, ticks: [-.03, -.02, -.01, 0], format: v => num(v, 4), axis: 'Area',
+          series: [{ name: 'Paired change', color: COL.verm, shape: 'dot',
+            values: areas.map(a => shifts[a].delta), ci: areas.map(a => shifts[a].ci95) }] });
+        show('The left panel compares each stimulus with gratings. The right panel compares movies directly. A negative change means the shuffled movie left less residual activity. Different recording blocks could contribute to the effect.', [
+          ['Cortex · mean shift', num(cortex.delta, 4)], ['Sessions lower', `${cortex.nLower} / ${cortex.nSessions}`],
+          ['Sign-flip p', pValue(cortex.p)], ['Max spike-count gap', e.maxMovieGap]
+        ]);
+      }
+    } else if (w6Tab === 'Exp17') {
+      const { scale, wall, natural, can } = D.exp17;
+      if (!w6View) {
+        left({ title: 'Sweep amplitude · large / small module', meta: `${scale.nPairs} dependent pairs · ${scale.nRats} rats · paired means`,
+          labels: ['Forward ∥', 'Lateral ⊥'], ticks: [0, .5, 1, 1.5, 2], format: ratio, tick: v => v + '×',
+          series: [
+            { name: 'cm', values: scale.cm, color: COL.teal, annotate: v => num(v) },
+            { name: 'rad', values: scale.rad, color: COL.cobalt, annotate: v => num(v) },
+            { name: 'λ large / λ small', values: [scale.lambdaRatio, scale.lambdaRatio], color: COL.ochre, line: true, dash: true }
+          ] });
+        right({ title: 'Bias toward the nearest wall · cm', meta: 'Equal-rat mean · positive points toward wall',
+          labels: ['Near, parallel', 'Center'], ticks: [0, .2, .4, .6, .8, 1], format: v => num(v, 3),
+          caption: `Center · ${wall.turnMs} ms turn partial r = ${num(wall.partialR.center, 3)}`,
+          series: [{ name: 'Wallward displacement', color: COL.verm, values: [wall.nearCm, wall.centerCm], annotate: v => num(v) }] });
+        show(`The forward and lateral ratios follow grid spacing in centimeters and stay near unity in radians. The wall contrast compares parallel travel near the wall with the arena center. The negative movement-frame turn association persists in the center.`, [
+          ['Grid spacing ratio', ratio(scale.lambdaRatio)], ['Near − center', signed(wall.towardCm) + ' cm'],
+          ['Shift-test p', wall.p], ['Center · turn partial r', num(wall.partialR.center, 3)]
+        ]);
+      } else {
+        const pacing = (data, name) => ({
+          xs: data.thetaHz, labels: data.thetaHz.map(v => num(v) + ' Hz'), ticks: [2.5, 3, 3.5, 4, 4.5, 5, 5.5],
+          axis: 'Theta', format: v => num(v) + ' Hz', caption: 'Theta frequency (Hz)',
+          series: [
+            { name: 'fθ / 2', color: COL.ochre, values: data.thetaHz.map(v => v / 2), line: true, dash: true },
+            { name, color: COL.teal, values: data.perpHz, line: true, annotate: v => num(v) }
+          ]
+        });
+        left({ ...pacing(natural, 'Recorded f⊥'), title: 'Natural theta tertiles · lateral peak (Hz)',
+          meta: `${natural.nDays} module-days · ${natural.slope.n_rats} rats weighted equally` });
+        right({ ...pacing(can, 'Spiking f⊥'), title: 'Paced 2D spiking grid CAN · lateral peak (Hz)',
+          meta: `${can.nCells} conductance-LIF cells · ${can.seeds[0]} seeds per drive` });
+        show(`The slope was fitted within each module-day before averaging (95% interval ${natural.slope.ci95.map(v => num(v)).join(' to ')}). Natural pacing is inconclusive. The spiking model tracks fθ/2 at all three drives, superseding the rate model’s 4 Hz floor in Exp 14.`, [
+          ['Natural slope', num(natural.slope.mean)], ...can.thetaHz.map((v, i) => [`CAN at ${v} Hz`, num(can.perpHz[i]) + ' Hz'])
+        ]);
+      }
+    } else {
+      const { bptt, nSeeds, lif, pfc } = D.exp18;
+      if (!w6View) {
+        const { local, all } = bptt;
+        const strict = wiring(local.map(r => r.strict), all.map(r => r.strict));
+        left({ ...recall, title: 'Six rings · S₄ dominant-hub lesion', meta: `${nSeeds} seeds · bars strict, diamonds angular`,
+          labels: ['Smooth', 'Bistable\nno dropout', 'Bistable\n+ dropout'], slots: 2,
+          series: [
+            ...strict.map(s => ({ ...s, name: s.name + ' strict' })),
+            ...[local, all].map((rows, slot) => ({ name: strict[slot].name + ' angle', slot, shape: 'diamond',
+              color: slot ? COL.plum : COL.verm, values: rows.map(r => r.angular) }))
+          ] });
+        const rescue = rows => [rows[2].jam321, rows[2].jamCycles, rows[0].strict321, rows[2].strict321];
+        right({ ...recall, title: 'Three-ring jamming and four-ring rescue', meta: 'Strict recall · bistable with dropout where possible',
+          labels: ['3 rings\n321', '3 rings\ncycles', '4 smooth\n321', '4 bistable\n321'], series: wiring(rescue(local), rescue(all)) });
+        show(`Strict recall requires a correct angle, amplitude support and cleared buffers. Local / all-to-all strict lesion recall rose from ${pct(local[0].strict)} / ${pct(all[0].strict)} to ${pct(local[1].strict)} / ${pct(all[1].strict)} without dropout, then ${pct(local[2].strict)} / ${pct(all[2].strict)} with dropout. At K=N=3, cycles still beat 321.`, [
+          ['Strict lesion · local', pct(local[2].strict)], ['Strict lesion · all-to-all', pct(all[2].strict)],
+          ['4-ring 321 · local', pct(local[2].strict321)], ['4-ring 321 · all-to-all', pct(all[2].strict321)]
+        ]);
+      } else {
+        const cap = lif.capacity, swap = pfc.swapMinusStay;
+        left({ ...recall, title: 'Conductance-LIF · Hub-0 lesion recall',
+          meta: `M=${lif.m} · ${lif.nSeeds} seeds · ${cap.map(r => r.nTargets).join(' / ')} targets by load`,
+          labels: cap.map(r => 'K=' + r.k), series: [
+            { name: 'DoubleHub', color: COL.teal, values: cap.map(r => r.doubleHub), annotate: v => num(100 * v, 1) },
+            { name: 'Star', color: COL.verm, values: cap.map(r => r.star), annotate: v => num(100 * v, 1) }
+          ] });
+        right({ title: 'Alleman macaque PFC · held-out cue priority', meta: `${pfc.nSessions} sessions · ${pfc.nValid} trials · cue at 0 s`,
+          xs: pfc.timeS, labels: pfc.timeS.map(t => num(t || 0)), axisTicks: pfc.timeS.flatMap((t, i) => i % 5 ? [] : [i]),
+          caption: 'Time from cue (s)', axis: 'Time (s)', ticks: [-.02, 0, .02, .04, .06, .08, .1], format: v => num(v, 4),
+          series: [{ name: 'Session mean ± SEM', color: COL.cobalt, values: pfc.priority, sem: pfc.sem, line: true }] });
+        show(`The ${ratio(lif.speedup)} double-swap speedup uses ${lif.nPaired} paired K=4 locks. In PFC, early and late cue priority rose in every session (each p=${pfc.early.p}). A separate matched residual test found no clear swap − stay effect (n=${swap.n}, p=${swap.p}).`, [
+          ['K=5 · DoubleHub', pct(cap.at(-1).doubleHub)], ['K=4 · lock speedup', ratio(lif.speedup)],
+          ['Priority increased', `${pfc.early.nPositive} / ${pfc.early.n}`], [`Swap − stay · n=${swap.n}`, 'p=' + swap.p]
+        ]);
+      }
+    }
+  }
+
+  // 10. Slide deck and figure gallery
   let slideIdx = 1;
-  const totalSlides = 24, thumbBox = $('slideThumbs');
+  const totalSlides = D.slideCount || 24, thumbBox = $('slideThumbs');
   for (let i = 1; i <= totalSlides; i++) {
     const num = String(i).padStart(2, '0');
     const btn = document.createElement('button');
     btn.setAttribute('aria-pressed', i === 1); btn.title = 'Slide ' + i;
-    btn.innerHTML = `<img src="assets/slides/slide-${num}.png" alt="Slide ${i}" loading="lazy">`;
+    btn.innerHTML = `<img src="assets/slides/slide-${num}.png?v=5" alt="Slide ${i}" loading="lazy">`;
     btn.onclick = () => setSlide(i);
     thumbBox.appendChild(btn);
   }
   function setSlide(i) {
     slideIdx = ((i - 1 + totalSlides) % totalSlides) + 1;
     const num = String(slideIdx).padStart(2, '0');
-    $('slideImg').src = `assets/slides/slide-${num}.png`;
+    $('slideImg').src = `assets/slides/slide-${num}.png?v=5`;
     $('slideImg').alt = `Slide ${slideIdx} of ${totalSlides}`;
     $('slideCounter').textContent = `Slide ${slideIdx} / ${totalSlides}`;
     thumbBox.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k + 1 === slideIdx));
   }
+  document.querySelectorAll('[data-slide-count]').forEach(el => { el.textContent = totalSlides; });
+  setSlide(1);
   $('slidePrev').onclick = () => setSlide(slideIdx - 1);
   $('slideNext').onclick = () => setSlide(slideIdx + 1);
   // Scope ArrowLeft/ArrowRight strictly inside .slide-stage so page scrolling & dialogs are never hijacked
@@ -2196,7 +2477,7 @@
     { tag: 'Architecture', title: 'Algebraic–Bayesian Unification Map', src: 'assets/figures/fig1_unification_architecture.png' },
     { tag: 'BioHPC Fig 0', title: 'Validation & Falsification Suite Overview', src: 'assets/figures/fig_biohpc_0_setup_overview.png' },
     { tag: 'BioHPC Exp 1', title: '4-Ring Cortical WM Lesion & Saddle Trap', src: 'assets/figures/fig_biohpc_1_four_ring_lesion.png' },
-    { tag: 'BioHPC Exp 2', title: 'All-Rat MEC Torus Replay & Macaque WM', src: 'assets/figures/fig_biohpc_2_real_data_discovery.png' },
+    { tag: 'BioHPC Exp 2', title: 'MEC Replay & Held-Out Macaque WM Calibration', src: 'assets/figures/fig_biohpc_2_real_data_discovery.png' },
     { tag: 'BioHPC Exp 3', title: 'Hidden-Horizon Mazes & Trivial-Irrep −log Z', src: 'assets/figures/fig_biohpc_3_maze_and_evidence.png' },
     { tag: 'BioHPC Exp 4', title: 'Workspace Hub Unjams Working Memory', src: 'assets/figures/fig_biohpc_4_wm_jamming_workspace.png' },
     { tag: 'BioHPC Exp 5', title: '20–240 ms Lag-Curve Triad & V1 Spike Floor', src: 'assets/figures/fig_biohpc_5_lag_curve_triad.png' },
@@ -2207,16 +2488,19 @@
     { tag: 'Wave-4 Exp 10', title: 'Two-Axis MEC Sweeps (8.16 Hz Forward vs 4.1 Hz Lateral)', src: 'assets/figures/fig_biohpc_10_mec_heading_sweeps.png' },
     { tag: 'Wave-4 Exp 11', title: 'Gamma–Poisson Calibration & 8-Area Visual Hierarchy', src: 'assets/figures/fig_biohpc_11_gamma_poisson_hierarchy.png' },
     { tag: 'Wave-4 Exp 12', title: 'Spiking Phase Boundaries (M=1..1024) & 6-Ring DoubleHub DH6', src: 'assets/figures/fig_biohpc_12_spiking_and_dh6.png' },
-    { tag: 'Wave-5 Exp 13', title: '15-Session Allen Visual Pathway: Thalamocortical Step & Thinned Recurrence', src: 'assets/figures/fig_biohpc_13_allen_recurrence.png' },
-    { tag: 'Wave-5 Exp 14', title: '7 Simultaneous MEC Module Pairs, Turn Control & 2D Grid CAN Pacing', src: 'assets/figures/fig_biohpc_14_mec_multimodule_can.png' },
-    { tag: 'Wave-5 Exp 15', title: 'Dale’s-Law Conductance LIF (NMDA 16×) & Zero-Relay BPTT Emergent Hubs', src: 'assets/figures/fig_biohpc_15_lif_and_bptt_hubs.png' }
+    { tag: 'Wave-5 Exp 13', title: 'Allen Visual Pathway · Thalamocortical Step & Spike-Thinned Timing', src: 'assets/figures/fig_biohpc_13_allen_recurrence.png' },
+    { tag: 'Wave-5 Exp 14', title: '7 Dependent MEC Pairs in 2 Rats · Turns & Rate CAN', src: 'assets/figures/fig_biohpc_14_mec_multimodule_can.png' },
+    { tag: 'Wave-5 Exp 15', title: 'NMDA-like Filtering & Angular vs Supported Recall', src: 'assets/figures/fig_biohpc_15_lif_and_bptt_hubs.png' },
+    { tag: 'Wave-6 Exp 16', title: 'Allen Depth, Waveform Class & Movie Order', src: 'assets/figures/fig_biohpc_16_allen_laminar.png' },
+    { tag: 'Wave-6 Exp 17', title: 'MEC Scale, Wall Bias & Spiking CAN Pacing', src: 'assets/figures/fig_biohpc_17_mec_pacing_scale_can.png' },
+    { tag: 'Wave-6 Exp 18', title: 'Bistable BPTT, LIF Capacity & Macaque Cue Priority', src: 'assets/figures/fig_biohpc_18_bistable_bptt_capacity_pfc.png' }
   ];
   const fg = $('figGrid'), lb = $('lightbox');
   figs.forEach(f => {
     const btn = document.createElement('button');
     btn.className = 'fig-thumb';
-    btn.innerHTML = `<img src="${f.src}" alt="${f.title}" loading="lazy"><div><span>${f.tag}</span><strong>${f.title}</strong></div>`;
-    btn.onclick = () => { $('lbTitle').textContent = f.tag + ' — ' + f.title; $('lbImg').src = f.src; $('lbImg').alt = f.title; lb.showModal(); };
+    btn.innerHTML = `<img src="${f.src}?v=5" alt="${f.title}" loading="lazy"><div><span>${f.tag}</span><strong>${f.title}</strong></div>`;
+    btn.onclick = () => { $('lbTitle').textContent = f.tag + ' — ' + f.title; $('lbImg').src = f.src + '?v=5'; $('lbImg').alt = f.title; lb.showModal(); };
     fg.appendChild(btn);
   });
   $('lbClose').onclick = () => lb.close();
@@ -2228,28 +2512,66 @@
   };
 
   /* =========================================================================
-   * 7. WEBMCP AGENT TOOLS ON THE LIVING PAPER
+   * 11. WEBMCP AGENT TOOLS ON THE LIVING PAPER
    * ========================================================================= */
-  if (typeof document.modelContext?.registerTool === 'function') {
+  const modelContext = document.modelContext || navigator.modelContext;
+  if (typeof modelContext?.registerTool === 'function') {
     const reg = (name, description, inputSchema, execute) => {
-      try { Promise.resolve(document.modelContext.registerTool({ name, description, inputSchema, execute, annotations: { readOnlyHint: true } })).catch(console.warn); } catch {}
+      try { Promise.resolve(modelContext.registerTool({ name, description, inputSchema, execute, annotations: { readOnlyHint: true } })).catch(console.warn); } catch {}
     };
-    reg('query_paper_findings', 'Return verified headline quantitative findings across BioHPC Exp 1-15 (Waves 1-5), Task Lab 2.0, and 2x2 Plasticity Lab.', { type: 'object', properties: {}, additionalProperties: false }, async () => ({
-      exp4_workspace_hub: { p3_jammed_321_pct: 28.12, p3_inversion_pp: 23.44, star4_hub_cued_321_pct: 75.0, star4_hub_strict_vacant_pct: 0.0, p4_line_213_pct: 79.69, p4_line_321_pct: 6.25 },
-      exp5_lag_triad: { mec_foraging_peak_ms: 60, mec_sleep_peak_ms: 100, visp_spikes_per_split: 3.36, tested_clean_spikes_per_split: 33.6 },
-      exp6_optotagged_v1: { pv_linear_vs_quad_rmse_reduction_pct: 48, subspace_dot_motion_auroc_exact_spikes: 0.959, subspace_dot_motion_auroc_matched: 0.986, same_2pv_sessions_dots_matched: D.exp6.exp6b.samePvDotsMatched },
-      exp7_bistable_vacancy: { star4_strict_321_eta05_pct: 100.0, star4_strict_321_eta15_pct: 100.0, p4_center_strict_213_pct: 90.62, p4_center_strict_321_pct: 6.25, interaction_321_minus_213_pp: 87.5, ghost_suppression_ratio: 3000 },
-      exp8_calibrated_v1_ood: { raw_contrast_flatness_pp: 12.33, poisson_z_flatness_full_qc_pp: 5.67, poisson_z_flatness_good_only_pp: 5.33, anscombe_matched_auroc_full_qc: 0.9714, anscombe_matched_auroc_good_only: 0.9670, rate_q95_anscombe_matched_tpr_pct: 72.8 },
-      exp9_mec_theta_vs_momentum: { fast_foraging_peak_ms: 60, population_theta_half_period_ms: 61.32, fast_theta_replay_removed_pct: 4.47, fast_signed_vel_corr_60ms: -0.0401, immobile_240_120_ratio: 1.063 },
-      exp10_mec_two_axis: { forward_amp_cm: 3.74, forward_null_cm: 0.15, perp_to_par_120ms_ratio: 3.05, lateral_2theta_rebound_pct: 40, bounded_oscillator_r2: 0.624, diffusion_r2: -2.19, ballistic_r2: -3.21 },
-      exp11_gamma_poisson_hierarchy: { visp_alpha: 6.07, visp_nb_z_eb_tilt_pp: 4.06, visp_nb_z_eb_n50_tilt_pp: 1.87, visp_nb_z_eb_auroc: 0.681, visp_anscombe_auroc: 0.9714, visp_rate_q95_nb_vs_tpr_pct: 72.7, hierarchy_nb_vs_c1_spearman_rho: 0.786, hierarchy_p_exact: 0.0279 },
-      exp12_spiking_and_dh6: { off_barrier_m_min: 4, m1024_drift_deg: 4.54, m1024_star4_321_pct: 98.44, m1024_p4_213_pct: 89.06, m1024_p4_321_pct: 6.25, m1024_interaction_pp: 82.81, dh6_double_swap_ms: 164.0, star6_double_swap_ms: 374.0, dh6_speedup: 2.28, dh6_hub0_lesion_pct: 100.0, star6_hub0_lesion_pct: 0.0 },
-      exp13_allen_15sess_recurrence: { n_sessions: 15, n_lgd: 8, cortex_minus_thalamus_full: 0.190, cortex_minus_thalamus_m30: 0.222, p_sign_flip: 0.0002, thinned_visam_c1_delta: 0.055, thinned_visam_all_delta: 0.124, running_cortical_areas_improved: 6 },
-      exp14_mec_multimodule_can: { n_pairs: 7, plv_par: 0.512, plv_perp: 0.611, max_pair_plv_perp: 0.821, cross_mod_120ms_ratio: 3.96, cross_mod_240ms_rebound_ratio: 3.35, open_field_turn_partial_r_200ms: -0.055, can_pacing_hz: { '6Hz': 4.03, '8Hz': 4.00, '10Hz': 4.97 } },
-      exp15_lif_and_bptt_hubs: { nmda_critical_m: 16, ampa_critical_m: 256, nmda_neuron_savings_x: 16, m16_drift_deg: { ampa: 20.95, nmda: 1.17 }, lif_dh6_speedup: 2.49, lif_dh6_lesion_pct: 98.8, bptt_jam_321_all_pct: 22.0, bptt_free_321_pct: 100.0, bptt_dropout_local_gain_pp: 74.2 },
-      plasticity_lab_indep_2x2: { coupled_drift_4tau_deg: [26.41, -26.70], indep_drift_4tau_deg: [0.07, -0.51], indep_test_mae_deg: 6.04, frozen_test_mae_deg: 44.99, indep_scale1200_fail_rate_24seeds: 0.0 },
-      task_lab_2: { intact_err_deg: 4.42, cut_err_deg: 30.35, uniform_activity_matched_err_deg: 90.68, equivariant_fourier_refit_deg: 28.99, unconstrained_refit_deg: 56.99 }
-    }));
+    const experiments = Object.keys(D).filter(key => /^exp(?:2b|[0-9]+)$/.test(key));
+    reg('query_paper_findings', 'Quantitative results for Exp 2B and Exp 3–18 (Waves 1–6), Task Lab and Plasticity Lab. Wave 6 recall is a fraction. Pct fields are percentages.', {
+      type: 'object', properties: {}, additionalProperties: false
+    }, async () => {
+      const match = 'exact_contrast=1+spikes';
+      const lowNoise = D.exp4.conditions.filter(c => c.eta === D.exp4.heroRaster.eta);
+      const peak = curve => D.exp5.mecLags[curve.indexOf(Math.max(...curve))];
+      const v1 = D.exp6.exp6b;
+      const vacancy = 'vacancy_gain|subcritical_bistable|';
+      const fast = 'open_field_1|high';
+      const { high } = D.exp10.states;
+      const lag = D.exp10.lagsMs.indexOf(120);
+      const { partA, partB } = D.exp12;
+      const { areas, ...step } = D.exp13;
+      const { locking, nPairs, nRats, ratio120, turns, canPacing } = D.exp14;
+      const bp = D.exp15.bptt;
+      const { deepMinusMid, fsMinusRs, pv, rmseRatio, movieShift } = D.exp16;
+      const { pfc, lif, bptt } = D.exp18;
+      return {
+        version: D.version, slideCount: D.slideCount,
+        exp2b: D.exp2b,
+        exp3: { nTestMazes: D.exp3.nTestMazes, ood: D.exp3.ood.full, compressedGeometric: D.exp3.horizons['64_landmark'].geometric },
+        exp4_workspace_hub: lowNoise.map(c => ({ id: c.id, recall321Pct: c.recall321.mean,
+          strictPct: c.recall321Strict.mean, recall213Pct: c.targets['213'].mean, inversionPP: c.inversionPP.mean })),
+        exp5_lag_triad: { mec_foraging_peak_ms: peak(D.exp5.mec.foraging.q0), mec_sleep_peak_ms: peak(D.exp5.mec.sleep.q0) },
+        exp6_optotagged_v1: { rmseReductionsPct: v1.pvFits.map(r => r.reductionPct),
+          dots: v1.ood.filter(r => r.score === 'residual' && r.target === 'dots'), samePvDotsMatched: v1.samePvDotsMatched },
+        exp7_bistable_vacancy: { kappaVac: D.exp7.kappaVac, maxOffRate: D.exp7.maxOffRate,
+          illustratedEndpointRatio: D.exp7.heroEndpointRatio, strictByNoise: Object.entries(D.exp7.matrix)
+            .filter(([key]) => key.startsWith(vacancy)).map(([key, row]) => ({
+              eta: key.slice(vacancy.length), star321Pct: row.Star4_empty_hub_buf['321'].strict,
+              p4Center321Pct: row.P4_center_empty_buf['321'].strict, interactionPP: D.exp7.contrasts[key].strictInteraction })) },
+        exp8_calibrated_v1_ood: { poissonTiltPP: D.exp8.flatness.full_qc.poisson_z_residual.flatness,
+          anscombe: D.exp8.macroOod.full_qc[match].anscombe_residual, goodOnly: D.exp8.macroOod.good_only[match].anscombe_residual },
+        exp9_mec_theta_vs_momentum: { ...D.exp9.summary[fast], excess160Cm2: D.exp9.states[fast].excess[D.exp9.lagsMs.indexOf(160)],
+          r60: D.exp9.states[fast].signedCorr[D.exp9.deltasMs.indexOf(60)] },
+        exp10_mec_two_axis: { forwardAmpCm: high.forwardAmpCm, thetaHz: high.thetaHz,
+          ratio120: high.perpThetaExcess[lag] / high.parThetaExcess[lag], inSampleFit: D.exp10.fit },
+        exp11_gamma_poisson_hierarchy: { pareto: D.exp11.vispPareto.full_qc, exploratory: D.exp11.spearman, nCorrelations: D.exp11.nCorrelations },
+        exp12_spiking_and_dh6: { m: partA.mValues, offIgnPct: partA.offIgnPct, offViolations: partA.offViolations,
+          star321: partA.star321, dh6: partB.graphs, speedup: partB.speedupVsStar6 },
+        exp13_allen_15sess_recurrence: { ...step, areaCounts: areas.map(({ area, nSessFull, nSessM30 }) => ({ area, nSessFull, nSessM30 })),
+          visam: areas.find(r => r.area === 'VISam'), descriptiveRunning: areas.map(({ area, nBeh, runP }) => ({ area, nBeh, runP })) },
+        exp14_mec_multimodule_can: { nPairs, nRats, dependentPairs: true, locking: locking.highObs,
+          ratio120, azimuthRaw: turns.azRaw, rateModel: canPacing, spikingModel: D.exp17.can },
+        exp15_lif_and_bptt_hubs: { lif: D.exp15.lif, freeLocalSil: bp.freeLocalSil, local: bp.s4Local0, dropout: bp.s4LocalDrop },
+        exp16: { deepMinusMid, fsMinusRs, pv, rmseRatio, movieShift: movieShift.cortex },
+        exp17: D.exp17,
+        exp18: { bptt, lif, cuePriority: { early: pfc.early, late: pfc.late }, swapMinusStay: pfc.swapMinusStay },
+        plasticity_lab_indep_2x2: D.plasticity,
+        task_lab_2: REF.scores
+      };
+    });
     reg('run_live_conflict_probe', 'Run Circuit Bench engine.js on conflicting cues (0 deg vs angle) at chosen recurrent gain g and continuum mode.', {
       type: 'object',
       properties: { recurrent: { type: 'number', minimum: 0, maximum: 2 }, angle: { type: 'number', minimum: 0, maximum: 180 }, continuum: { type: 'boolean' } },
@@ -2259,9 +2581,14 @@
       const f1 = B.simulate({ world: 'conflict', count: 1, split: 0.5, angle, recurrent, noise: 0, drive: 0 }, { continuum }).frames.at(-1).rings[0];
       return { regime: B.regime({ recurrent }, continuum), massAligned: f0.mass, massConflict: f1.mass, massDropPct: 100 * (f1.mass - f0.mass) / f0.mass, orderConflict: f1.order };
     });
-    reg('inspect_biohpc_experiment', 'Return packed BioHPC dataset summary for exp3 through exp15.', {
-      type: 'object', properties: { exp: { type: 'string', enum: ['exp3', 'exp4', 'exp5', 'exp6', 'exp7', 'exp8', 'exp9', 'exp10', 'exp11', 'exp12', 'exp13', 'exp14', 'exp15'] } }, required: ['exp'], additionalProperties: false
-    }, async ({ exp }) => exp === 'exp4' ? { ...D.exp4, heroRaster: { tMsLen: D.exp4.heroRaster.tMs.length, targetDeg: D.exp4.heroRaster.targetDeg, checkpointMs: D.exp4.heroRaster.checkpointMs } } : D[exp]);
+    reg('inspect_biohpc_experiment', 'Return the packed BioHPC dataset for exp2b or exp3 through exp18. Exp 4 omits the large firing raster.', {
+      type: 'object', properties: { exp: { type: 'string', enum: experiments } }, required: ['exp'], additionalProperties: false
+    }, async ({ exp }) => {
+      if (!experiments.includes(exp)) throw new Error('Unknown experiment');
+      if (exp !== 'exp4') return D[exp];
+      const { tMs, targetDeg, checkpointMs } = D.exp4.heroRaster;
+      return { ...D.exp4, heroRaster: { tMsLen: tMs.length, targetDeg, checkpointMs } };
+    });
     reg('run_counterexample', 'Execute one of the five live browser counterexamples from counterexamples.js.', {
       type: 'object', properties: { which: { type: 'string', enum: ['twoFlashRing', 'gaussianPooling', 'harmonicClockWalk', 'threeSlotSinkhorn', 'monotoneVacancyRoute'] } }, required: ['which'], additionalProperties: false
     }, async ({ which }) => {
@@ -2284,6 +2611,7 @@
     paintWave3();
     paintWave4();
     paintWave5();
+    paintWave6();
   }
   paintAll();
   let rTimer = 0;
