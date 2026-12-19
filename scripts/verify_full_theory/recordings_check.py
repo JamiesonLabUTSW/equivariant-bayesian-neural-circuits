@@ -66,6 +66,79 @@ def pilot_checks(data):
     print("Pilots verified for three modules, 233 pooled VISp trials and 1,461 swap trials.")
 
 
+def check_heldout_2b(swap, curves):
+    """Recompute the held-out decisions and exact binomial tails from archived cohorts."""
+    sessions = swap["real_per_session"]
+    assert [r["n_trials"] for r in sessions] == [324, 381, 400, 427, 439]
+    assert [r["n_valid_trials"] for r in sessions] == [242, 280, 303, 327, 315]
+    assert [r["exact_tie_indices"] for r in sessions] == [[48], [18], [202], [96], [281, 417]]
+    assert sum(r["n_valid_excluding_exact_ties"] for r in sessions) == 1461
+    loso = swap["real_loso"]
+    assert sorted(r["dropped_session"] for r in loso) == list(range(5))
+    for r in loso:
+        assert r["n_heldout"] == sessions[r["dropped_session"]]["n_valid_trials"]
+        assert r["n_train"] + r["n_heldout"] == 1467
+    for name in ("sel", "joint"):
+        key = f"delta_ll_{name}_angle_mix"
+        for r in loso:
+            check(r["heldout_" + key], r["heldout_ll"][name] - r["heldout_ll"]["null"])
+        check(swap["real_pooled"]["loso_" + key], sum(r["heldout_" + key] for r in loso))
+
+    methods = swap["methods"]
+    calibration = swap["swap_calibration"]
+    check(calibration["target_rate"], swap["frozen_calibration_params"]["emp_base_swap_rate"])
+    seeds = {calibration["seed"]}
+    cohorts = swap["synthetic_cohorts"]
+    models = ("cayley_T1", "sinkhorn_T1", "sinkhorn_T05", "cue_selection_error")
+    for model in models:
+        cal = calibration["models"][model]
+        check(cal["realized_swap_rate"], cal["n_swaps"] / cal["n_trials"])
+        check(cal["realized_swap_rate"], calibration["target_rate"], .005)
+        check(cal["separated_swap_rate"], cal["n_separated_swaps"] / cal["n_separated_trials"])
+        check(cal["separated_swap_rate"], calibration["target_rate"], .005)
+        for split, count in (("development", methods["n_dev_cohorts"]), ("test", methods["n_test_cohorts"])):
+            group = rows(cohorts[split], model=model)
+            assert sorted(r["pair_id"] for r in group) == list(range(count))
+            for r in group:
+                assert r["cohort_seed"] not in seeds and r["n_trials"] == 1971
+                seeds.add(r["cohort_seed"])
+                check(r["realized_swap_rate"], r["n_swaps"] / r["n_trials"])
+            check(swap["realized_swap_rates"][split][model], group_mean(group, "realized_swap_rate"))
+            check(swap["retained_swap_rates"][split][model],
+                  sum(r["n_retained_swaps"] for r in group) / sum(r["n_retained_trials"] for r in group))
+        test_group = rows(cohorts["test"], model=model)
+        curve_seeds = {int(r["cohort_seed"]) for r in rows(curves, model=model)}
+        assert curve_seeds == {r["cohort_seed"] for r in test_group}
+        prefix = "cue_error" if model == "cue_selection_error" else model
+        check(swap["synthetic_real_sized_summary"][prefix + "_slope_mean_sd"][0],
+              group_mean(test_group, "decoded_slope_soft"))
+
+    dev = [r for r in cohorts["development"] if r["model"] in models[:2]]
+    test = [r for r in cohorts["test"] if r["model"] in models[:2]]
+    fields = {"slope": "decoded_slope_soft", "pre_ev": "decoded_pre_ev_slope",
+              "pre_ev_supervised": "decoded_pre_ev_supervised_slope", "dLL": "delta_ll_angle_mix"}
+    assert methods["classification_fields"] == fields
+    for name, key in fields.items():
+        result = swap["blind_classification"][name]
+        means = [group_mean(rows(dev, model=model), key) for model in models[:2]]
+        midpoint = mean(means)
+        direction = 1 if means[0] >= means[1] else -1
+        check(result["threshold"], midpoint, 1e-12)
+        assert result["direction"] == direction
+        correct = sum((direction * (r[key] - midpoint) > 0) == (r["model"] == models[0]) for r in test)
+        n = len(test)
+        assert (correct, n) == (result["correct"], result["total"])
+        check(result["accuracy"], correct / n)
+        check(swap["synthetic_real_sized_summary"]["blind_acc_cayley_vs_sinkhorn_T1_" + name], correct / n)
+        lo, hi = result["ci95_exact"]
+        assert 0 <= lo <= correct / n <= hi <= 1
+        if correct:
+            check(sum(math.comb(n, i) * lo**i * (1-lo)**(n-i) for i in range(correct, n+1)), .025)
+        if correct < n:
+            check(sum(math.comb(n, i) * hi**i * (1-hi)**(n-i) for i in range(correct+1)), .025)
+        print(f"2B held-out {name} {correct}/{n}, exact 95% CI [{lo:.3f}, {hi:.3f}]")
+
+
 def experiment_2(data):
     torus = table(data / "exp2a", "exp2a_all_rats_summary")
     assert len(torus) == 9 and sum(int(r["n_cells"]) for r in torus) == 1330
@@ -97,10 +170,15 @@ def experiment_2(data):
     for key, expected in [("slope_sel_soft", .211172), ("slope_joint_soft", .045452),
                           ("delta_ll_sel_angle_mix", 43.606801), ("delta_ll_joint_angle_mix", 2.449733)]:
         check(swap["real_pooled"][key], expected)
+    rec = table(data / "exp2b", "exp2b_synthetic_recovery_curves")
+    if "methods" in swap:
+        check_heldout_2b(swap, rec)
+        return
+
+    # Preserve the original snapshot checks when auditing a v4 release.
     synthetic = swap["synthetic_real_sized_summary"]
     for suffix, expected in [("slope", 20/48), ("pre_ev", 38/48)]:
         check(synthetic["blind_acc_cayley_vs_sinkhorn_T1_" + suffix], expected)
-    rec = table(data / "exp2b", "exp2b_synthetic_recovery_curves")
     for model, value in [("cayley_T1", .134), ("sinkhorn_T1", .146), ("sinkhorn_T05", .136),
                          ("cue_selection_error", .207)]:
         assert len({r["cohort_seed"] for r in rows(rec, model=model)}) == 24

@@ -214,23 +214,24 @@ def recovery_plot(fig, x, rows, key, ylabel):
     return ax
 
 
-def accuracy(fig, x, y, value):
+def accuracy(fig, x, y, result):
+    value = result["accuracy"]
+    lo, hi = result["ci95_exact"]
     label(fig, x, y, f"{value:.1%}", 22, NAVY, weight="semibold")
     label(fig, x, y + .33, "Blind T = 1 accuracy", 9.3, weight="semibold")
-    label(fig, x, y + .54, "Cayley vs. Sinkhorn at real N", 8.5, MUTED)
+    label(fig, x, y + .54, f"95% CI {lo:.1%}–{hi:.1%}", 8.5, MUTED)
 
 
 def panels_cd(fig, rows, real, thinning):
-    stats = real["synthetic_real_sized_summary"]
+    blind = real["blind_classification"]
     pooled = real["real_pooled"]
     sessions = real["real_per_session"]
     positives = sum(s["slope_sel_soft"] > 0 for s in sessions)
     heading(fig, .32, 4.78, "C", "Late-delay selected color predicts swaps",
             f"{positives}/{len(sessions)} positive slopes   ·   pooled z = {pooled['z_sel_soft']:.2f}"
-            "   ·   report-angle mixture "
-            f"ΔLL = {pooled['delta_ll_sel_angle_mix']:+.1f} nats")
-    heading(fig, 7.42, 4.78, "D", "Cue evidence separates the two T = 1 models",
-            "Five-fold decoding of pre-selection cue evidence in the calibrated synthetic cohorts.")
+            f"   ·   held-out session ΔLL = {pooled['loso_delta_ll_sel_angle_mix']:+.1f} nats")
+    heading(fig, 7.42, 4.78, "D", "Decoding color similarity before selection",
+            "Five-fold ridge regression predicts the cosine of the color difference from neural activity.")
     ax = recovery_plot(fig, 1.02, rows, "slope_sel_soft", r"Late-delay $d_{\rm sel}$ slope")
     for session, color in zip(sessions, SESSION_COLORS, strict=True):
         sid = session["session_id"]
@@ -246,7 +247,7 @@ def panels_cd(fig, rows, real, thinning):
     ax.set_ylim(0, .385)
     ax.set_yticks([0, .1, .2, .3])
     x = 5.36
-    accuracy(fig, x, 5.68, stats["blind_acc_cayley_vs_sinkhorn_T1_slope"])
+    accuracy(fig, x, 5.68, blind["slope"])
     rule(fig, x, 6.44, 6.98)
     label(fig, x, 6.67, "Macaque sessions", 9.5, weight="semibold")
     for i, (s, color) in enumerate(zip(sessions, SESSION_COLORS, strict=True)):
@@ -257,11 +258,11 @@ def panels_cd(fig, rows, real, thinning):
     label(fig, x, 7.52, "Diamonds mark full fits.", 8.4, MUTED)
     label(fig, x, 7.70, "Lines track thinning refits.", 8.4, MUTED)
 
-    ax = recovery_plot(fig, 7.97, rows, "slope_pre_ev_soft", r"Pre-selection $d_{\rm ev}$ slope")
+    ax = recovery_plot(fig, 7.97, rows, "slope_pre_ev_soft", "Decoded color similarity slope")
     ax.axhline(0, color=RULE, lw=1, zorder=0)
-    ax.set(ylim=(-.023, .153), yticks=[0, .04, .08, .12])
+    ax.margins(y=.08)
     x = 12.31
-    accuracy(fig, x, 5.68, stats["blind_acc_cayley_vs_sinkhorn_T1_pre_ev"])
+    accuracy(fig, x, 5.68, blind["pre_ev"])
     rule(fig, x, 6.44, 14.03)
     label(fig, x, 6.67, "Temperature degeneracy", 9.5, weight="semibold")
     label(fig, x, 6.97, "Sinkhorn at T = ½ tracks", 9)
