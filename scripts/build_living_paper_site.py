@@ -1356,14 +1356,30 @@ def sync_assets(check=False):
         assert sorted(gallery) == sorted(p.name for p in figures), "Figure gallery out of sync"
 
 
+def _png_metadata_text(path: Path) -> str:
+    """Extract only non-IDAT PNG metadata chunks so compressed pixel bytes never trigger regex noise."""
+    raw = path.read_bytes()
+    if raw[:8] != b"\x89PNG\r\n\x1a\n":
+        return ""
+    out = []
+    pos = 8
+    while pos + 12 <= len(raw):
+        length = int.from_bytes(raw[pos:pos + 4], "big")
+        ctype = raw[pos + 4:pos + 8]
+        chunk_data = raw[pos + 8:pos + 8 + length]
+        pos += 12 + length
+        if ctype != b"IDAT":
+            out.append(chunk_data.decode("latin-1", errors="replace"))
+    return "\n".join(out)
+
+
 def check_hygiene():
     hits = []
     for p in itertools.chain(DOCS.rglob("*"), [REPO / "README.md", Path(__file__).resolve()]):
         if not p.is_file() or p.suffix.lower() in (".pdf", ".jpg", ".jpeg", ".webp"):
             continue
-        # PNG metadata (including source paths) is stored alongside binary image data.
-        encoding = "latin-1" if p.suffix.lower() == ".png" else "utf-8"
-        m = FORBIDDEN_RE.search(p.read_text(encoding=encoding, errors="replace"))
+        text = _png_metadata_text(p) if p.suffix.lower() == ".png" else p.read_text(encoding="utf-8", errors="replace")
+        m = FORBIDDEN_RE.search(text)
         if m:
             hits.append((str(p.relative_to(REPO)), m.group(0)))
     return hits

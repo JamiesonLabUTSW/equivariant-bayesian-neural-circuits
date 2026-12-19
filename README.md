@@ -32,55 +32,33 @@ The MEC chapters are an independent reanalysis of Gardner recordings. They build
 
 ---
 
-## Conceptual & BioHPC Slide Previews
+## Conceptual & BioHPC Slide Previews (12 Highlights from the 40-Slide Public v5 Deck)
 
-| Slide 1: Cover | Slide 2: Two Tracks, One Circuit |
+> Browse all **40 slides** interactively in the [Living Paper v5 Slide Theater](https://jamiesonlabutsw.github.io/equivariant-bayesian-neural-circuits/#ch6) or download the full [40-Slide PDF](./Equivariant_Bayesian_Neural_Circuits_Slides_Dec2026.pdf).
+
+| Slide 1: Cover | Slide 2: Can a Circuit Represent a Symmetry & Sample? |
 | :---: | :---: |
 | ![Slide 1](./figures/slides_preview/slide-01.png) | ![Slide 2](./figures/slides_preview/slide-02.png) |
 
-| Slide 3: Symmetry Splits Evidence & Posterior | Slide 4: A Self-Pacing Cortical Clock |
+| Slide 12: Exp 2B — Held-Out Pre-Selection Decoding (93.8%) | Slide 17: Exp 7 — Bistability Keeps Spare Ring Clear |
 | :---: | :---: |
-| ![Slide 3](./figures/slides_preview/slide-03.png) | ![Slide 4](./figures/slides_preview/slide-04.png) |
+| ![Slide 12](./figures/slides_preview/slide-12.png) | ![Slide 17](./figures/slides_preview/slide-17.png) |
 
-| Slide 5: Geometry Is Statistical Precision | Slide 6: Bayesian Working Memory on Cayley Graphs |
+| Slide 24: Exp 13 — Cortical Advantage Replicates (10/10 New) | Slide 29: Exp 15B — Accurate Angle in a Nearly Silent Ring |
 | :---: | :---: |
-| ![Slide 5](./figures/slides_preview/slide-05.png) | ![Slide 6](./figures/slides_preview/slide-06.png) |
+| ![Slide 24](./figures/slides_preview/slide-24.png) | ![Slide 29](./figures/slides_preview/slide-29.png) |
 
-| Slide 7: Exploratory Analyses of Three Recordings | Slide 8: BioHPC Validation Suite Overview |
+| Slide 30: Exp 16A — Deeper Sites Discriminate More Strongly | Slide 32: Exp 16C — Frame Shuffling Lowers Subspace Residual |
 | :---: | :---: |
-| ![Slide 7](./figures/slides_preview/slide-07.png) | ![Slide 8](./figures/slides_preview/slide-08.png) |
+| ![Slide 30](./figures/slides_preview/slide-30.png) | ![Slide 32](./figures/slides_preview/slide-32.png) |
 
-| Slide 9: BioHPC Exp 1 — 4-Ring Lesion & Saddle Trap | Slide 10: BioHPC Exp 2 — MEC Torus Replay & WM Calibration |
+| Slide 34: Exp 17B — Broadband Sweep Scales With Grid Spacing | Slide 35: Exp 17D — Spiking Grid CAN Tracks Half Drive |
 | :---: | :---: |
-| ![Slide 9](./figures/slides_preview/slide-09.png) | ![Slide 10](./figures/slides_preview/slide-10.png) |
+| ![Slide 34](./figures/slides_preview/slide-34.png) | ![Slide 35](./figures/slides_preview/slide-35.png) |
 
-| Slide 11: BioHPC Exp 3 — Maze Crossover & Radial Evidence | Slide 12: BioHPC Exp 4 — Workspace Hub Unjamming |
+| Slide 36: Exp 18A — Bistable NMDA + Dropout Restores Recall | Slide 40: Four Calibrated Conclusions (18 Experiments) |
 | :---: | :---: |
-| ![Slide 11](./figures/slides_preview/slide-11.png) | ![Slide 12](./figures/slides_preview/slide-12.png) |
-
-| Slide 13: BioHPC Exp 5 — 20–240 ms Lag Triad & V1 Limits | Slide 14: BioHPC Exp 6 — Optotagged V1 Subspace Resonance |
-| :---: | :---: |
-| ![Slide 13](./figures/slides_preview/slide-13.png) | ![Slide 14](./figures/slides_preview/slide-14.png) |
-
-| Slide 15: Wave-3 Exp 7 — Subcritical Bistable Vacancy | Slide 16: Wave-3 Exp 8 — Calibrated V1 OOD |
-| :---: | :---: |
-| ![Slide 15](./figures/slides_preview/slide-15.png) | ![Slide 16](./figures/slides_preview/slide-16.png) |
-
-| Slide 17: Wave-3 Exp 9 — MEC 60 ms Dissection | Slide 18: Wave-4 Exp 10 — Two-Axis MEC Sweeps |
-| :---: | :---: |
-| ![Slide 17](./figures/slides_preview/slide-17.png) | ![Slide 18](./figures/slides_preview/slide-18.png) |
-
-| Slide 19: Wave-4 Exp 11 — 8-Area Visual Hierarchy | Slide 20: Wave-4 Exp 12 — Spiking & DoubleHub DH6 |
-| :---: | :---: |
-| ![Slide 19](./figures/slides_preview/slide-19.png) | ![Slide 20](./figures/slides_preview/slide-20.png) |
-
-| Slide 21: Wave-5 Exp 13 — 15-Session Visual Timing | Slide 22: Wave-5 Exp 14 — Multi-Module MEC & 2D CAN |
-| :---: | :---: |
-| ![Slide 21](./figures/slides_preview/slide-21.png) | ![Slide 22](./figures/slides_preview/slide-22.png) |
-
-| Slide 23: Wave-5 Exp 15 — Conductance LIF & BPTT Hubs | Slide 24: Emergent Primitive ("Lift, Resonate, Commit") |
-| :---: | :---: |
-| ![Slide 23](./figures/slides_preview/slide-23.png) | ![Slide 24](./figures/slides_preview/slide-24.png) |
+| ![Slide 36](./figures/slides_preview/slide-36.png) | ![Slide 40](./figures/slides_preview/slide-40.png) |
 
 ---
 
