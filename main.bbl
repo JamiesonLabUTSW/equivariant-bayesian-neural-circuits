@@ -1,14 +1,9 @@
-\begin{thebibliography}{33}
+\begin{thebibliography}{37}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
-
-\bibitem[Echeveste et~al.(2020)Echeveste, Aitchison, Hennequin, and Lengyel]{echeveste2020cortical}
-Rodrigo Echeveste, Laurence Aitchison, Guillaume Hennequin, and M{\'a}t{\'e} Lengyel.
-\newblock Cortical-like dynamics in recurrent circuits optimized for sampling-based probabilistic inference.
-\newblock \emph{Nature Neuroscience}, 23:\penalty0 1138--1149, 2020.
 
 \bibitem[Zhang et~al.(2023)Zhang, Wu, Josi{\'c}, and Doiron]{zhang2023sampling}
 Wen-Hao Zhang, Si~Wu, Kre{\v{s}}imir Josi{\'c}, and Brent Doiron.
@@ -43,6 +38,11 @@ Yi~Ren, Zimei Chen, Hayden Deans, Ying~Nian Wu, and Wen-Hao Zhang.
 Zimei Chen, Yi~Ren, and Wen-Hao Zhang.
 \newblock Scale-mixture {L}angevin sampling in the subspaces of recurrent cortical circuit dynamics.
 \newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2026.
+
+\bibitem[Echeveste et~al.(2020)Echeveste, Aitchison, Hennequin, and Lengyel]{echeveste2020cortical}
+Rodrigo Echeveste, Laurence Aitchison, Guillaume Hennequin, and M{\'a}t{\'e} Lengyel.
+\newblock Cortical-like dynamics in recurrent circuits optimized for sampling-based probabilistic inference.
+\newblock \emph{Nature Neuroscience}, 23:\penalty0 1138--1149, 2020.
 
 \bibitem[Zhao et~al.(2025{\natexlab{a}})Zhao, Xu, Kong, Zhang, and Wu]{zhao2025headdirection}
 Minglu Zhao, Dehong Xu, Deqian Kong, Wen-Hao Zhang, and Ying~Nian Wu.
@@ -104,6 +104,11 @@ Andrew~B. Duncan, Tony Leli{\`e}vre, and Grigorios~A. Pavliotis.
 \newblock Variance reduction using nonreversible {L}angevin samplers.
 \newblock \emph{Journal of Statistical Physics}, 163\penalty0 (3):\penalty0 457--491, 2016.
 
+\bibitem[Bertazzi and Vasdekis(2025)]{bertazzi2025sampling}
+Andrea Bertazzi and Giorgos Vasdekis.
+\newblock Sampling with time-changed {M}arkov processes.
+\newblock Preprint, \href{https://arxiv.org/abs/2501.15155}{arXiv:2501.15155}, 2025.
+
 \bibitem[Jarzynski(1997)]{jarzynski1997nonequilibrium}
 Christopher Jarzynski.
 \newblock Nonequilibrium equality for free energy differences.
@@ -140,6 +145,11 @@ Rajko Nenadov.
 \newblock Routing permutations on spectral expanders via matchings.
 \newblock \emph{Combinatorica}, 43:\penalty0 963--983, 2023.
 
+\bibitem[B{\'e}rard et~al.(1994)B{\'e}rard, Besson, and Gallot]{berard1994embedding}
+Pierre B{\'e}rard, G{\'e}rard Besson, and Sylvestre Gallot.
+\newblock Embedding {R}iemannian manifolds by their heat kernel.
+\newblock \emph{Geometric and Functional Analysis}, 4\penalty0 (4):\penalty0 373--398, 1994.
+
 \bibitem[Cohen and Welling(2015)]{cohen2015harmonic}
 Taco~S. Cohen and Max Welling.
 \newblock Harmonic exponential families on manifolds.
@@ -149,11 +159,13 @@ Taco~S. Cohen and Max Welling.
 Pietro Caputo, Thomas~M. Liggett, and Thomas Richthammer.
 \newblock Proof of {A}ldous' spectral gap conjecture.
 \newblock \emph{Journal of the American Mathematical Society}, 23\penalty0 (3):\penalty0 831--851, 2010.
+\newblock \doi{10.1090/S0894-0347-10-00659-4}.
 
 \bibitem[Kong and Tao(2024)]{kong2024lie}
 Lingkai Kong and Molei Tao.
 \newblock Convergence of kinetic {L}angevin {M}onte {C}arlo on {L}ie groups.
-\newblock In \emph{Proceedings of Machine Learning Research (COLT)}, volume 247, pages 3011--3063, 2024.
+\newblock In \emph{Proceedings of the 37th Conference on Learning Theory}, volume 247 of \emph{Proceedings of Machine Learning Research}, pages 3011--3063, 2024.
+\newblock URL \url{https://proceedings.mlr.press/v247/kong24a.html}.
 
 \bibitem[Gardner et~al.(2022)Gardner, Hermansen, Pachitariu, Burak, Baas, Dunn, Moser, and Moser]{gardner2022toroidal}
 Richard~J. Gardner, Erik Hermansen, Marius Pachitariu, Yoram Burak, Nils~A. Baas, Benjamin~A. Dunn, May-Britt Moser, and Edvard~I. Moser.
@@ -176,6 +188,18 @@ Joshua~H. Siegle et~al.
 \newblock Survey of spiking in the mouse visual system reveals functional hierarchy.
 \newblock \emph{Nature}, 592:\penalty0 86--92, 2021.
 \newblock \doi{10.1038/s41586-020-03171-x}.
+
+\bibitem[Vollan et~al.(2025)Vollan, Gardner, Moser, and Moser]{vollan2025sweeps}
+Abraham~Z. Vollan, Richard~J. Gardner, May-Britt Moser, and Edvard~I. Moser.
+\newblock Left--right-alternating theta sweeps in entorhinal--hippocampal maps of space.
+\newblock \emph{Nature}, 639\penalty0 (8056):\penalty0 995--1005, 2025.
+\newblock \doi{10.1038/s41586-024-08527-1}.
+
+\bibitem[Ji et~al.(2025)Ji, Chu, Wu, and Burgess]{ji2025sweeps}
+Zilong Ji, Tianhao Chu, Si~Wu, and Neil Burgess.
+\newblock A systems model of alternating theta sweeps via firing rate adaptation.
+\newblock \emph{Current Biology}, 35\penalty0 (4):\penalty0 709--722.e5, 2025.
+\newblock \doi{10.1016/j.cub.2024.08.059}.
 
 \bibitem[Tian et~al.(2024)Tian, Chen, Zhang, Min, Xu, and Wang]{tian2024mental}
 Zhenghe Tian, Jingwen Chen, Cong Zhang, Bin Min, Bo~Xu, and Liping Wang.
